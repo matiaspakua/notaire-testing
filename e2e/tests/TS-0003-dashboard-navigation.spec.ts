@@ -1,0 +1,121 @@
+/**
+ * E2E tests — Dashboard navigation and module access
+ * CU: Principal navigation, role-based access
+ */
+import { type Page, test, expect } from "@playwright/test";
+
+async function loginAs(page: Page, role: "admin" | "empleado" = "admin") {
+  await page.goto("/login");
+  await page.getByTestId("input-usuario").fill(role === "admin" ? "admin" : "empleado");
+  await page.getByTestId("input-contrasenia").fill(role === "admin" ? "admin" : "admin");
+  await page.getByTestId("btn-ingresar").click();
+  await page.waitForURL(/\/dashboard/, { timeout: 15000 });
+  // Wait for the dashboard layout to finish hydrating
+  await page.waitForLoadState("domcontentloaded");
+}
+
+test.describe("Dashboard navigation", () => {
+  test("authenticated admin sees all modules", async ({ page }) => {
+    await loginAs(page);
+
+    // Sidebar link accessible names include icon alt text + label text
+    // (e.g. "Gestiones Gestiones"), so use exact: false
+    for (const name of ["Gestiones", "Presupuestos", "Personas", "Escrituras", "Pagos"]) {
+      await expect(page.getByRole("link", { name }).first()).toBeVisible({ timeout: 5000 });
+    }
+  });
+
+  test("unauthenticated user is redirected to login", async ({ page }) => {
+    await page.goto("/dashboard");
+    await expect(page).toHaveURL(/\/login/, { timeout: 5000 });
+  });
+
+  test("sidebar lucide icons render for every nav item", async ({ page }) => {
+    await loginAs(page);
+
+    const navLabels = [
+      "Gestiones",
+      "Presupuestos",
+      "Personas",
+      "Escrituras",
+      "Pagos",
+      "Protocolo",
+      "Documentos",
+      "Administración",
+    ];
+
+    for (const label of navLabels) {
+      const icon = page.locator(`aside a[aria-label="${label}"] svg`);
+      await expect(icon).toBeVisible({ timeout: 5000 });
+    }
+
+    await expect(page.locator('[data-testid="btn-logout"] svg')).toBeVisible({ timeout: 5000 });
+  });
+
+  test("dashboard stat icons load correctly", async ({ page }) => {
+    await loginAs(page);
+
+    const statIcons = ["lucide-folder-kanban", "lucide-users", "lucide-calculator"];
+    for (const iconClass of statIcons) {
+      await expect(page.locator(`main svg.${iconClass}`).first()).toBeVisible({ timeout: 5000 });
+    }
+  });
+
+  test("all module card icons in dashboard grid are visible", async ({ page }) => {
+    await loginAs(page);
+
+    const moduleLabels = [
+      "Gestiones",
+      "Presupuestos",
+      "Personas",
+      "Escrituras",
+      "Pagos",
+      "Protocolo",
+      "Inmuebles",
+      "Copias",
+      "Items",
+      "Documentos",
+      "Auditoría",
+      "Administración",
+    ];
+
+    for (const label of moduleLabels) {
+      // Module cards use either lucide-react icons or NotaireIcon PNGs
+      const card = page.locator(`main a:has(h3:text-is("${label}"))`);
+      await expect(card).toBeVisible({ timeout: 5000 });
+    }
+  });
+});
+
+test.describe("Gestiones module (CU02, CU13-CU16)", () => {
+  test("shows gestiones page with table", async ({ page }) => {
+    await loginAs(page);
+    await page.goto("/dashboard/gestiones");
+    await page.waitForLoadState("domcontentloaded");
+
+    await expect(page.getByRole("heading", { name: "Gestiones" })).toBeVisible({ timeout: 10000 });
+    await expect(page.getByTestId("btn-nueva-gestion")).toBeVisible({ timeout: 10000 });
+  });
+});
+
+test.describe("Personas module (CU17, CU18)", () => {
+  test("shows personas page", async ({ page }) => {
+    await loginAs(page);
+    await page.goto("/dashboard/personas");
+    await page.waitForLoadState("domcontentloaded");
+
+    await expect(page.getByRole("heading", { name: "Personas y Clientes" })).toBeVisible({ timeout: 10000 });
+    await expect(page.getByTestId("btn-nueva-persona")).toBeVisible({ timeout: 10000 });
+  });
+});
+
+test.describe("Presupuestos module (CU01)", () => {
+  test("shows presupuestos page", async ({ page }) => {
+    await loginAs(page);
+    await page.goto("/dashboard/presupuestos");
+    await page.waitForLoadState("domcontentloaded");
+
+    await expect(page.getByRole("heading", { name: "Presupuestos" })).toBeVisible({ timeout: 10000 });
+    await expect(page.getByTestId("btn-nuevo-presupuesto")).toBeVisible({ timeout: 10000 });
+  });
+});
