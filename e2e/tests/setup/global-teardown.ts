@@ -10,6 +10,7 @@
  */
 import { chromium } from "@playwright/test";
 import { apiDelete } from "./api-helpers";
+import { authenticateAsAdmin } from "./auth";
 
 // Track IDs to clean up (loaded from env vars set by global-setup)
 const idsToCleanup = {
@@ -50,13 +51,10 @@ async function globalTeardown(): Promise<void> {
   const page = await context.newPage();
 
   try {
-    // Authenticate first (needed for DELETE operations)
-    await page.goto("/login");
-    await page.waitForLoadState("networkidle");
-    await page.getByTestId("input-username").fill("admin");
-    await page.getByTestId("input-password").fill("admin");
-    await page.getByTestId("btn-sign-in").click();
-    await page.waitForURL(/\/dashboard/, { timeout: 15000 });
+    // API login + cookies (same path as global-setup). UI form login breaks when
+    // BASE_URL is 127.0.0.1 while cookies were historically pinned to localhost.
+    await page.goto("/");
+    await authenticateAsAdmin(page);
 
     // Delete in dependency-safe order (children before parents)
     const deletions: { label: string; path: string }[] = [

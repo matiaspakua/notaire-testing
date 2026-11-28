@@ -8,6 +8,7 @@
 import fs from "node:fs";
 import type { Page } from "@playwright/test";
 import { apiPost } from "./api-helpers";
+import { cookieHostFromBaseUrl } from "./cookie-host";
 
 interface LoginResponse {
   valid: boolean;
@@ -44,17 +45,18 @@ async function applyAdminSession(
   const role = (user.type ?? "ADMIN").toUpperCase();
   process.env.E2E_ADMIN_TOKEN = token;
 
+  const domain = cookieHostFromBaseUrl();
   await page.context().addCookies([
     {
       name: AUTH_TOKEN_COOKIE,
       value: token,
-      domain: "localhost",
+      domain,
       path: "/",
       httpOnly: true,
       sameSite: "Lax",
     },
-    { name: "notaire-auth-status", value: "authenticated", domain: "localhost", path: "/" },
-    { name: "notaire-auth-role", value: role, domain: "localhost", path: "/" },
+    { name: "notaire-auth-status", value: "authenticated", domain, path: "/" },
+    { name: "notaire-auth-role", value: role, domain, path: "/" },
   ]);
   // Persist only non-credential client state — never the JWT (#1051).
   // Gate on the UX status cookie so clearing cookies (logout / role switch)

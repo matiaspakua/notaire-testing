@@ -12,6 +12,7 @@
 import fs from "node:fs";
 import { chromium, type Browser, type Page } from "@playwright/test";
 import { apiPost, apiGet, apiPut, apiDelete } from "./api-helpers";
+import { cookieHostFromBaseUrl } from "./cookie-host";
 
 interface SeedData {
   testId: number;
@@ -70,17 +71,18 @@ async function authenticateAdmin(page: Page): Promise<void> {
   if (loginResult.ok && loginResult.data?.valid && loginResult.data.token) {
     const { token, idUser, name, type } = loginResult.data;
     // HttpOnly JWT cookie for browser proxy auth + UX cookies (#1051 / #1052).
+    const domain = cookieHostFromBaseUrl();
     await page.context().addCookies([
       {
         name: "notaire-auth-token",
         value: token,
-        domain: "localhost",
+        domain,
         path: "/",
         httpOnly: true,
         sameSite: "Lax",
       },
-      { name: "notaire-auth-status", value: "authenticated", domain: "localhost", path: "/" },
-      { name: "notaire-auth-role", value: (type ?? "ADMIN").toUpperCase(), domain: "localhost", path: "/" },
+      { name: "notaire-auth-status", value: "authenticated", domain, path: "/" },
+      { name: "notaire-auth-role", value: (type ?? "ADMIN").toUpperCase(), domain, path: "/" },
     ]);
     // Persist client profile only — never the JWT in localStorage (#1051).
     // Write localStorage on the current page AND via initScript for later
