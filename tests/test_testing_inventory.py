@@ -13,9 +13,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[2]
+from _layout import ADOPTER_CHECKOUT, REPO_ROOT, TESTING  # noqa: E402
+REPO = REPO_ROOT
 TESTING_DOCS = REPO / "docs" / "300-development" / "303-testing"
-E2E_TESTS = REPO / "testing" / "e2e" / "tests"
+E2E_TESTS = TESTING /  "e2e" / "tests"
 BACKEND_TEST = REPO / "backend-api" / "src" / "test"
 FRONTEND_SRC = REPO / "frontend" / "src"
 GENERATE = REPO / "workspace" / "sdlc" / "generate-testing-inventory.py"

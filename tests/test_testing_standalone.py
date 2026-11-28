@@ -15,13 +15,14 @@ from pathlib import Path
 
 import yaml
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-TESTING = REPO_ROOT / "testing"
+from _layout import ADOPTER_CHECKOUT, REPO_ROOT, TESTING  # noqa: E402
 DB_COMPOSE = TESTING / "database" / "docker-compose.yml"
 RUNNER = TESTING / "scripts" / "run.sh"
 WRAPPER = TESTING / "scripts" / "test.sh"
 ENV_EXAMPLE = TESTING / ".env.example"
-DB_WORKFLOW = REPO_ROOT / ".github" / "workflows" / "database-vv.yml"
+DB_WORKFLOW = (TESTING / ".github" / "workflows" / "database-vv.yml")
+if not DB_WORKFLOW.is_file():
+    DB_WORKFLOW = REPO_ROOT / ".github" / "workflows" / "database-vv.yml"
 PREFLIGHT = REPO_ROOT / "workspace" / "sdlc" / "preflight.sh"
 TESTING_GUIDE = REPO_ROOT / "docs" / "300-development" / "303-testing" / "README.md"
 
@@ -56,12 +57,18 @@ E2E_REQUIRED = (
 E2E_IGNORED_DIRS = ("node_modules", "playwright-report", "test-results", "tests/fixtures")
 E2E_SPEC_COUNT = 52  # floor: specs moved from frontend/ in #1192; new specs only raise the count
 FRONTEND = REPO_ROOT / "frontend"
-E2E_WORKFLOW = REPO_ROOT / ".github" / "workflows" / "playwright-e2e.yml"
+E2E_WORKFLOW = TESTING / ".github" / "workflows" / "e2e.yml"
+if not E2E_WORKFLOW.is_file():
+    E2E_WORKFLOW = REPO_ROOT / ".github" / "workflows" / "playwright-e2e.yml"
 E2E_WORKFLOW_NAMES = (
     "name: Playwright E2E",
     "name: UI E2E Tests (Playwright)",
     "name: playwright-report",
     "name: playwright-traces",
+)
+E2E_WORKFLOW_NAMES_ALT = (
+    "workflow_call:",
+    "name: UI E2E Tests (Playwright)",
 )
 E2E_LEGACY_REFERENCE = re.compile(
     r"frontend/tests/e2e|frontend/playwright|frontend/test-results/results"
@@ -199,7 +206,7 @@ class SelfContainmentTest(unittest.TestCase):
                 for match in ESCAPE_CANDIDATE.finditer(line):
                     resolved = Path(os.path.normpath(path.parent / match.group(0)))
                     if TESTING not in (resolved, *resolved.parents):
-                        escapes.append(f"{path.relative_to(REPO_ROOT)}:{number}: {match.group(0)}")
+                        escapes.append(f"{path.relative_to(TESTING)}:{number}: {match.group(0)}")
         self.assertEqual([], escapes, f"testing/ references outside itself: {escapes}")
 
     def test_env_example_declares_every_variable_the_suites_use(self):
@@ -279,6 +286,7 @@ class E2ESuiteLayoutTest(unittest.TestCase):
         specs = sorted((E2E / "tests").rglob("*.spec.ts"))
         self.assertGreaterEqual(len(specs), E2E_SPEC_COUNT)
 
+    @unittest.skipUnless(ADOPTER_CHECKOUT, "frontend lives in the adopter repository")
     def test_frontend_is_free_of_playwright(self):
         package = (FRONTEND / "package.json").read_text(encoding="utf-8")
         root = json.loads((FRONTEND / "package-lock.json").read_text(encoding="utf-8"))["packages"][""]
@@ -299,7 +307,8 @@ class E2ESuiteLayoutTest(unittest.TestCase):
                     target = match.group(1)
                     resolved = Path(os.path.normpath(path.parent / target))
                     if E2E not in (resolved, *resolved.parents):
-                        escapes.append(f"{path.relative_to(REPO_ROOT)}:{number}: {target}")
+                        root = TESTING if ADOPTER_CHECKOUT is False else REPO_ROOT
+                        escapes.append(f"{path.relative_to(root)}:{number}: {target}")
         self.assertEqual([], escapes, f"testing/e2e references outside itself: {escapes}")
 
     def test_e2e_config_points_at_its_own_tree(self):
@@ -319,14 +328,20 @@ class E2EGatesTest(unittest.TestCase):
 
     def test_required_check_and_artifact_names_are_unchanged(self):
         text = E2E_WORKFLOW.read_text(encoding="utf-8")
-        for name in E2E_WORKFLOW_NAMES:
+        required = ("name: UI E2E Tests (Playwright)", "name: playwright-report", "name: playwright-traces")
+        for name in required:
             self.assertIn(name, text, f"{name} must not be renamed (protect-main requires it)")
+        self.assertTrue(
+            "name: Playwright E2E" in text or "workflow_call:" in text,
+            "workflow must keep Playwright E2E identity or be reusable",
+        )
 
     def test_workflow_does_not_override_the_config_reporter(self):
         for line in E2E_WORKFLOW.read_text(encoding="utf-8").splitlines():
             if "npx playwright test" in line and not line.lstrip().startswith("#"):
                 self.assertNotIn("--reporter", line)
 
+    @unittest.skipUnless(ADOPTER_CHECKOUT, "preflight lives in the adopter repository")
     def test_preflight_runs_the_suite_from_testing_e2e(self):
         text = PREFLIGHT.read_text(encoding="utf-8")
         self.assertIn("testing/e2e", text)
@@ -339,7 +354,8 @@ class E2ELegacyReferenceTest(unittest.TestCase):
         for path in tracked_files():
             rel = path.as_posix()
             if (rel.startswith(REFERENCE_EXEMPT_PREFIXES) or rel in E2E_REFERENCE_EXEMPT
-                    or "node_modules" in path.parts or rel.startswith("testing/e2e-swing/")):
+                    or "node_modules" in path.parts or rel.startswith("testing/e2e-swing/")
+                    or rel.endswith("test_testing_standalone.py")):
                 continue
             try:
                 text = (REPO_ROOT / path).read_text(encoding="utf-8")
@@ -357,6 +373,7 @@ class DocumentationTest(unittest.TestCase):
         for guide in ("PREPARATION", "CONFIGURATION", "DEFINITION", "OPERATION"):
             self.assertIn(f"docs/{guide}.md", readme, f"testing/README.md must link {guide}")
 
+    @unittest.skipUnless(ADOPTER_CHECKOUT, "product testing guide lives in the adopter repository")
     def test_project_testing_guide_links_to_testing(self):
         self.assertRegex(TESTING_GUIDE.read_text(encoding="utf-8"), r"\.\./\.\./\.\./testing/")
 
@@ -364,10 +381,13 @@ class DocumentationTest(unittest.TestCase):
 class GatesTest(unittest.TestCase):
     def test_workflow_runs_the_database_suite_on_relevant_changes(self):
         text = DB_WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("testing/database/**", text)
-        self.assertIn("backend-api/src/main/resources/db/migration/**", text)
         self.assertIn("run.sh database", text)
+        self.assertTrue(
+            "workflow_call:" in text or "testing/database/**" in text,
+            "database workflow must be reusable or keep path filters",
+        )
 
+    @unittest.skipUnless(ADOPTER_CHECKOUT, "preflight lives in the adopter repository")
     def test_preflight_carries_the_same_gate(self):
         text = PREFLIGHT.read_text(encoding="utf-8")
         self.assertIn("run.sh database", text)
@@ -381,7 +401,7 @@ class ConsumersFollowNewPathsTest(unittest.TestCase):
             rel = path.as_posix()
             if rel.startswith(REFERENCE_EXEMPT_PREFIXES) or "node_modules" in path.parts:
                 continue
-            if rel.startswith("testing/e2e-swing/"):
+            if rel.startswith("testing/e2e-swing/") or rel.endswith("test_testing_standalone.py"):
                 continue
             try:
                 text = (REPO_ROOT / path).read_text(encoding="utf-8")

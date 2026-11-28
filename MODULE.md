@@ -2,7 +2,7 @@
 
 **Purpose:** Black-box QA suites: Playwright E2E, integration smoke and database V&V.
 
-**Verify:** `bash testing/verify.sh` (module checks only; the full gate is `bash workspace/sdlc/preflight.sh`).
+**Verify:** `bash verify.sh` (or `NOTAIRE_TESTING_ROOT`) (module checks only; the full gate is `bash workspace/sdlc/preflight.sh`).
 
 ## Contract (what other modules may rely on)
 
@@ -16,4 +16,4 @@
 
 - Import application code; it observes the system over HTTP and SQL only
 
-Manifest entry: [`workspace/modules.yaml`](../workspace/modules.yaml). Rationale: ADR-026.
+Consumed by Notaire via pinned reusable workflows (#2514). Rationale: ADR-026.

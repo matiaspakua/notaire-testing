@@ -1,0 +1,68 @@
+name: Database V&V
+
+# Reusable black-box database verification (issue #1191 / CU76 / CU75).
+on:
+  workflow_call:
+    inputs:
+      app-ref:
+        description: Git ref/SHA of the application under test
+        required: true
+        type: string
+      app-repository:
+        description: Application repository (owner/name)
+        required: false
+        default: matiaspakua/notaire
+        type: string
+      testing-ref:
+        description: SHA of notaire-testing (must match the uses: pin)
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      app-ref:
+        description: Git ref/SHA of the application under test
+        required: true
+        default: main
+        type: string
+      app-repository:
+        description: Application repository (owner/name)
+        required: false
+        default: matiaspakua/notaire
+        type: string
+      testing-ref:
+        description: SHA of this repository (default = current SHA)
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.app-ref || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  database-vv:
+    name: Database V&V
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout application
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ inputs.app-repository }}
+          ref: ${{ inputs.app-ref }}
+
+      - name: Checkout testing suites
+        uses: actions/checkout@v7
+        with:
+          repository: matiaspakua/notaire-testing
+          ref: ${{ inputs.testing-ref != '' && inputs.testing-ref || github.sha }}
+          path: testing
+
+      - name: Run the database suite
+        run: bash testing/scripts/run.sh database
+        env:
+          NOTAIRE_APP_ROOT: ${{ github.workspace }}
+          NOTAIRE_TESTING_ROOT: ${{ github.workspace }}/testing
