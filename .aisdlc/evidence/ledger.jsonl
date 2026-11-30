@@ -1,0 +1,1 @@
+{"base": "origin/main", "commit": "9ee236dbc85104cd2177bd65c6a5855334425656", "gates": [{"exit": 0, "expect": "pass", "name": "change record complete", "required": true, "seconds": 0.05, "status": "pass", "tail": [], "timed_out": false}], "ok": true, "prev": "genesis", "stage": "plan", "ts": "2026-11-30T21:51:57+00:00"}
