@@ -1,6 +1,6 @@
 # notaire-testing
 
-**Release pin:** `testing-v1.0.0` — Notaire consumes this tag (or the matching commit SHA).
+**Release pin:** `testing-v1.0.2` — Notaire consumes this tag (or the matching commit SHA).
 
 Product-level QA suites for [Notaire](https://github.com/matiaspakua/notaire):
 Playwright E2E, HTTP integration helpers, database V&V and coverage tooling.
