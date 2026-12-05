@@ -23,3 +23,4 @@ fi
 python3 tests/test_testing_standalone.py
 python3 tests/test_e2e_reliability.py
 python3 tests/test_generate_e2e_coverage_report.py
+python3 tests/test_workflows_parse.py
