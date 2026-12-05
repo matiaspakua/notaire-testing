@@ -14,7 +14,7 @@ on:
         default: matiaspakua/notaire
         type: string
       testing-ref:
-        description: SHA of notaire-testing (must match the uses: pin)
+        description: "SHA of notaire-testing (must match the uses: pin)"
         required: true
         type: string
   workflow_dispatch:
