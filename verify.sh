@@ -20,6 +20,7 @@ if [ -d e2e/node_modules ]; then
 else
   echo "skip e2e tsc/eslint (no node_modules; run npm ci in e2e/ for full verify)"
 fi
+python3 tests/test_login_contract_and_app_root.py
 python3 tests/test_testing_standalone.py
 python3 tests/test_e2e_reliability.py
 python3 tests/test_generate_e2e_coverage_report.py

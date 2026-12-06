@@ -42,11 +42,12 @@ if [ "$HTTP_CODE" != "200" ]; then
   exit 1
 fi
 
-if echo "$HTTP_BODY" | grep -q '"valido"\s*:\s*true'; then
-  echo -e "${GREEN}   Login OK (valido: true).${NC}"
+if echo "$HTTP_BODY" | grep -Eq '"valid"[[:space:]]*:[[:space:]]*true'; then
+  echo -e "${GREEN}   Login OK (valid: true).${NC}"
 else
-  echo -e "${YELLOW}   Login returned 200 but valido may be false (check DB has user admin/admin).${NC}"
+  echo -e "${RED}   Login returned 200 but valid is not true.${NC}"
   echo "   Response (first 200 chars): ${HTTP_BODY:0:200}"
+  exit 1
 fi
 
 # 3) Authorization: anonymous calls are rejected, the login token is accepted
@@ -68,5 +69,5 @@ fi
 echo ""
 echo -e "${GREEN}=== E2E integration test finished ===${NC}"
 echo "  Active UI client: cd frontend && npm run dev"
-echo "  Active UI E2E:    bash testing/scripts/run.sh e2e"
+echo "  Active UI E2E:    bash \"\$NOTAIRE_TESTING_ROOT/scripts/run.sh\" e2e"
 echo "  Swing desktop E2E is retired (#811 / ADR-012)."

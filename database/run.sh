@@ -9,7 +9,15 @@ set -euo pipefail
 DB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TESTING_DIR="$(cd "$DB_DIR/.." && pwd)"
 
-MIGRATIONS_DIR="${MIGRATIONS_DIR:-$TESTING_DIR/../backend-api/src/main/resources/db/migration}" # TESTING_APP_SEAM
+# TESTING_APP_SEAM: a sibling checkout sets NOTAIRE_APP_ROOT. The relative
+# default matches CI, which checks this repo out next to backend-api.
+if [ -z "${MIGRATIONS_DIR:-}" ]; then
+    if [ -n "${NOTAIRE_APP_ROOT:-}" ]; then
+        MIGRATIONS_DIR="$NOTAIRE_APP_ROOT/backend-api/src/main/resources/db/migration"
+    else
+        MIGRATIONS_DIR="$TESTING_DIR/../backend-api/src/main/resources/db/migration"
+    fi
+fi
 case "$MIGRATIONS_DIR" in /*) ;; *) MIGRATIONS_DIR="$TESTING_DIR/$MIGRATIONS_DIR" ;; esac
 MIGRATIONS_DIR="$(cd "$MIGRATIONS_DIR" && pwd)"
 export MIGRATIONS_DIR
