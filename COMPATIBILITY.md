@@ -7,6 +7,7 @@ Map of Playwright / database suite tags to Notaire product releases.
 | `testing-v1.0.0` (`e2bfc2720043`) | Notaire `main` after #2515 | First extract pin |
 | `testing-v1.0.1` | Notaire `main` after #2516 | COMPATIBILITY and release pin |
 | `testing-v1.0.2` | Notaire v0.12.0 | The reusable `e2e.yml` and `database-vv.yml` load again (#4); the auth cookie host comes from `BASE_URL` (#2) |
+| `testing-v1.1.0` | Notaire `main` `74aff6cb64b4` and the CU86 create-path fix (#2545) | Traceability, suite runners (`smoke`, `regression`, `api`, `db`, `perf-smoke`), `TS-0160`. Database V&V 44/44 on that main. |
 | `main` (rolling) | Notaire `main` | Development only — callers must still pin a SHA |
 
 Pin Notaire callers to a **commit SHA** of this repository (the peeled SHA of the

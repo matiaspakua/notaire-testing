@@ -5,15 +5,21 @@
 #   bash testing/scripts/run.sh --list
 #   bash testing/scripts/run.sh integration   # cURL suite + stack smoke against a RUNNING stack
 #   bash testing/scripts/run.sh database      # empty PostgreSQL -> Flyway -> SQL checks (Docker only)
+#   bash testing/scripts/run.sh db            # alias of database
 #   bash testing/scripts/run.sh e2e [args]    # Playwright UI suite against a RUNNING stack (extra args go to playwright)
+#   bash testing/scripts/run.sh smoke         # Playwright project smoke (@smoke)
+#   bash testing/scripts/run.sh regression    # Playwright project chromium (desktop regression)
+#   bash testing/scripts/run.sh api           # Bruno collection in NOTAIRE_APP_ROOT (running API)
+#   bash testing/scripts/run.sh perf-smoke    # single-user latency smoke against the running API (CU74)
 #
 # Variables (see testing/.env.example): BASE_URL, E2E_BASE_URL, MIGRATIONS_DIR, POSTGRES_EXPORTER_*.
 # Env file lookup: $TESTING_ENV_FILE, then testing/.env.
+# Hybrid layout: NOTAIRE_APP_ROOT (product) and NOTAIRE_TESTING_ROOT (this checkout).
 
 set -euo pipefail
 
 TESTING_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SUITES=(integration database e2e)
+SUITES=(integration database db e2e smoke regression api perf-smoke)
 
 usage() {
     echo "Usage: bash testing/scripts/run.sh <suite>|--list"
@@ -58,6 +64,22 @@ run_e2e() {
     (cd "$TESTING_DIR/e2e" && BASE_URL="$ui_url" npx playwright test "$@")
 }
 
+run_smoke() {
+    run_e2e --project=smoke "$@"
+}
+
+run_regression() {
+    run_e2e --project=chromium "$@"
+}
+
+run_api() {
+    bash "$TESTING_DIR/scripts/run-bruno.sh"
+}
+
+run_perf_smoke() {
+    bash "$TESTING_DIR/scripts/perf-smoke.sh"
+}
+
 case "${1:-}" in
     --list)
         printf '%s\n' "${SUITES[@]}"
@@ -66,7 +88,7 @@ case "${1:-}" in
         load_env
         run_integration
         ;;
-    database)
+    database|db)
         load_env
         run_database
         ;;
@@ -74,6 +96,24 @@ case "${1:-}" in
         load_env
         shift
         run_e2e "$@"
+        ;;
+    smoke)
+        load_env
+        shift
+        run_smoke "$@"
+        ;;
+    regression)
+        load_env
+        shift
+        run_regression "$@"
+        ;;
+    api)
+        load_env
+        run_api
+        ;;
+    perf-smoke)
+        load_env
+        run_perf_smoke
         ;;
     -h|--help|"")
         usage

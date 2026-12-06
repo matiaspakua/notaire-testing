@@ -22,6 +22,10 @@ What each suite verifies and where it touches the application. The project-level
 (strict-mode cURL assertions over the main resources) and then
 `integration/e2e-login-and-stack.sh` (backend health, login, then authorization: an anonymous call is rejected with 401 and the login token is accepted with 200). The stack smoke had never run before this suite wired it in; it failed on macOS because of a GNU-only `head -n -1`, and its last step could not fail.
 
+## Suite runners
+
+`scripts/run.sh` also selects a slice of the same suites: `smoke` (`@smoke`), `regression` (Playwright project `chromium`), `api` (Bruno in `NOTAIRE_APP_ROOT`), `db` (alias of `database`) and `perf-smoke` (CU74, one user, ceiling `PERF_SMOKE_MAX_MS`). The command list is [SUITES.md](test-specs/SUITES.md).
+
 ## E2E suite
 
 Playwright drives the UI in a browser against a running stack. It is black-box: no spec imports

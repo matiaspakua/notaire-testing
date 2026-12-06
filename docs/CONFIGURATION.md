@@ -21,6 +21,11 @@ Optional overrides read directly from the environment:
 | `TESTING_ENV_FILE` | `testing/.env` | Explicit env file |
 | `EXPECTED_IGNORED` | `R14__restore_presupuestos_fk_id_tramite.sql R45__rename_remaining_spanish_identifiers.sql R46__rename_spanish_constraint_names.sql R51__grant_exporter_select_business_tables.sql` | Space-separated SQL files Flyway must ignore on purpose |
 | `DB_VV_PROJECT` | `notaire-db-vv-<pid>` | Docker Compose project name; unique per run by default |
+| `NOTAIRE_APP_ROOT` | (none) | Product checkout. Required by `run.sh api` and by the traceability generator. Database V&V uses it for `MIGRATIONS_DIR` when that variable is unset |
+| `API_BASE_URL` | `http://localhost:8080` | API origin for Bruno and the performance smoke. A trailing `/api/v1` is stripped |
+| `PERF_SMOKE_MAX_MS` | `3000` | Per-request ceiling for `perf-smoke`. The script prints the measured milliseconds |
+| `NOTAIRE_MFA_ENCRYPTION_KEY` | (empty) | Required on the **backend** process before TS-0046. Base64 of 32 bytes. Not read by the suites themselves |
+| `E2E_BASE_URL` | `http://localhost:3000` | Browser origin. CORS in the product allows this origin |
 
 ## Parity with the backend
 

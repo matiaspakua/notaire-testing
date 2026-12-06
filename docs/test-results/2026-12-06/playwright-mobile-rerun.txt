@@ -1,0 +1,12 @@
+[6/7] [mobile] › tests/TS-0109-mobile-lists.spec.ts:93:7 › TS-0109 - list pages at 390px (#1356) › desktop keeps the table
+[7/7] [mobile] › tests/TS-0153-workflow-mobile.spec.ts:41:7 › TS-0153 - Workflow editor on a phone (#1580) › list view by default, no overflow, read-only graph
+[global-teardown] Deleted budget (/budgets/103)
+[global-teardown] Deleted folio (/folios/71)
+[global-teardown] Deleted concept (/concepts/20)
+[global-teardown] Deleted user (/users/23)
+[global-teardown] Deleted person (/people/164)
+[global-teardown] Deleted procedure-type (/procedure-types/73)
+[global-teardown] Deleted management-status (/management-statuses/86)
+[global-teardown] Auth fixture removed
+[global-teardown] Complete
+  7 passed (8.1s)

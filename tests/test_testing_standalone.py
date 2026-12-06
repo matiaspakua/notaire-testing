@@ -161,7 +161,10 @@ class RunnerTest(unittest.TestCase):
     def test_runner_lists_the_suites(self):
         result = self.run_runner("--list")
         self.assertEqual(0, result.returncode, result.stderr)
-        self.assertEqual({"integration", "database", "e2e"}, set(result.stdout.split()))
+        self.assertEqual(
+            {"integration", "database", "db", "e2e", "smoke", "regression", "api", "perf-smoke"},
+            set(result.stdout.split()),
+        )
 
     def test_runner_rejects_an_unknown_suite(self):
         self.assertNotEqual(0, self.run_runner("nonsense").returncode)
