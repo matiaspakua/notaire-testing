@@ -4,7 +4,7 @@
 |-------|-------|
 | Plan | MTP-001 |
 | Product | `matiaspakua/notaire` `main` `74aff6cb64b43b329f8c816d9e62d9acbae10e8c` |
-| Product fix under test after the first CU86 failure | `DeedOpsAdapter.applyCommand` copies `idFolio` before save (issue #2545). The suites below, except the first TS-0160 run, used that build. |
+| Product fix under test after the first CU86 failure | `DeedOpsAdapter.applyCommand` copies `idFolio` before save (issue #2545), commit `5c4bfe4` on `cursor/cu86-folio-numbering-cd47`, not pushed. The suites below, except the first TS-0160 run, used that build. After the run, `origin/main` moved to `3ab028c` (pages release-history only, #2543). |
 | Browser origin | `http://localhost:3000` |
 | API origin | `http://localhost:8080` |
 | MFA | `NOTAIRE_MFA_ENCRYPTION_KEY` set on the backend process (base64 of 32 bytes) |
@@ -69,7 +69,7 @@ The 3 skipped tests were not named by the line reporter. The suite has exactly t
 |------|-----|
 | Weekly k6 load test | Script lives in the infrastructure submodule. This cycle ran the QA smoke above. |
 | `draclab/ai_sdlc` and `draclab/repolens` | `git ls-remote` returned `Repository not found`. |
-| Notaire `preflight.sh --full` | The gate shells `framework/ai-sdlc/bin/aisdlc`, which is that missing kit. The product branch was not pushed. See the defect register. |
+| Notaire `preflight.sh --full` | Started 2026-12-06 14:05:33Z on `cursor/cu86-folio-numbering-cd47`. Passed branch naming, OpenSpec plan, architecture drift, version coherence, CU-API matrix, testing inventory, doc traceability, board coherence, Closes guard, owner scripts, agent rules. Failed `commit messages`, `tdd evidence` and `aisdlc gate signal` with `python3: can't open file '.../framework/ai-sdlc/bin/aisdlc': [Errno 2] No such file or directory`. Also failed openspec archive hygiene because the change was still active. The run was stopped after those failures; server-backed suites were not reached. The product branch was not pushed. |
 
 ## Artifacts
 
