@@ -6,12 +6,18 @@ Commands run from the repository root while `testing/` is co-located. Prerequisi
 ## Run
 
 ```bash
-bash testing/scripts/run.sh --list          # integration, database, e2e
-bash testing/scripts/run.sh database         # Docker only, about 10 seconds
+bash testing/scripts/run.sh --list          # integration, database, db, e2e, smoke, regression, api, perf-smoke
+bash testing/scripts/run.sh database         # Docker only; `db` is the same suite
 bash testing/scripts/run.sh integration      # against a running stack
-bash testing/scripts/run.sh e2e              # Playwright UI suite; extra arguments go to playwright (e.g. --project=smoke)
+bash testing/scripts/run.sh api              # Bruno in $NOTAIRE_APP_ROOT (API on :8080)
+bash testing/scripts/run.sh perf-smoke       # CU74 single-user latency ceiling
+bash testing/scripts/run.sh smoke            # Playwright project smoke
+bash testing/scripts/run.sh regression       # Playwright project chromium
+bash testing/scripts/run.sh e2e              # all Playwright projects; extra arguments go to playwright
 bash testing/scripts/test.sh                 # same as integration; the stable entry point
 ```
+
+The plan, the case spec and the generated matrix are in [the test plan](test-plan/MTP-001-master-test-plan.md).
 
 The database suite prints one `PASS` or `FAIL` line per check, ends with
 `Database V&V: N passed, M failed`, and exits non-zero on any failure.

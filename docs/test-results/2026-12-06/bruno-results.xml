@@ -1,0 +1,1424 @@
+<?xml version="1.0"?>
+<testsuites>
+  <testsuite name="Login" file="00-auth/01-login.yml" errors="0" failures="0" skipped="0" tests="5" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.438">
+    <testcase name="Status 200" status="pass" classname="00-auth/01-login" time="0.088"/>
+    <testcase name="Response has valid field" status="pass" classname="00-auth/01-login" time="0.088"/>
+    <testcase name="admin login is valid" status="pass" classname="00-auth/01-login" time="0.088"/>
+    <testcase name="Stores user_id on success" status="pass" classname="00-auth/01-login" time="0.088"/>
+    <testcase name="Stores JWT token on success" status="pass" classname="00-auth/01-login" time="0.088"/>
+  </testsuite>
+  <testsuite name="Login invalid credentials" file="00-auth/02-login-invalid.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.361">
+    <testcase name="Status 200" status="pass" classname="00-auth/02-login-invalid" time="0.120"/>
+    <testcase name="valid is false" status="pass" classname="00-auth/02-login-invalid" time="0.120"/>
+    <testcase name="No JWT token is issued" status="pass" classname="00-auth/02-login-invalid" time="0.120"/>
+  </testsuite>
+  <testsuite name="Rate limit - failed attempt 1/5" file="00-auth/03-rate-limit-fail-1.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.173">
+    <testcase name="Status 200 (not yet locked)" status="pass" classname="00-auth/03-rate-limit-fail-1" time="0.086"/>
+    <testcase name="valid is false" status="pass" classname="00-auth/03-rate-limit-fail-1" time="0.086"/>
+  </testsuite>
+  <testsuite name="Rate limit - failed attempt 2/5" file="00-auth/04-rate-limit-fail-2.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.094">
+    <testcase name="Status 200 (not yet locked)" status="pass" classname="00-auth/04-rate-limit-fail-2" time="0.047"/>
+    <testcase name="valid is false" status="pass" classname="00-auth/04-rate-limit-fail-2" time="0.047"/>
+  </testsuite>
+  <testsuite name="Rate limit - failed attempt 3/5" file="00-auth/05-rate-limit-fail-3.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.092">
+    <testcase name="Status 200 (not yet locked)" status="pass" classname="00-auth/05-rate-limit-fail-3" time="0.046"/>
+    <testcase name="valid is false" status="pass" classname="00-auth/05-rate-limit-fail-3" time="0.046"/>
+  </testsuite>
+  <testsuite name="Rate limit - failed attempt 4/5" file="00-auth/06-rate-limit-fail-4.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.090">
+    <testcase name="Status 200 (not yet locked)" status="pass" classname="00-auth/06-rate-limit-fail-4" time="0.045"/>
+    <testcase name="valid is false" status="pass" classname="00-auth/06-rate-limit-fail-4" time="0.045"/>
+  </testsuite>
+  <testsuite name="Rate limit - failed attempt 5/5 (reaches max-attempts)" file="00-auth/07-rate-limit-fail-5.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.088">
+    <testcase name="Status 200 (lockout recorded after this response)" status="pass" classname="00-auth/07-rate-limit-fail-5" time="0.044"/>
+    <testcase name="valid is false" status="pass" classname="00-auth/07-rate-limit-fail-5" time="0.044"/>
+  </testsuite>
+  <testsuite name="Rate limit - account locked (429)" file="00-auth/08-rate-limit-locked.yml" errors="0" failures="0" skipped="0" tests="4" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.091">
+    <testcase name="Status 429 (Too Many Requests)" status="pass" classname="00-auth/08-rate-limit-locked" time="0.023"/>
+    <testcase name="valid is false" status="pass" classname="00-auth/08-rate-limit-locked" time="0.023"/>
+    <testcase name="Response has an error message" status="pass" classname="00-auth/08-rate-limit-locked" time="0.023"/>
+    <testcase name="No JWT token is issued" status="pass" classname="00-auth/08-rate-limit-locked" time="0.023"/>
+  </testsuite>
+  <testsuite name="List audit records" file="audit-records/01-list.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.122">
+    <testcase name="Status 200" status="pass" classname="audit-records/01-list" time="0.041"/>
+    <testcase name="Paged body with content array" status="pass" classname="audit-records/01-list" time="0.041"/>
+    <testcase name="Each entry has expected audit fields" status="pass" classname="audit-records/01-list" time="0.041"/>
+  </testsuite>
+  <testsuite name="Reject POST audit-log" file="audit-records/02-post-denied.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.093">
+    <testcase name="Status 405 Method Not Allowed" status="pass" classname="audit-records/02-post-denied" time="0.093"/>
+  </testsuite>
+  <testsuite name="Reject PUT audit-log" file="audit-records/03-put-denied.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.083">
+    <testcase name="Status 405 Method Not Allowed" status="pass" classname="audit-records/03-put-denied" time="0.083"/>
+  </testsuite>
+  <testsuite name="Reject DELETE audit-log" file="audit-records/04-delete-denied.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.083">
+    <testcase name="Status 405 Method Not Allowed" status="pass" classname="audit-records/04-delete-denied" time="0.083"/>
+  </testsuite>
+  <testsuite name="Filter audit records by user and date range" file="audit-records/05-filter-user-date.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.100">
+    <testcase name="Status 200" status="pass" classname="audit-records/05-filter-user-date" time="0.050"/>
+    <testcase name="Paged body; every row belongs to user 1" status="pass" classname="audit-records/05-filter-user-date" time="0.050"/>
+  </testsuite>
+  <testsuite name="Audit filter rejects a bad date" file="audit-records/06-filter-bad-date.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.084">
+    <testcase name="Status 400 (from after to)" status="pass" classname="audit-records/06-filter-bad-date" time="0.084"/>
+  </testsuite>
+  <testsuite name="Setup - Create auxiliary folio type" file="auxiliary-protocol/00-create-aux-folio-type.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.162">
+    <testcase name="Status 201" status="pass" classname="auxiliary-protocol/00-create-aux-folio-type" time="0.081"/>
+    <testcase name="Stores folio type id" status="pass" classname="auxiliary-protocol/00-create-aux-folio-type" time="0.081"/>
+  </testsuite>
+  <testsuite name="Setup - Create notary" file="auxiliary-protocol/01-create-notary.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.163">
+    <testcase name="Status 201" status="pass" classname="auxiliary-protocol/01-create-notary" time="0.082"/>
+    <testcase name="Stores notary id" status="pass" classname="auxiliary-protocol/01-create-notary" time="0.082"/>
+  </testsuite>
+  <testsuite name="Setup - Create available auxiliary folio" file="auxiliary-protocol/02-create-folio.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.092">
+    <testcase name="Status 201" status="pass" classname="auxiliary-protocol/02-create-folio" time="0.046"/>
+    <testcase name="Stores folio id" status="pass" classname="auxiliary-protocol/02-create-folio" time="0.046"/>
+  </testsuite>
+  <testsuite name="List available auxiliary folios" file="auxiliary-protocol/03-list-available.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.087">
+    <testcase name="Status 200" status="pass" classname="auxiliary-protocol/03-list-available" time="0.044"/>
+    <testcase name="Response is array containing our folio" status="pass" classname="auxiliary-protocol/03-list-available" time="0.044"/>
+  </testsuite>
+  <testsuite name="Start auxiliary protocol deed" file="auxiliary-protocol/04-start-deed.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.101">
+    <testcase name="Status 201" status="pass" classname="auxiliary-protocol/04-start-deed" time="0.051"/>
+    <testcase name="Returns deed id" status="pass" classname="auxiliary-protocol/04-start-deed" time="0.051"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete notary (may 409)" file="auxiliary-protocol/05-teardown-notary.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.099">
+    <testcase name="Status 200/204 or 409" status="pass" classname="auxiliary-protocol/05-teardown-notary" time="0.099"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete folio type (may 409)" file="auxiliary-protocol/06-teardown-folio-type.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.096">
+    <testcase name="Status 200/204 or 409" status="pass" classname="auxiliary-protocol/06-teardown-folio-type" time="0.096"/>
+  </testsuite>
+  <testsuite name="Setup - Create procedure type" file="budget-templates/00a-create-procedure-type.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.089">
+    <testcase name="Status 201 Created" status="pass" classname="budget-templates/00a-create-procedure-type" time="0.044"/>
+    <testcase name="Stores the procedure type id" status="pass" classname="budget-templates/00a-create-procedure-type" time="0.044"/>
+  </testsuite>
+  <testsuite name="Setup - Create concept" file="budget-templates/00b-create-concept.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.093">
+    <testcase name="Status 201 Created" status="pass" classname="budget-templates/00b-create-concept" time="0.046"/>
+    <testcase name="Stores the concept id" status="pass" classname="budget-templates/00b-create-concept" time="0.046"/>
+  </testsuite>
+  <testsuite name="Create budget template" file="budget-templates/01-create.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.100">
+    <testcase name="Status 201 Created" status="pass" classname="budget-templates/01-create" time="0.100"/>
+  </testsuite>
+  <testsuite name="List budget templates" file="budget-templates/02-list.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.095">
+    <testcase name="Status 200 OK" status="pass" classname="budget-templates/02-list" time="0.047"/>
+    <testcase name="Contains the created template" status="pass" classname="budget-templates/02-list" time="0.047"/>
+  </testsuite>
+  <testsuite name="List budget templates by procedure type" file="budget-templates/03-get-by-procedure-type.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.095">
+    <testcase name="Status 200 OK" status="pass" classname="budget-templates/03-get-by-procedure-type" time="0.048"/>
+    <testcase name="Contains the created template" status="pass" classname="budget-templates/03-get-by-procedure-type" time="0.048"/>
+  </testsuite>
+  <testsuite name="Update budget template" file="budget-templates/04-update.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.093">
+    <testcase name="Status 200 OK" status="pass" classname="budget-templates/04-update" time="0.093"/>
+  </testsuite>
+  <testsuite name="Delete budget template" file="budget-templates/05-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.090">
+    <testcase name="Status 204 No Content" status="pass" classname="budget-templates/05-delete" time="0.090"/>
+  </testsuite>
+  <testsuite name="Verify budget template deleted" file="budget-templates/06-verify-delete.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.090">
+    <testcase name="Status 200 OK" status="pass" classname="budget-templates/06-verify-delete" time="0.045"/>
+    <testcase name="Template list for the procedure type is empty" status="pass" classname="budget-templates/06-verify-delete" time="0.045"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete concept" file="budget-templates/07-teardown-delete-concept.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.102">
+    <testcase name="Status 204 No Content" status="pass" classname="budget-templates/07-teardown-delete-concept" time="0.102"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete procedure type" file="budget-templates/08-teardown-delete-procedure-type.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.094">
+    <testcase name="Status 200 or 204" status="pass" classname="budget-templates/08-teardown-delete-procedure-type" time="0.094"/>
+  </testsuite>
+  <testsuite name="Create budget" file="budgets/01-create.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.090">
+    <testcase name="Status 201 Created" status="pass" classname="budgets/01-create" time="0.045"/>
+    <testcase name="Returns idBudget" status="pass" classname="budgets/01-create" time="0.045"/>
+  </testsuite>
+  <testsuite name="List budgets" file="budgets/02-list.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.087">
+    <testcase name="Status 200 OK" status="pass" classname="budgets/02-list" time="0.044"/>
+    <testcase name="Created budget is listed" status="pass" classname="budgets/02-list" time="0.044"/>
+  </testsuite>
+  <testsuite name="Get budget by ID" file="budgets/03-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.086">
+    <testcase name="Status 200 OK" status="pass" classname="budgets/03-get-by-id" time="0.043"/>
+    <testcase name="Returns the budget" status="pass" classname="budgets/03-get-by-id" time="0.043"/>
+  </testsuite>
+  <testsuite name="List budgets by person" file="budgets/04-by-person.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.089">
+    <testcase name="Status 200 OK" status="pass" classname="budgets/04-by-person" time="0.045"/>
+    <testcase name="Contains the created budget" status="pass" classname="budgets/04-by-person" time="0.045"/>
+  </testsuite>
+  <testsuite name="Search budgets by status" file="budgets/05-search.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.085">
+    <testcase name="Status 200 OK" status="pass" classname="budgets/05-search" time="0.043"/>
+    <testcase name="Finds the created budget by its status" status="pass" classname="budgets/05-search" time="0.043"/>
+  </testsuite>
+  <testsuite name="Update budget" file="budgets/06-update.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.096">
+    <testcase name="Status 200 OK" status="pass" classname="budgets/06-update" time="0.096"/>
+  </testsuite>
+  <testsuite name="Verify budget update" file="budgets/07-verify-update.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.082">
+    <testcase name="Status 200 OK" status="pass" classname="budgets/07-verify-update" time="0.041"/>
+    <testcase name="Update persisted" status="pass" classname="budgets/07-verify-update" time="0.041"/>
+  </testsuite>
+  <testsuite name="Delete budget" file="budgets/08-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.089">
+    <testcase name="Status 204 No Content" status="pass" classname="budgets/08-delete" time="0.089"/>
+  </testsuite>
+  <testsuite name="Verify budget deleted" file="budgets/09-verify-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.085">
+    <testcase name="Status 404 after delete" status="pass" classname="budgets/09-verify-delete" time="0.085"/>
+  </testsuite>
+  <testsuite name="Create budget with an unknown status" file="budgets/10-create-invalid-status.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.084">
+    <testcase name="Status 400 Bad Request" status="pass" classname="budgets/10-create-invalid-status" time="0.042"/>
+    <testcase name="Names the accepted values" status="pass" classname="budgets/10-create-invalid-status" time="0.042"/>
+  </testsuite>
+  <testsuite name="Create concept" file="concepts/01-create.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.087">
+    <testcase name="Status is 201 Created" status="pass" classname="concepts/01-create" time="0.029"/>
+    <testcase name="Body returns the created concept with idConcept" status="pass" classname="concepts/01-create" time="0.029"/>
+    <testcase name="Default enabled is true on create" status="pass" classname="concepts/01-create" time="0.029"/>
+  </testsuite>
+  <testsuite name="List concepts" file="concepts/02-list.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.084">
+    <testcase name="Status 200" status="pass" classname="concepts/02-list" time="0.028"/>
+    <testcase name="Response is an array" status="pass" classname="concepts/02-list" time="0.028"/>
+    <testcase name="Created concept is present in the list" status="pass" classname="concepts/02-list" time="0.028"/>
+  </testsuite>
+  <testsuite name="Get concept by ID" file="concepts/03-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.084">
+    <testcase name="Status 200" status="pass" classname="concepts/03-get-by-id" time="0.042"/>
+    <testcase name="Returns the requested concept" status="pass" classname="concepts/03-get-by-id" time="0.042"/>
+  </testsuite>
+  <testsuite name="Update concept" file="concepts/04-update.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.118">
+    <testcase name="Status 200 (no NPE when enabled omitted)" status="pass" classname="concepts/04-update" time="0.118"/>
+  </testsuite>
+  <testsuite name="Verify concept update" file="concepts/05-verify-update.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.083">
+    <testcase name="Status 200" status="pass" classname="concepts/05-verify-update" time="0.041"/>
+    <testcase name="Update was persisted" status="pass" classname="concepts/05-verify-update" time="0.041"/>
+  </testsuite>
+  <testsuite name="Delete concept" file="concepts/06-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.088">
+    <testcase name="Status 204 No Content" status="pass" classname="concepts/06-delete" time="0.088"/>
+  </testsuite>
+  <testsuite name="Verify concept deleted" file="concepts/07-verify-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.083">
+    <testcase name="Status 404 after delete" status="pass" classname="concepts/07-verify-delete" time="0.083"/>
+  </testsuite>
+  <testsuite name="Create with empty body is rejected" file="concepts/08-create-empty-body.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.093">
+    <testcase name="Status 400 Bad Request" status="pass" classname="concepts/08-create-empty-body" time="0.047"/>
+    <testcase name="Standard ErrorResponse with validation or constraint message" status="pass" classname="concepts/08-create-empty-body" time="0.047"/>
+  </testsuite>
+  <testsuite name="Create copy" file="copies/01-create.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.166">
+    <testcase name="Status 201" status="pass" classname="copies/01-create" time="0.083"/>
+    <testcase name="Returns idCopy" status="pass" classname="copies/01-create" time="0.083"/>
+  </testsuite>
+  <testsuite name="List copies" file="copies/02-list.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.089">
+    <testcase name="Status 200" status="pass" classname="copies/02-list" time="0.045"/>
+    <testcase name="Created copy listed" status="pass" classname="copies/02-list" time="0.045"/>
+  </testsuite>
+  <testsuite name="Get copy by ID" file="copies/03-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.088">
+    <testcase name="Status 200" status="pass" classname="copies/03-get-by-id" time="0.044"/>
+    <testcase name="Returns id" status="pass" classname="copies/03-get-by-id" time="0.044"/>
+  </testsuite>
+  <testsuite name="Update copy" file="copies/04-update.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.092">
+    <testcase name="Status 200" status="pass" classname="copies/04-update" time="0.092"/>
+  </testsuite>
+  <testsuite name="Verify copy update" file="copies/05-verify-update.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.083">
+    <testcase name="Status 200" status="pass" classname="copies/05-verify-update" time="0.041"/>
+    <testcase name="Notes updated" status="pass" classname="copies/05-verify-update" time="0.041"/>
+  </testsuite>
+  <testsuite name="Delete copy" file="copies/06-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.092">
+    <testcase name="Status 204 No Content" status="pass" classname="copies/06-delete" time="0.092"/>
+  </testsuite>
+  <testsuite name="Verify copy deleted" file="copies/07-verify-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.087">
+    <testcase name="Status 404 after delete" status="pass" classname="copies/07-verify-delete" time="0.087"/>
+  </testsuite>
+  <testsuite name="Create with empty body is rejected" file="copies/08-create-empty-body.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.083">
+    <testcase name="Status 400 Bad Request" status="pass" classname="copies/08-create-empty-body" time="0.041"/>
+    <testcase name="Standard ErrorResponse naming the required fields" status="pass" classname="copies/08-create-empty-body" time="0.041"/>
+  </testsuite>
+  <testsuite name="Search deeds by number" file="deeds/01-search.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.089">
+    <testcase name="Status 200 OK" status="pass" classname="deeds/01-search" time="0.044"/>
+    <testcase name="Returns array" status="pass" classname="deeds/01-search" time="0.044"/>
+  </testsuite>
+  <testsuite name="List deeds in one status" file="deeds/02-list-by-status.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.119">
+    <testcase name="Status 200 OK" status="pass" classname="deeds/02-list-by-status" time="0.040"/>
+    <testcase name="Is a page" status="pass" classname="deeds/02-list-by-status" time="0.040"/>
+    <testcase name="Only signed deeds" status="pass" classname="deeds/02-list-by-status" time="0.040"/>
+  </testsuite>
+  <testsuite name="List deeds with an unknown status" file="deeds/03-list-invalid-status.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.103">
+    <testcase name="Status 400 Bad Request" status="pass" classname="deeds/03-list-invalid-status" time="0.052"/>
+    <testcase name="Names the accepted values" status="pass" classname="deeds/03-list-invalid-status" time="0.052"/>
+  </testsuite>
+  <testsuite name="Setup - Create procedure type" file="document-cost-templates/00-create-procedure-type.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.156">
+    <testcase name="Status 201" status="pass" classname="document-cost-templates/00-create-procedure-type" time="0.078"/>
+    <testcase name="Stores procedure type id" status="pass" classname="document-cost-templates/00-create-procedure-type" time="0.078"/>
+  </testsuite>
+  <testsuite name="Setup - Create document type" file="document-cost-templates/01-create-document-type.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.167">
+    <testcase name="Status 201" status="pass" classname="document-cost-templates/01-create-document-type" time="0.083"/>
+    <testcase name="Stores document type id" status="pass" classname="document-cost-templates/01-create-document-type" time="0.083"/>
+  </testsuite>
+  <testsuite name="Create document cost template" file="document-cost-templates/02-create.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.097">
+    <testcase name="Status 201" status="pass" classname="document-cost-templates/02-create" time="0.049"/>
+    <testcase name="Body returned" status="pass" classname="document-cost-templates/02-create" time="0.049"/>
+  </testsuite>
+  <testsuite name="Get costs by procedure type" file="document-cost-templates/03-get-by-procedure-type.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.087">
+    <testcase name="Status 200" status="pass" classname="document-cost-templates/03-get-by-procedure-type" time="0.043"/>
+    <testcase name="Response is array with at least one cost" status="pass" classname="document-cost-templates/03-get-by-procedure-type" time="0.043"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete document type (may 409 if linked)" file="document-cost-templates/04-teardown-document-type.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.106">
+    <testcase name="Status is 200/204/400/409 if linked" status="pass" classname="document-cost-templates/04-teardown-document-type" time="0.106"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete procedure type (may 409 if linked)" file="document-cost-templates/05-teardown-procedure-type.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.090">
+    <testcase name="Status is 200/204/400/409 if linked" status="pass" classname="document-cost-templates/05-teardown-procedure-type" time="0.090"/>
+  </testsuite>
+  <testsuite name="Create document type" file="document-types/01-create.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.086">
+    <testcase name="Status 201 Created" status="pass" classname="document-types/01-create" time="0.043"/>
+    <testcase name="Returns idDocumentType" status="pass" classname="document-types/01-create" time="0.043"/>
+  </testsuite>
+  <testsuite name="List document types" file="document-types/02-list.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.086">
+    <testcase name="Status 200" status="pass" classname="document-types/02-list" time="0.029"/>
+    <testcase name="Response is an array" status="pass" classname="document-types/02-list" time="0.029"/>
+    <testcase name="Created item is in the list" status="pass" classname="document-types/02-list" time="0.029"/>
+  </testsuite>
+  <testsuite name="Get document type by ID" file="document-types/03-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.084">
+    <testcase name="Status 200" status="pass" classname="document-types/03-get-by-id" time="0.042"/>
+    <testcase name="Returns the requested item" status="pass" classname="document-types/03-get-by-id" time="0.042"/>
+  </testsuite>
+  <testsuite name="Update document type" file="document-types/04-update.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.095">
+    <testcase name="Status 200 or 204" status="pass" classname="document-types/04-update" time="0.095"/>
+  </testsuite>
+  <testsuite name="Verify document type update" file="document-types/05-verify-update.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.082">
+    <testcase name="Status 200" status="pass" classname="document-types/05-verify-update" time="0.027"/>
+    <testcase name="Update persisted (name)" status="pass" classname="document-types/05-verify-update" time="0.027"/>
+    <testcase name="Update persisted (dueDays)" status="pass" classname="document-types/05-verify-update" time="0.027"/>
+  </testsuite>
+  <testsuite name="Delete document type" file="document-types/06-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.093">
+    <testcase name="Status 200 or 204" status="pass" classname="document-types/06-delete" time="0.093"/>
+  </testsuite>
+  <testsuite name="Verify document type deleted" file="document-types/07-verify-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.082">
+    <testcase name="Status 404 after delete" status="pass" classname="document-types/07-verify-delete" time="0.082"/>
+  </testsuite>
+  <testsuite name="Create with empty body is rejected" file="document-types/08-create-empty-body.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.085">
+    <testcase name="Status 400 Bad Request" status="pass" classname="document-types/08-create-empty-body" time="0.042"/>
+    <testcase name="Standard ErrorResponse with validation or constraint message" status="pass" classname="document-types/08-create-empty-body" time="0.042"/>
+  </testsuite>
+  <testsuite name="Create folio type" file="folio-types/01-create.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.088">
+    <testcase name="Status 201 Created" status="pass" classname="folio-types/01-create" time="0.044"/>
+    <testcase name="Returns idFolioType" status="pass" classname="folio-types/01-create" time="0.044"/>
+  </testsuite>
+  <testsuite name="List folio types" file="folio-types/02-list.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.086">
+    <testcase name="Status 200" status="pass" classname="folio-types/02-list" time="0.029"/>
+    <testcase name="Response is an array" status="pass" classname="folio-types/02-list" time="0.029"/>
+    <testcase name="Created item is in the list" status="pass" classname="folio-types/02-list" time="0.029"/>
+  </testsuite>
+  <testsuite name="Get folio type by ID" file="folio-types/03-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.084">
+    <testcase name="Status 200" status="pass" classname="folio-types/03-get-by-id" time="0.042"/>
+    <testcase name="Returns the requested item" status="pass" classname="folio-types/03-get-by-id" time="0.042"/>
+  </testsuite>
+  <testsuite name="Update folio type" file="folio-types/04-update.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.089">
+    <testcase name="Status 200 or 204" status="pass" classname="folio-types/04-update" time="0.089"/>
+  </testsuite>
+  <testsuite name="Verify folio type update" file="folio-types/05-verify-update.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.084">
+    <testcase name="Status 200" status="pass" classname="folio-types/05-verify-update" time="0.042"/>
+    <testcase name="Update persisted (name)" status="pass" classname="folio-types/05-verify-update" time="0.042"/>
+  </testsuite>
+  <testsuite name="Delete folio type" file="folio-types/06-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.090">
+    <testcase name="Status 204 No Content" status="pass" classname="folio-types/06-delete" time="0.090"/>
+  </testsuite>
+  <testsuite name="Verify folio type deleted" file="folio-types/07-verify-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.083">
+    <testcase name="Status 404 after delete" status="pass" classname="folio-types/07-verify-delete" time="0.083"/>
+  </testsuite>
+  <testsuite name="Create with empty body is rejected" file="folio-types/08-create-empty-body.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.085">
+    <testcase name="Status 400 Bad Request" status="pass" classname="folio-types/08-create-empty-body" time="0.043"/>
+    <testcase name="Standard ErrorResponse with validation or constraint message" status="pass" classname="folio-types/08-create-empty-body" time="0.043"/>
+  </testsuite>
+  <testsuite name="Setup - Create notary person" file="folios/00-create-notary.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.158">
+    <testcase name="Status 201 Created" status="pass" classname="folios/00-create-notary" time="0.079"/>
+    <testcase name="Stores the notary person id" status="pass" classname="folios/00-create-notary" time="0.079"/>
+  </testsuite>
+  <testsuite name="Create folio" file="folios/01-create.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.085">
+    <testcase name="Status 201 Created" status="pass" classname="folios/01-create" time="0.042"/>
+    <testcase name="Returns idFolio" status="pass" classname="folios/01-create" time="0.042"/>
+  </testsuite>
+  <testsuite name="List folios" file="folios/02-list.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.090">
+    <testcase name="Status 200 (no lazy-proxy serialization 500)" status="pass" classname="folios/02-list" time="0.030"/>
+    <testcase name="Response is an array" status="pass" classname="folios/02-list" time="0.030"/>
+    <testcase name="Created folio is in the list" status="pass" classname="folios/02-list" time="0.030"/>
+  </testsuite>
+  <testsuite name="Get folio by ID" file="folios/03-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.087">
+    <testcase name="Status 200" status="pass" classname="folios/03-get-by-id" time="0.044"/>
+    <testcase name="Returns the created folio" status="pass" classname="folios/03-get-by-id" time="0.044"/>
+  </testsuite>
+  <testsuite name="Delete folio" file="folios/04-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.090">
+    <testcase name="Status 200 or 204" status="pass" classname="folios/04-delete" time="0.090"/>
+  </testsuite>
+  <testsuite name="Verify folio deleted" file="folios/05-verify-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.082">
+    <testcase name="Status 404 after delete" status="pass" classname="folios/05-verify-delete" time="0.082"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete notary person" file="folios/06-teardown-delete-notary.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.089">
+    <testcase name="Status 204 No Content" status="pass" classname="folios/06-teardown-delete-notary" time="0.089"/>
+  </testsuite>
+  <testsuite name="Setup - Create notary person" file="history/00-create-notary.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.181">
+    <testcase name="Status 201 Created" status="pass" classname="history/00-create-notary" time="0.090"/>
+    <testcase name="Stores the notary person id" status="pass" classname="history/00-create-notary" time="0.090"/>
+  </testsuite>
+  <testsuite name="Setup - Create management" file="history/01-create-management.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.111">
+    <testcase name="Status 201 Created" status="pass" classname="history/01-create-management" time="0.055"/>
+    <testcase name="Stores the management id" status="pass" classname="history/01-create-management" time="0.055"/>
+  </testsuite>
+  <testsuite name="Create history entry" file="history/02-create.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.099">
+    <testcase name="Status 201 Created" status="pass" classname="history/02-create" time="0.033"/>
+    <testcase name="Stores the history id" status="pass" classname="history/02-create" time="0.033"/>
+    <testcase name="Persists the notes" status="pass" classname="history/02-create" time="0.033"/>
+  </testsuite>
+  <testsuite name="List history entries" file="history/03-get-all.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.089">
+    <testcase name="Status 200 OK" status="pass" classname="history/03-get-all" time="0.030"/>
+    <testcase name="Answers a page bounded by size" status="pass" classname="history/03-get-all" time="0.030"/>
+    <testcase name="First page contains the created history entry" status="pass" classname="history/03-get-all" time="0.030"/>
+  </testsuite>
+  <testsuite name="Get history entry by ID" file="history/04-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.087">
+    <testcase name="Status 200 OK" status="pass" classname="history/04-get-by-id" time="0.044"/>
+    <testcase name="Returns the matching history entry" status="pass" classname="history/04-get-by-id" time="0.044"/>
+  </testsuite>
+  <testsuite name="Get history by management" file="history/05-get-by-management.yml" errors="0" failures="0" skipped="0" tests="4" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.199">
+    <testcase name="Status 200 OK" status="pass" classname="history/05-get-by-management" time="0.050"/>
+    <testcase name="Contains the created history entry" status="pass" classname="history/05-get-by-management" time="0.050"/>
+    <testcase name="#1383 ordered by date, then idHistory" status="pass" classname="history/05-get-by-management" time="0.050"/>
+    <testcase name="#1383 history endpoint returns the same order" status="pass" classname="history/05-get-by-management" time="0.050"/>
+  </testsuite>
+  <testsuite name="Update history entry" file="history/06-update.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.091">
+    <testcase name="Status 200 OK" status="pass" classname="history/06-update" time="0.091"/>
+  </testsuite>
+  <testsuite name="Verify history entry update" file="history/07-verify-update.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.087">
+    <testcase name="Status 200 OK" status="pass" classname="history/07-verify-update" time="0.043"/>
+    <testcase name="Reflects the updated notes and status" status="pass" classname="history/07-verify-update" time="0.043"/>
+  </testsuite>
+  <testsuite name="Delete history entry" file="history/08-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.095">
+    <testcase name="Status 204 No Content" status="pass" classname="history/08-delete" time="0.095"/>
+  </testsuite>
+  <testsuite name="Verify history entry deleted" file="history/09-verify-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.082">
+    <testcase name="Status 404 Not Found" status="pass" classname="history/09-verify-delete" time="0.082"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete management" file="history/10-teardown-delete-management.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.188">
+    <testcase name="Status 204 No Content" status="pass" classname="history/10-teardown-delete-management" time="0.188"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete notary person" file="history/11-teardown-delete-notary.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.090">
+    <testcase name="Status 204 No Content" status="pass" classname="history/11-teardown-delete-notary" time="0.090"/>
+  </testsuite>
+  <testsuite name="Create identification type" file="identification-types/01-create.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.171">
+    <testcase name="Status 201 Created" status="pass" classname="identification-types/01-create" time="0.085"/>
+    <testcase name="Returns idIdentificationType" status="pass" classname="identification-types/01-create" time="0.085"/>
+  </testsuite>
+  <testsuite name="List identification types" file="identification-types/02-list.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.084">
+    <testcase name="Status 200" status="pass" classname="identification-types/02-list" time="0.028"/>
+    <testcase name="Response is an array" status="pass" classname="identification-types/02-list" time="0.028"/>
+    <testcase name="Created item is in the list" status="pass" classname="identification-types/02-list" time="0.028"/>
+  </testsuite>
+  <testsuite name="Get identification type by ID" file="identification-types/03-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.084">
+    <testcase name="Status 200" status="pass" classname="identification-types/03-get-by-id" time="0.042"/>
+    <testcase name="Returns the requested item" status="pass" classname="identification-types/03-get-by-id" time="0.042"/>
+  </testsuite>
+  <testsuite name="Update identification type" file="identification-types/04-update.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.091">
+    <testcase name="Status 200 or 204" status="pass" classname="identification-types/04-update" time="0.091"/>
+  </testsuite>
+  <testsuite name="Verify identification type update" file="identification-types/05-verify-update.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.080">
+    <testcase name="Status 200" status="pass" classname="identification-types/05-verify-update" time="0.040"/>
+    <testcase name="Update persisted (name)" status="pass" classname="identification-types/05-verify-update" time="0.040"/>
+  </testsuite>
+  <testsuite name="Create identification type with an existing name (409)" file="identification-types/06-create-duplicate-name.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.153">
+    <testcase name="Status 409 Conflict" status="pass" classname="identification-types/06-create-duplicate-name" time="0.077"/>
+    <testcase name="Says the name exists" status="pass" classname="identification-types/06-create-duplicate-name" time="0.077"/>
+  </testsuite>
+  <testsuite name="Create a person that uses the identification type" file="identification-types/07-create-person-with-type.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.160">
+    <testcase name="Status 201 Created" status="pass" classname="identification-types/07-create-person-with-type" time="0.080"/>
+    <testcase name="Person uses the type" status="pass" classname="identification-types/07-create-person-with-type" time="0.080"/>
+  </testsuite>
+  <testsuite name="Delete an identification type that people use (409)" file="identification-types/08-delete-in-use.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.087">
+    <testcase name="Status 409 Conflict" status="pass" classname="identification-types/08-delete-in-use" time="0.043"/>
+    <testcase name="Says the type is in use" status="pass" classname="identification-types/08-delete-in-use" time="0.043"/>
+  </testsuite>
+  <testsuite name="Delete the person that used the identification type" file="identification-types/09-delete-person.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.089">
+    <testcase name="Status 204 No Content (person still existed)" status="pass" classname="identification-types/09-delete-person" time="0.089"/>
+  </testsuite>
+  <testsuite name="Delete identification type" file="identification-types/10-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.087">
+    <testcase name="Status 204 No Content" status="pass" classname="identification-types/10-delete" time="0.087"/>
+  </testsuite>
+  <testsuite name="Verify identification type deleted" file="identification-types/11-verify-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.082">
+    <testcase name="Status 404 after delete" status="pass" classname="identification-types/11-verify-delete" time="0.082"/>
+  </testsuite>
+  <testsuite name="Create without characters is rejected" file="identification-types/12-create-missing-characters.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.082">
+    <testcase name="Status 400 Bad Request (not 500)" status="pass" classname="identification-types/12-create-missing-characters" time="0.082"/>
+  </testsuite>
+  <testsuite name="Create with non-numeric characters is rejected" file="identification-types/13-create-invalid-characters.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.086">
+    <testcase name="Status 400 Bad Request" status="pass" classname="identification-types/13-create-invalid-characters" time="0.086"/>
+  </testsuite>
+  <testsuite name="Setup - Create budget" file="items/00-create-budget.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.087">
+    <testcase name="Status 201 Created" status="pass" classname="items/00-create-budget" time="0.043"/>
+    <testcase name="Stores the budget id" status="pass" classname="items/00-create-budget" time="0.043"/>
+  </testsuite>
+  <testsuite name="Create item" file="items/01-create.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.105">
+    <testcase name="Status 201 Created" status="pass" classname="items/01-create" time="0.035"/>
+    <testcase name="Stores the item id" status="pass" classname="items/01-create" time="0.035"/>
+    <testcase name="Persists name and type" status="pass" classname="items/01-create" time="0.035"/>
+  </testsuite>
+  <testsuite name="Create surcharge without reason - rejected" file="items/02-create-surcharge-without-reason-rejected.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.084">
+    <testcase name="Status 400 Bad Request" status="pass" classname="items/02-create-surcharge-without-reason-rejected" time="0.084"/>
+  </testsuite>
+  <testsuite name="List items" file="items/03-get-all.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.082">
+    <testcase name="Status 200 OK" status="pass" classname="items/03-get-all" time="0.041"/>
+    <testcase name="Includes the created item" status="pass" classname="items/03-get-all" time="0.041"/>
+  </testsuite>
+  <testsuite name="Get item by ID" file="items/04-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.083">
+    <testcase name="Status 200 OK" status="pass" classname="items/04-get-by-id" time="0.041"/>
+    <testcase name="Returns the correct item" status="pass" classname="items/04-get-by-id" time="0.041"/>
+  </testsuite>
+  <testsuite name="List items by budget" file="items/05-get-by-budget.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.082">
+    <testcase name="Status 200 OK" status="pass" classname="items/05-get-by-budget" time="0.041"/>
+    <testcase name="Includes the created item" status="pass" classname="items/05-get-by-budget" time="0.041"/>
+  </testsuite>
+  <testsuite name="Update item" file="items/06-update.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.088">
+    <testcase name="Status 200 OK" status="pass" classname="items/06-update" time="0.088"/>
+  </testsuite>
+  <testsuite name="Verify item update" file="items/07-verify-update.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.082">
+    <testcase name="Status 200 OK" status="pass" classname="items/07-verify-update" time="0.041"/>
+    <testcase name="Persists the updated value and name" status="pass" classname="items/07-verify-update" time="0.041"/>
+  </testsuite>
+  <testsuite name="Delete item" file="items/08-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.098">
+    <testcase name="Status 204 No Content" status="pass" classname="items/08-delete" time="0.098"/>
+  </testsuite>
+  <testsuite name="Verify item deleted" file="items/09-verify-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.080">
+    <testcase name="Status 404 after delete" status="pass" classname="items/09-verify-delete" time="0.080"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete budget" file="items/10-teardown-delete-budget.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.088">
+    <testcase name="Status 204 No Content" status="pass" classname="items/10-teardown-delete-budget" time="0.088"/>
+  </testsuite>
+  <testsuite name="Create management status" file="management-statuses/01-create.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.088">
+    <testcase name="Status 201 Created" status="pass" classname="management-statuses/01-create" time="0.044"/>
+    <testcase name="Returns idManagementStatus" status="pass" classname="management-statuses/01-create" time="0.044"/>
+  </testsuite>
+  <testsuite name="List management statuses" file="management-statuses/02-list.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.082">
+    <testcase name="Status 200" status="pass" classname="management-statuses/02-list" time="0.027"/>
+    <testcase name="Response is an array" status="pass" classname="management-statuses/02-list" time="0.027"/>
+    <testcase name="Created item is in the list" status="pass" classname="management-statuses/02-list" time="0.027"/>
+  </testsuite>
+  <testsuite name="Get management status by ID" file="management-statuses/03-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.081">
+    <testcase name="Status 200" status="pass" classname="management-statuses/03-get-by-id" time="0.040"/>
+    <testcase name="Returns the requested item" status="pass" classname="management-statuses/03-get-by-id" time="0.040"/>
+  </testsuite>
+  <testsuite name="Update management status" file="management-statuses/04-update.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.093">
+    <testcase name="Status 200 or 204" status="pass" classname="management-statuses/04-update" time="0.093"/>
+  </testsuite>
+  <testsuite name="Verify management status update" file="management-statuses/05-verify-update.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.088">
+    <testcase name="Status 200" status="pass" classname="management-statuses/05-verify-update" time="0.044"/>
+    <testcase name="Update persisted (name)" status="pass" classname="management-statuses/05-verify-update" time="0.044"/>
+  </testsuite>
+  <testsuite name="Delete management status" file="management-statuses/06-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.088">
+    <testcase name="Status 204 No Content" status="pass" classname="management-statuses/06-delete" time="0.088"/>
+  </testsuite>
+  <testsuite name="Verify management status deleted" file="management-statuses/07-verify-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.083">
+    <testcase name="Status 404 after delete" status="pass" classname="management-statuses/07-verify-delete" time="0.083"/>
+  </testsuite>
+  <testsuite name="Create with empty body is rejected" file="management-statuses/08-create-empty-body.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.085">
+    <testcase name="Status 400 Bad Request" status="pass" classname="management-statuses/08-create-empty-body" time="0.042"/>
+    <testcase name="Standard ErrorResponse with validation or constraint message" status="pass" classname="management-statuses/08-create-empty-body" time="0.042"/>
+  </testsuite>
+  <testsuite name="Setup - Create notary" file="managements/00-create-notary.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.159">
+    <testcase name="Status 201" status="pass" classname="managements/00-create-notary" time="0.080"/>
+    <testcase name="Stores notary id" status="pass" classname="managements/00-create-notary" time="0.080"/>
+  </testsuite>
+  <testsuite name="Create management" file="managements/01-create.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.086">
+    <testcase name="Status 201" status="pass" classname="managements/01-create" time="0.043"/>
+    <testcase name="Returns idManagement" status="pass" classname="managements/01-create" time="0.043"/>
+  </testsuite>
+  <testsuite name="List managements" file="managements/02-list.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.089">
+    <testcase name="Status 200" status="pass" classname="managements/02-list" time="0.045"/>
+    <testcase name="Response has content or is array" status="pass" classname="managements/02-list" time="0.045"/>
+  </testsuite>
+  <testsuite name="Get management by ID" file="managements/03-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.084">
+    <testcase name="Status 200" status="pass" classname="managements/03-get-by-id" time="0.042"/>
+    <testcase name="Returns idManagement" status="pass" classname="managements/03-get-by-id" time="0.042"/>
+  </testsuite>
+  <testsuite name="Get management by number" file="managements/04-get-by-number.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.085">
+    <testcase name="Status 200" status="pass" classname="managements/04-get-by-number" time="0.085"/>
+  </testsuite>
+  <testsuite name="Get current status" file="managements/05-current-status.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.084">
+    <testcase name="Status 200 with current status" status="pass" classname="managements/05-current-status" time="0.084"/>
+  </testsuite>
+  <testsuite name="Get case summary" file="managements/05b-case-summary.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.092">
+    <testcase name="Status 200 with the management header and no deeds" status="pass" classname="managements/05b-case-summary" time="0.046"/>
+    <testcase name="Documents are an array; seeded required documents (#773) are pending" status="pass" classname="managements/05b-case-summary" time="0.046"/>
+  </testsuite>
+  <testsuite name="Update management" file="managements/06-update.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.089">
+    <testcase name="Status 200" status="pass" classname="managements/06-update" time="0.089"/>
+  </testsuite>
+  <testsuite name="Verify management update" file="managements/07-verify-update.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.080">
+    <testcase name="Status 200" status="pass" classname="managements/07-verify-update" time="0.040"/>
+    <testcase name="Heading updated" status="pass" classname="managements/07-verify-update" time="0.040"/>
+  </testsuite>
+  <testsuite name="Delete management" file="managements/08-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.175">
+    <testcase name="Status 204 No Content" status="pass" classname="managements/08-delete" time="0.175"/>
+  </testsuite>
+  <testsuite name="Verify management deleted" file="managements/09-verify-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.080">
+    <testcase name="Status 404 after delete" status="pass" classname="managements/09-verify-delete" time="0.080"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete notary" file="managements/10-teardown-notary.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.087">
+    <testcase name="Status 200 or 204" status="pass" classname="managements/10-teardown-notary" time="0.087"/>
+  </testsuite>
+  <testsuite name="Document re-entry with empty body is rejected" file="managements/11-reentry-empty-body.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.083">
+    <testcase name="Status 400 Bad Request" status="pass" classname="managements/11-reentry-empty-body" time="0.041"/>
+    <testcase name="Standard ErrorResponse naming the required fields" status="pass" classname="managements/11-reentry-empty-body" time="0.041"/>
+  </testsuite>
+  <testsuite name="Setup - Create notary" file="notebooks/00-create-notary.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.157">
+    <testcase name="Status 201" status="pass" classname="notebooks/00-create-notary" time="0.078"/>
+    <testcase name="Stores notary id" status="pass" classname="notebooks/00-create-notary" time="0.078"/>
+  </testsuite>
+  <testsuite name="Setup - Create folio 1" file="notebooks/02-create-folio-01.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.092">
+    <testcase name="Status 201" status="pass" classname="notebooks/02-create-folio-01" time="0.046"/>
+    <testcase name="Stores folio id 1" status="pass" classname="notebooks/02-create-folio-01" time="0.046"/>
+  </testsuite>
+  <testsuite name="Setup - Create folio 2" file="notebooks/03-create-folio-02.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.084">
+    <testcase name="Status 201" status="pass" classname="notebooks/03-create-folio-02" time="0.042"/>
+    <testcase name="Stores folio id 2" status="pass" classname="notebooks/03-create-folio-02" time="0.042"/>
+  </testsuite>
+  <testsuite name="Setup - Create folio 3" file="notebooks/04-create-folio-03.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.086">
+    <testcase name="Status 201" status="pass" classname="notebooks/04-create-folio-03" time="0.043"/>
+    <testcase name="Stores folio id 3" status="pass" classname="notebooks/04-create-folio-03" time="0.043"/>
+  </testsuite>
+  <testsuite name="Setup - Create folio 4" file="notebooks/05-create-folio-04.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.083">
+    <testcase name="Status 201" status="pass" classname="notebooks/05-create-folio-04" time="0.042"/>
+    <testcase name="Stores folio id 4" status="pass" classname="notebooks/05-create-folio-04" time="0.042"/>
+  </testsuite>
+  <testsuite name="Setup - Create folio 5" file="notebooks/06-create-folio-05.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.086">
+    <testcase name="Status 201" status="pass" classname="notebooks/06-create-folio-05" time="0.043"/>
+    <testcase name="Stores folio id 5" status="pass" classname="notebooks/06-create-folio-05" time="0.043"/>
+  </testsuite>
+  <testsuite name="Setup - Create folio 6" file="notebooks/07-create-folio-06.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.085">
+    <testcase name="Status 201" status="pass" classname="notebooks/07-create-folio-06" time="0.042"/>
+    <testcase name="Stores folio id 6" status="pass" classname="notebooks/07-create-folio-06" time="0.042"/>
+  </testsuite>
+  <testsuite name="Setup - Create folio 7" file="notebooks/08-create-folio-07.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.085">
+    <testcase name="Status 201" status="pass" classname="notebooks/08-create-folio-07" time="0.043"/>
+    <testcase name="Stores folio id 7" status="pass" classname="notebooks/08-create-folio-07" time="0.043"/>
+  </testsuite>
+  <testsuite name="Setup - Create folio 8" file="notebooks/09-create-folio-08.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.086">
+    <testcase name="Status 201" status="pass" classname="notebooks/09-create-folio-08" time="0.043"/>
+    <testcase name="Stores folio id 8" status="pass" classname="notebooks/09-create-folio-08" time="0.043"/>
+  </testsuite>
+  <testsuite name="Setup - Create folio 9" file="notebooks/10-create-folio-09.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.087">
+    <testcase name="Status 201" status="pass" classname="notebooks/10-create-folio-09" time="0.044"/>
+    <testcase name="Stores folio id 9" status="pass" classname="notebooks/10-create-folio-09" time="0.044"/>
+  </testsuite>
+  <testsuite name="Setup - Create folio 10" file="notebooks/11-create-folio-10.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.086">
+    <testcase name="Status 201" status="pass" classname="notebooks/11-create-folio-10" time="0.043"/>
+    <testcase name="Stores folio id 10" status="pass" classname="notebooks/11-create-folio-10" time="0.043"/>
+  </testsuite>
+  <testsuite name="Create notebook" file="notebooks/12-create.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.170">
+    <testcase name="Status 201" status="pass" classname="notebooks/12-create" time="0.085"/>
+    <testcase name="Returns idNotebook" status="pass" classname="notebooks/12-create" time="0.085"/>
+  </testsuite>
+  <testsuite name="List notebooks" file="notebooks/13-list.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.084">
+    <testcase name="Status 200" status="pass" classname="notebooks/13-list" time="0.042"/>
+    <testcase name="Created notebook listed" status="pass" classname="notebooks/13-list" time="0.042"/>
+  </testsuite>
+  <testsuite name="Get notebook by ID" file="notebooks/14-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.085">
+    <testcase name="Status 200" status="pass" classname="notebooks/14-get-by-id" time="0.042"/>
+    <testcase name="Returns idNotebook" status="pass" classname="notebooks/14-get-by-id" time="0.042"/>
+  </testsuite>
+  <testsuite name="Get notebook cover PDF" file="notebooks/15-cover-pdf.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.242">
+    <testcase name="Status 200" status="pass" classname="notebooks/15-cover-pdf" time="0.121"/>
+    <testcase name="Content-Type is PDF" status="pass" classname="notebooks/15-cover-pdf" time="0.121"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete notary (may 409 if linked)" file="notebooks/16-teardown-notary.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.090">
+    <testcase name="Status 200/204 or 409 if linked" status="pass" classname="notebooks/16-teardown-notary" time="0.090"/>
+  </testsuite>
+  <testsuite name="Setup - Create budget with amount" file="payments/00-create-budget.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.089">
+    <testcase name="Status 201 Created" status="pass" classname="payments/00-create-budget" time="0.045"/>
+    <testcase name="Stores the budget id" status="pass" classname="payments/00-create-budget" time="0.045"/>
+  </testsuite>
+  <testsuite name="Create payment" file="payments/01-create.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.104">
+    <testcase name="Status 201 Created" status="pass" classname="payments/01-create" time="0.035"/>
+    <testcase name="Stores the payment id" status="pass" classname="payments/01-create" time="0.035"/>
+    <testcase name="Persists the amount" status="pass" classname="payments/01-create" time="0.035"/>
+  </testsuite>
+  <testsuite name="List payments" file="payments/02-get-all.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.086">
+    <testcase name="Status 200 OK" status="pass" classname="payments/02-get-all" time="0.043"/>
+    <testcase name="Includes the created payment" status="pass" classname="payments/02-get-all" time="0.043"/>
+  </testsuite>
+  <testsuite name="Get payment by ID" file="payments/03-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.088">
+    <testcase name="Status 200 OK" status="pass" classname="payments/03-get-by-id" time="0.044"/>
+    <testcase name="Returns the correct payment" status="pass" classname="payments/03-get-by-id" time="0.044"/>
+  </testsuite>
+  <testsuite name="List payments by budget" file="payments/04-get-by-budget.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.086">
+    <testcase name="Status 200 OK" status="pass" classname="payments/04-get-by-budget" time="0.043"/>
+    <testcase name="Includes the created payment" status="pass" classname="payments/04-get-by-budget" time="0.043"/>
+  </testsuite>
+  <testsuite name="Get pending balance" file="payments/05-get-balance.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.086">
+    <testcase name="Status 200 OK" status="pass" classname="payments/05-get-balance" time="0.043"/>
+    <testcase name="Pending balance is 6000" status="pass" classname="payments/05-get-balance" time="0.043"/>
+  </testsuite>
+  <testsuite name="Get payment status" file="payments/06-get-status.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.083">
+    <testcase name="Status 200 OK" status="pass" classname="payments/06-get-status" time="0.042"/>
+    <testcase name="Status is PARTIAL" status="pass" classname="payments/06-get-status" time="0.042"/>
+  </testsuite>
+  <testsuite name="Get by date range - inverted range rejected" file="payments/06a-get-by-date-inverted-rejected.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.083">
+    <testcase name="Status 400 Bad Request" status="pass" classname="payments/06a-get-by-date-inverted-rejected" time="0.083"/>
+  </testsuite>
+  <testsuite name="Create payment over limit - rejected" file="payments/07-create-over-limit-rejected.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.085">
+    <testcase name="Status 409 Conflict" status="pass" classname="payments/07-create-over-limit-rejected" time="0.085"/>
+  </testsuite>
+  <testsuite name="Update payment" file="payments/08-update.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.089">
+    <testcase name="Status 200 OK" status="pass" classname="payments/08-update" time="0.044"/>
+    <testcase name="Persists the updated amount" status="pass" classname="payments/08-update" time="0.044"/>
+  </testsuite>
+  <testsuite name="Update payment with zero amount is rejected" file="payments/08a-update-zero-amount-rejected.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.080">
+    <testcase name="Status 400 Bad Request" status="pass" classname="payments/08a-update-zero-amount-rejected" time="0.080"/>
+  </testsuite>
+  <testsuite name="Verify payment update" file="payments/09-verify-update.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.079">
+    <testcase name="Status 200 OK" status="pass" classname="payments/09-verify-update" time="0.039"/>
+    <testcase name="Persists the updated amount and payment method" status="pass" classname="payments/09-verify-update" time="0.039"/>
+  </testsuite>
+  <testsuite name="Get payment receipt PDF" file="payments/10-get-receipt-pdf.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.124">
+    <testcase name="Status 200 OK" status="pass" classname="payments/10-get-receipt-pdf" time="0.062"/>
+    <testcase name="Returns a PDF" status="pass" classname="payments/10-get-receipt-pdf" time="0.062"/>
+  </testsuite>
+  <testsuite name="Delete payment" file="payments/11-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.086">
+    <testcase name="Status 204 No Content" status="pass" classname="payments/11-delete" time="0.086"/>
+  </testsuite>
+  <testsuite name="Verify payment deleted" file="payments/12-verify-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.083">
+    <testcase name="Status 404 after delete" status="pass" classname="payments/12-verify-delete" time="0.083"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete budget" file="payments/13-teardown-delete-budget.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.091">
+    <testcase name="Status 204 No Content" status="pass" classname="payments/13-teardown-delete-budget" time="0.091"/>
+  </testsuite>
+  <testsuite name="Create person" file="people/01-create.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.166">
+    <testcase name="Status 201 Created" status="pass" classname="people/01-create" time="0.083"/>
+    <testcase name="Returns personId and is marked as client" status="pass" classname="people/01-create" time="0.083"/>
+  </testsuite>
+  <testsuite name="List people" file="people/02-list.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.090">
+    <testcase name="Status 200" status="pass" classname="people/02-list" time="0.030"/>
+    <testcase name="Answers a page bounded by size" status="pass" classname="people/02-list" time="0.030"/>
+    <testcase name="First page contains the created person" status="pass" classname="people/02-list" time="0.030"/>
+  </testsuite>
+  <testsuite name="Get person by ID" file="people/03-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.085">
+    <testcase name="Status 200" status="pass" classname="people/03-get-by-id" time="0.043"/>
+    <testcase name="Returns the requested person" status="pass" classname="people/03-get-by-id" time="0.043"/>
+  </testsuite>
+  <testsuite name="Search people by last name" file="people/04-search.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.090">
+    <testcase name="Status 200" status="pass" classname="people/04-search" time="0.045"/>
+    <testcase name="Search finds the created person" status="pass" classname="people/04-search" time="0.045"/>
+  </testsuite>
+  <testsuite name="Update person" file="people/05-update.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.096">
+    <testcase name="Status 200" status="pass" classname="people/05-update" time="0.048"/>
+    <testcase name="Update persisted" status="pass" classname="people/05-update" time="0.048"/>
+  </testsuite>
+  <testsuite name="Delete person" file="people/06-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.092">
+    <testcase name="Status 204 No Content" status="pass" classname="people/06-delete" time="0.092"/>
+  </testsuite>
+  <testsuite name="Verify person deleted" file="people/07-verify-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.091">
+    <testcase name="Status 404 after delete" status="pass" classname="people/07-verify-delete" time="0.091"/>
+  </testsuite>
+  <testsuite name="Create person with an unknown identification type" file="people/08-create-unknown-identification-type.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.165">
+    <testcase name="Status 400 Bad Request" status="pass" classname="people/08-create-unknown-identification-type" time="0.082"/>
+    <testcase name="Names the field" status="pass" classname="people/08-create-unknown-identification-type" time="0.082"/>
+  </testsuite>
+  <testsuite name="Setup - Create notary" file="procedure-folders/00-create-notary.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.170">
+    <testcase name="Status 201" status="pass" classname="procedure-folders/00-create-notary" time="0.085"/>
+    <testcase name="Stores notary id" status="pass" classname="procedure-folders/00-create-notary" time="0.085"/>
+  </testsuite>
+  <testsuite name="Setup - Create budget" file="procedure-folders/01-create-budget.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.092">
+    <testcase name="Status 201" status="pass" classname="procedure-folders/01-create-budget" time="0.046"/>
+    <testcase name="Stores budget id" status="pass" classname="procedure-folders/01-create-budget" time="0.046"/>
+  </testsuite>
+  <testsuite name="Setup - Complete case (creates folder)" file="procedure-folders/02-complete-case.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.121">
+    <testcase name="Status 201" status="pass" classname="procedure-folders/02-complete-case" time="0.061"/>
+    <testcase name="Stores management id" status="pass" classname="procedure-folders/02-complete-case" time="0.061"/>
+  </testsuite>
+  <testsuite name="List folders by management" file="procedure-folders/03-list-by-management.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.090">
+    <testcase name="Status 200" status="pass" classname="procedure-folders/03-list-by-management" time="0.045"/>
+    <testcase name="At least one folder" status="pass" classname="procedure-folders/03-list-by-management" time="0.045"/>
+  </testsuite>
+  <testsuite name="Get folder by ID" file="procedure-folders/04-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.090">
+    <testcase name="Status 200" status="pass" classname="procedure-folders/04-get-by-id" time="0.045"/>
+    <testcase name="Returns idFolder" status="pass" classname="procedure-folders/04-get-by-id" time="0.045"/>
+  </testsuite>
+  <testsuite name="Put folder on wait" file="procedure-folders/05-poner-espera.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.094">
+    <testcase name="Status 200" status="pass" classname="procedure-folders/05-poner-espera" time="0.047"/>
+    <testcase name="Wait reason set" status="pass" classname="procedure-folders/05-poner-espera" time="0.047"/>
+  </testsuite>
+  <testsuite name="Get complete case (edit prefill)" file="procedure-folders/05b-get-complete-case.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.092">
+    <testcase name="Status 200" status="pass" classname="procedure-folders/05b-get-complete-case" time="0.046"/>
+    <testcase name="Returns the case ids the PUT accepts" status="pass" classname="procedure-folders/05b-get-complete-case" time="0.046"/>
+  </testsuite>
+  <testsuite name="Update complete case (full edit)" file="procedure-folders/05c-update-complete-case.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.099">
+    <testcase name="Status 200" status="pass" classname="procedure-folders/05c-update-complete-case" time="0.099"/>
+  </testsuite>
+  <testsuite name="Verify complete case update" file="procedure-folders/05d-verify-complete-case.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.088">
+    <testcase name="Status 200" status="pass" classname="procedure-folders/05d-verify-complete-case" time="0.044"/>
+    <testcase name="Edited header and notes persisted" status="pass" classname="procedure-folders/05d-verify-complete-case" time="0.044"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete management (may 409)" file="procedure-folders/06-teardown-management.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.101">
+    <testcase name="Status 200/204 or 409" status="pass" classname="procedure-folders/06-teardown-management" time="0.101"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete budget (may 409)" file="procedure-folders/07-teardown-budget.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.097">
+    <testcase name="Status 200/204/400/409" status="pass" classname="procedure-folders/07-teardown-budget" time="0.097"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete notary (may 409)" file="procedure-folders/08-teardown-notary.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.091">
+    <testcase name="Status 200/204 or 409" status="pass" classname="procedure-folders/08-teardown-notary" time="0.091"/>
+  </testsuite>
+  <testsuite name="List procedure templates" file="procedure-templates/01-list.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.090">
+    <testcase name="Status 200 OK" status="pass" classname="procedure-templates/01-list" time="0.045"/>
+    <testcase name="Returns an array" status="pass" classname="procedure-templates/01-list" time="0.045"/>
+  </testsuite>
+  <testsuite name="List procedure templates by procedure type" file="procedure-templates/02-get-by-procedure-type.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.089">
+    <testcase name="Status 200 OK" status="pass" classname="procedure-templates/02-get-by-procedure-type" time="0.044"/>
+    <testcase name="Returns an array" status="pass" classname="procedure-templates/02-get-by-procedure-type" time="0.044"/>
+  </testsuite>
+  <testsuite name="Create a document type for the checklist" file="procedure-templates/03-create-document-type.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.168">
+    <testcase name="Status 201 Created" status="pass" classname="procedure-templates/03-create-document-type" time="0.168"/>
+  </testsuite>
+  <testsuite name="Add a required document to procedure type 1" file="procedure-templates/04-create.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.096">
+    <testcase name="Status 201 Created" status="pass" classname="procedure-templates/04-create" time="0.048"/>
+    <testcase name="Echoes the key and notes" status="pass" classname="procedure-templates/04-create" time="0.048"/>
+  </testsuite>
+  <testsuite name="Adding the same document twice is rejected" file="procedure-templates/05-create-duplicate.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.093">
+    <testcase name="Status 409 Conflict" status="pass" classname="procedure-templates/05-create-duplicate" time="0.093"/>
+  </testsuite>
+  <testsuite name="Edit the notes of a checklist row" file="procedure-templates/06-update.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.099">
+    <testcase name="Status 200 OK" status="pass" classname="procedure-templates/06-update" time="0.049"/>
+    <testcase name="Notes updated" status="pass" classname="procedure-templates/06-update" time="0.049"/>
+  </testsuite>
+  <testsuite name="Remove a required document" file="procedure-templates/07-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.097">
+    <testcase name="Status 204 No Content" status="pass" classname="procedure-templates/07-delete" time="0.097"/>
+  </testsuite>
+  <testsuite name="The removed row is gone" file="procedure-templates/08-get-after-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.089">
+    <testcase name="Status 404 Not Found" status="pass" classname="procedure-templates/08-get-after-delete" time="0.089"/>
+  </testsuite>
+  <testsuite name="Delete the checklist document type" file="procedure-templates/09-delete-document-type.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.095">
+    <testcase name="Status 204 No Content" status="pass" classname="procedure-templates/09-delete-document-type" time="0.095"/>
+  </testsuite>
+  <testsuite name="Create procedure type" file="procedure-types/01-create.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.094">
+    <testcase name="Status 201 Created" status="pass" classname="procedure-types/01-create" time="0.047"/>
+    <testcase name="Returns idProcedureType" status="pass" classname="procedure-types/01-create" time="0.047"/>
+  </testsuite>
+  <testsuite name="List procedure types" file="procedure-types/02-list.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.090">
+    <testcase name="Status 200" status="pass" classname="procedure-types/02-list" time="0.030"/>
+    <testcase name="Response is an array" status="pass" classname="procedure-types/02-list" time="0.030"/>
+    <testcase name="Created item is in the list" status="pass" classname="procedure-types/02-list" time="0.030"/>
+  </testsuite>
+  <testsuite name="Get procedure type by ID" file="procedure-types/03-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.089">
+    <testcase name="Status 200" status="pass" classname="procedure-types/03-get-by-id" time="0.044"/>
+    <testcase name="Returns the requested item" status="pass" classname="procedure-types/03-get-by-id" time="0.044"/>
+  </testsuite>
+  <testsuite name="Update procedure type" file="procedure-types/04-update.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.101">
+    <testcase name="Status 200 or 204" status="pass" classname="procedure-types/04-update" time="0.101"/>
+  </testsuite>
+  <testsuite name="Assign workflow with an empty body answers 400" file="procedure-types/04a-assign-workflow-empty-body-rejected.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.093">
+    <testcase name="Status 400" status="pass" classname="procedure-types/04a-assign-workflow-empty-body-rejected" time="0.046"/>
+    <testcase name="Names workflowDefinitionId" status="pass" classname="procedure-types/04a-assign-workflow-empty-body-rejected" time="0.046"/>
+  </testsuite>
+  <testsuite name="Unassign workflow with an explicit null" file="procedure-types/04b-unassign-workflow-null.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.093">
+    <testcase name="Status 200" status="pass" classname="procedure-types/04b-unassign-workflow-null" time="0.093"/>
+  </testsuite>
+  <testsuite name="Verify procedure type update" file="procedure-types/05-verify-update.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.091">
+    <testcase name="Status 200" status="pass" classname="procedure-types/05-verify-update" time="0.045"/>
+    <testcase name="Update persisted (name)" status="pass" classname="procedure-types/05-verify-update" time="0.045"/>
+  </testsuite>
+  <testsuite name="Delete procedure type" file="procedure-types/06-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.096">
+    <testcase name="Status 200 or 204" status="pass" classname="procedure-types/06-delete" time="0.096"/>
+  </testsuite>
+  <testsuite name="Verify procedure type deleted" file="procedure-types/07-verify-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.086">
+    <testcase name="Status 404 after delete" status="pass" classname="procedure-types/07-verify-delete" time="0.086"/>
+  </testsuite>
+  <testsuite name="Create with empty body is rejected" file="procedure-types/08-create-empty-body.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.087">
+    <testcase name="Status 400 Bad Request" status="pass" classname="procedure-types/08-create-empty-body" time="0.043"/>
+    <testcase name="Standard ErrorResponse with validation or constraint message" status="pass" classname="procedure-types/08-create-empty-body" time="0.043"/>
+  </testsuite>
+  <testsuite name="Create procedure" file="procedures/01-create.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-06T13:41:58.981" hostname="cursor" time="0.098">
+    <testcase name="Status 201 Created" status="pass" classname="procedures/01-create" time="0.033"/>
+    <testcase name="Stores the procedure id" status="pass" classname="procedures/01-create" time="0.033"/>
+    <testcase name="Persists notes" status="pass" classname="procedures/01-create" time="0.033"/>
+  </testsuite>
+  <testsuite name="List procedures" file="procedures/02-list.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.088">
+    <testcase name="Status 200 OK" status="pass" classname="procedures/02-list" time="0.044"/>
+    <testcase name="Page content includes the created procedure" status="pass" classname="procedures/02-list" time="0.044"/>
+  </testsuite>
+  <testsuite name="Get procedure by ID" file="procedures/03-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.090">
+    <testcase name="Status 200 OK" status="pass" classname="procedures/03-get-by-id" time="0.045"/>
+    <testcase name="Returns the created procedure" status="pass" classname="procedures/03-get-by-id" time="0.045"/>
+  </testsuite>
+  <testsuite name="Update procedure" file="procedures/04-update.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.098">
+    <testcase name="Status 200 OK" status="pass" classname="procedures/04-update" time="0.098"/>
+  </testsuite>
+  <testsuite name="Update procedure with an empty body answers 400" file="procedures/04a-update-empty-body-rejected.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.086">
+    <testcase name="Status 400" status="pass" classname="procedures/04a-update-empty-body-rejected" time="0.043"/>
+    <testcase name="Names idProcedureType" status="pass" classname="procedures/04a-update-empty-body-rejected" time="0.043"/>
+  </testsuite>
+  <testsuite name="Verify procedure update" file="procedures/05-verify-update.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.088">
+    <testcase name="Status 200 OK" status="pass" classname="procedures/05-verify-update" time="0.044"/>
+    <testcase name="Persists the updated notes" status="pass" classname="procedures/05-verify-update" time="0.044"/>
+  </testsuite>
+  <testsuite name="Delete procedure" file="procedures/06-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.092">
+    <testcase name="Status 204 No Content" status="pass" classname="procedures/06-delete" time="0.092"/>
+  </testsuite>
+  <testsuite name="Verify procedure deleted" file="procedures/07-verify-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.086">
+    <testcase name="Status 404 after delete" status="pass" classname="procedures/07-verify-delete" time="0.086"/>
+  </testsuite>
+  <testsuite name="Create property" file="properties/01-create.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.169">
+    <testcase name="Status 201 Created" status="pass" classname="properties/01-create" time="0.084"/>
+    <testcase name="Returns idProperty and persists attributes" status="pass" classname="properties/01-create" time="0.084"/>
+  </testsuite>
+  <testsuite name="List properties" file="properties/02-list.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.089">
+    <testcase name="Status 200 OK" status="pass" classname="properties/02-list" time="0.044"/>
+    <testcase name="Array includes the created property" status="pass" classname="properties/02-list" time="0.044"/>
+  </testsuite>
+  <testsuite name="Get property by ID" file="properties/03-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.089">
+    <testcase name="Status 200 OK" status="pass" classname="properties/03-get-by-id" time="0.044"/>
+    <testcase name="Returns the created property" status="pass" classname="properties/03-get-by-id" time="0.044"/>
+  </testsuite>
+  <testsuite name="Update property" file="properties/04-update.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.091">
+    <testcase name="Status 200 OK" status="pass" classname="properties/04-update" time="0.091"/>
+  </testsuite>
+  <testsuite name="Verify property update" file="properties/05-verify-update.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.086">
+    <testcase name="Status 200 OK" status="pass" classname="properties/05-verify-update" time="0.043"/>
+    <testcase name="Attributes were updated" status="pass" classname="properties/05-verify-update" time="0.043"/>
+  </testsuite>
+  <testsuite name="Delete property" file="properties/06-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.094">
+    <testcase name="Status 204 No Content" status="pass" classname="properties/06-delete" time="0.094"/>
+  </testsuite>
+  <testsuite name="Verify property deleted" file="properties/07-verify-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.086">
+    <testcase name="Status 404 after delete" status="pass" classname="properties/07-verify-delete" time="0.086"/>
+  </testsuite>
+  <testsuite name="Reject a create without cadastral designation" file="properties/08-create-missing-cadastral.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.088">
+    <testcase name="Status 400" status="pass" classname="properties/08-create-missing-cadastral" time="0.044"/>
+    <testcase name="Names the missing field" status="pass" classname="properties/08-create-missing-cadastral" time="0.044"/>
+  </testsuite>
+  <testsuite name="Create employee" file="rbac/01-create-employee.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.401">
+    <testcase name="Status 201 Created" status="pass" classname="rbac/01-create-employee" time="0.201"/>
+    <testcase name="Stores the employee id" status="pass" classname="rbac/01-create-employee" time="0.201"/>
+  </testsuite>
+  <testsuite name="Login employee" file="rbac/02-login-employee.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.330">
+    <testcase name="Status 200" status="pass" classname="rbac/02-login-employee" time="0.165"/>
+    <testcase name="Employee login is valid" status="pass" classname="rbac/02-login-employee" time="0.165"/>
+  </testsuite>
+  <testsuite name="Employee cannot list users" file="rbac/03-employee-list-users.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.086">
+    <testcase name="Status 403 Forbidden" status="pass" classname="rbac/03-employee-list-users" time="0.086"/>
+  </testsuite>
+  <testsuite name="Employee cannot create an ESCRIBANO" file="rbac/04-employee-create-notary.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.085">
+    <testcase name="Status 403 Forbidden" status="pass" classname="rbac/04-employee-create-notary" time="0.085"/>
+  </testsuite>
+  <testsuite name="Employee cannot list roles" file="rbac/05-employee-list-roles.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.084">
+    <testcase name="Status 403 Forbidden" status="pass" classname="rbac/05-employee-list-roles" time="0.084"/>
+  </testsuite>
+  <testsuite name="Employee cannot read the audit log" file="rbac/06-employee-audit-log.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.084">
+    <testcase name="Status 403 Forbidden" status="pass" classname="rbac/06-employee-audit-log" time="0.084"/>
+  </testsuite>
+  <testsuite name="Employee cannot create a procedure type" file="rbac/07-employee-create-procedure-type.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.085">
+    <testcase name="Status 403 Forbidden" status="pass" classname="rbac/07-employee-create-procedure-type" time="0.085"/>
+  </testsuite>
+  <testsuite name="Employee can read a catalog" file="rbac/08-employee-read-catalog.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.087">
+    <testcase name="Status 200" status="pass" classname="rbac/08-employee-read-catalog" time="0.087"/>
+  </testsuite>
+  <testsuite name="Employee cannot rewrite history" file="rbac/08a-employee-rewrite-history.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.084">
+    <testcase name="Status 403 Forbidden" status="pass" classname="rbac/08a-employee-rewrite-history" time="0.084"/>
+  </testsuite>
+  <testsuite name="Employee cannot delete history" file="rbac/08b-employee-delete-history.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.085">
+    <testcase name="Status 403 Forbidden" status="pass" classname="rbac/08b-employee-delete-history" time="0.085"/>
+  </testsuite>
+  <testsuite name="Delete employee" file="rbac/09-delete-employee.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.090">
+    <testcase name="Status 204 No Content" status="pass" classname="rbac/09-delete-employee" time="0.090"/>
+  </testsuite>
+  <testsuite name="Get missing registration draft returns 404" file="registration-drafts/01-get-missing.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.089">
+    <testcase name="Status 404" status="pass" classname="registration-drafts/01-get-missing" time="0.089"/>
+  </testsuite>
+  <testsuite name="Generate with missing deed returns 404" file="registration-drafts/02-generate-missing-deed.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.090">
+    <testcase name="Status 404" status="pass" classname="registration-drafts/02-generate-missing-deed" time="0.090"/>
+  </testsuite>
+  <testsuite name="Presentar missing draft returns 404" file="registration-drafts/03-presentar-missing.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.088">
+    <testcase name="Status 404" status="pass" classname="registration-drafts/03-presentar-missing" time="0.088"/>
+  </testsuite>
+  <testsuite name="Observar missing draft returns 404" file="registration-drafts/04-observar-missing.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.086">
+    <testcase name="Status 404" status="pass" classname="registration-drafts/04-observar-missing" time="0.086"/>
+  </testsuite>
+  <testsuite name="Inscribir missing draft returns 404" file="registration-drafts/05-inscribir-missing.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.087">
+    <testcase name="Status 404" status="pass" classname="registration-drafts/05-inscribir-missing" time="0.087"/>
+  </testsuite>
+  <testsuite name="Generate with empty body is rejected" file="registration-drafts/06-generate-empty-body.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.089">
+    <testcase name="Status 400 Bad Request" status="pass" classname="registration-drafts/06-generate-empty-body" time="0.045"/>
+    <testcase name="Standard ErrorResponse naming the required fields" status="pass" classname="registration-drafts/06-generate-empty-body" time="0.045"/>
+  </testsuite>
+  <testsuite name="Report - index book PDF" file="report-pdfs/01-index-book.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.120">
+    <testcase name="Status 200 OK" status="pass" classname="report-pdfs/01-index-book" time="0.060"/>
+    <testcase name="Content-Type is PDF" status="pass" classname="report-pdfs/01-index-book" time="0.060"/>
+  </testsuite>
+  <testsuite name="Report - monthly sworn statement PDF" file="report-pdfs/02-monthly-sworn-statement.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.117">
+    <testcase name="Status 200 OK" status="pass" classname="report-pdfs/02-monthly-sworn-statement" time="0.058"/>
+    <testcase name="Content-Type is PDF" status="pass" classname="report-pdfs/02-monthly-sworn-statement" time="0.058"/>
+  </testsuite>
+  <testsuite name="Report - procedure document list PDF" file="report-pdfs/03-procedure-document-list.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.113">
+    <testcase name="Status 200 OK" status="pass" classname="report-pdfs/03-procedure-document-list" time="0.056"/>
+    <testcase name="Content-Type is PDF" status="pass" classname="report-pdfs/03-procedure-document-list" time="0.056"/>
+  </testsuite>
+  <testsuite name="Report - procedure document list unknown type 404" file="report-pdfs/03a-procedure-document-list-unknown-404.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.086">
+    <testcase name="Status 404 Not Found" status="pass" classname="report-pdfs/03a-procedure-document-list-unknown-404" time="0.043"/>
+    <testcase name="Explains what was not found" status="pass" classname="report-pdfs/03a-procedure-document-list-unknown-404" time="0.043"/>
+  </testsuite>
+  <testsuite name="Report - tax sworn statement PDF" file="report-pdfs/04-tax-sworn-statement.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.111">
+    <testcase name="Status 200 OK" status="pass" classname="report-pdfs/04-tax-sworn-statement" time="0.056"/>
+    <testcase name="Content-Type is PDF" status="pass" classname="report-pdfs/04-tax-sworn-statement" time="0.056"/>
+  </testsuite>
+  <testsuite name="Setup - Create budget for the budget reports" file="report-pdfs/05-setup-create-budget.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.093">
+    <testcase name="Status 201 Created" status="pass" classname="report-pdfs/05-setup-create-budget" time="0.047"/>
+    <testcase name="Stores the budget id" status="pass" classname="report-pdfs/05-setup-create-budget" time="0.047"/>
+  </testsuite>
+  <testsuite name="Report - budget PDF" file="report-pdfs/06-budget.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.135">
+    <testcase name="Status 200 OK" status="pass" classname="report-pdfs/06-budget" time="0.068"/>
+    <testcase name="Content-Type is PDF" status="pass" classname="report-pdfs/06-budget" time="0.068"/>
+  </testsuite>
+  <testsuite name="Report - budget with properties PDF" file="report-pdfs/07-budget-properties.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.114">
+    <testcase name="Status 200 OK" status="pass" classname="report-pdfs/07-budget-properties" time="0.057"/>
+    <testcase name="Content-Type is PDF" status="pass" classname="report-pdfs/07-budget-properties" time="0.057"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete the report budget" file="report-pdfs/08-teardown-delete-budget.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.093">
+    <testcase name="Status 204 No Content" status="pass" classname="report-pdfs/08-teardown-delete-budget" time="0.093"/>
+  </testsuite>
+  <testsuite name="Report - budget unknown id 404" file="report-pdfs/09-budget-unknown-404.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.086">
+    <testcase name="Status 404 Not Found" status="pass" classname="report-pdfs/09-budget-unknown-404" time="0.043"/>
+    <testcase name="Explains what was not found" status="pass" classname="report-pdfs/09-budget-unknown-404" time="0.043"/>
+  </testsuite>
+  <testsuite name="Report - management history PDF" file="report-pdfs/10-management-history.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.112">
+    <testcase name="Status 200 OK" status="pass" classname="report-pdfs/10-management-history" time="0.056"/>
+    <testcase name="Content-Type is PDF" status="pass" classname="report-pdfs/10-management-history" time="0.056"/>
+  </testsuite>
+  <testsuite name="Report - documents due unknown id 404" file="report-pdfs/11-documents-due-unknown-404.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.088">
+    <testcase name="Status 404 Not Found" status="pass" classname="report-pdfs/11-documents-due-unknown-404" time="0.044"/>
+    <testcase name="Explains what was not found" status="pass" classname="report-pdfs/11-documents-due-unknown-404" time="0.044"/>
+  </testsuite>
+  <testsuite name="Report - document debt PDF" file="report-pdfs/12-document-debt.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.107">
+    <testcase name="Status 200 OK" status="pass" classname="report-pdfs/12-document-debt" time="0.053"/>
+    <testcase name="Content-Type is PDF" status="pass" classname="report-pdfs/12-document-debt" time="0.053"/>
+  </testsuite>
+  <testsuite name="Report - document debt unknown number 404" file="report-pdfs/13-document-debt-unknown-404.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.085">
+    <testcase name="Status 404 Not Found" status="pass" classname="report-pdfs/13-document-debt-unknown-404" time="0.042"/>
+    <testcase name="Explains what was not found" status="pass" classname="report-pdfs/13-document-debt-unknown-404" time="0.042"/>
+  </testsuite>
+  <testsuite name="Create role" file="roles/01-create.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.172">
+    <testcase name="Status 201 Created" status="pass" classname="roles/01-create" time="0.057"/>
+    <testcase name="Returns idRole" status="pass" classname="roles/01-create" time="0.057"/>
+    <testcase name="Name matches" status="pass" classname="roles/01-create" time="0.057"/>
+  </testsuite>
+  <testsuite name="Create second role" file="roles/01a-create-second.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.088">
+    <testcase name="Status 201 Created" status="pass" classname="roles/01a-create-second" time="0.044"/>
+    <testcase name="Returns idRole" status="pass" classname="roles/01a-create-second" time="0.044"/>
+  </testsuite>
+  <testsuite name="List roles" file="roles/02-list.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.087">
+    <testcase name="Status 200" status="pass" classname="roles/02-list" time="0.029"/>
+    <testcase name="Response is an array" status="pass" classname="roles/02-list" time="0.029"/>
+    <testcase name="Created role is in the list" status="pass" classname="roles/02-list" time="0.029"/>
+  </testsuite>
+  <testsuite name="Get role by ID" file="roles/03-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.084">
+    <testcase name="Status 200" status="pass" classname="roles/03-get-by-id" time="0.042"/>
+    <testcase name="Returns the requested role" status="pass" classname="roles/03-get-by-id" time="0.042"/>
+  </testsuite>
+  <testsuite name="Update role" file="roles/04-update.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.090">
+    <testcase name="Status 200" status="pass" classname="roles/04-update" time="0.045"/>
+    <testcase name="Name updated" status="pass" classname="roles/04-update" time="0.045"/>
+  </testsuite>
+  <testsuite name="Verify role update" file="roles/05-verify-update.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.083">
+    <testcase name="Status 200" status="pass" classname="roles/05-verify-update" time="0.042"/>
+    <testcase name="Update persisted" status="pass" classname="roles/05-verify-update" time="0.042"/>
+  </testsuite>
+  <testsuite name="Update role to a duplicate name answers 409" file="roles/05a-update-duplicate-name.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.087">
+    <testcase name="Status 409 Conflict" status="pass" classname="roles/05a-update-duplicate-name" time="0.044"/>
+    <testcase name="Safe duplicate message" status="pass" classname="roles/05a-update-duplicate-name" time="0.044"/>
+  </testsuite>
+  <testsuite name="Delete role" file="roles/06-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.087">
+    <testcase name="Status 204" status="pass" classname="roles/06-delete" time="0.087"/>
+  </testsuite>
+  <testsuite name="Delete second role" file="roles/06a-delete-second.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.086">
+    <testcase name="Status 204" status="pass" classname="roles/06a-delete-second" time="0.086"/>
+  </testsuite>
+  <testsuite name="Verify role deleted" file="roles/07-verify-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.087">
+    <testcase name="Status 404 after delete" status="pass" classname="roles/07-verify-delete" time="0.087"/>
+  </testsuite>
+  <testsuite name="Setup - Create procedure for the documents" file="submitted-documents/00-setup-procedure.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.098">
+    <testcase name="Status 201 Created" status="pass" classname="submitted-documents/00-setup-procedure" time="0.049"/>
+    <testcase name="Stores the procedure id" status="pass" classname="submitted-documents/00-setup-procedure" time="0.049"/>
+  </testsuite>
+  <testsuite name="Create submitted document" file="submitted-documents/01-create.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.100">
+    <testcase name="Status 201" status="pass" classname="submitted-documents/01-create" time="0.050"/>
+    <testcase name="Returns idSubmittedDocument" status="pass" classname="submitted-documents/01-create" time="0.050"/>
+  </testsuite>
+  <testsuite name="List submitted documents" file="submitted-documents/02-list.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.087">
+    <testcase name="Status 200" status="pass" classname="submitted-documents/02-list" time="0.043"/>
+    <testcase name="Created item listed" status="pass" classname="submitted-documents/02-list" time="0.043"/>
+  </testsuite>
+  <testsuite name="Get submitted document by ID" file="submitted-documents/03-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.089">
+    <testcase name="Status 200" status="pass" classname="submitted-documents/03-get-by-id" time="0.044"/>
+    <testcase name="Returns id" status="pass" classname="submitted-documents/03-get-by-id" time="0.044"/>
+  </testsuite>
+  <testsuite name="Update submitted document" file="submitted-documents/04-update.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.094">
+    <testcase name="Status 200" status="pass" classname="submitted-documents/04-update" time="0.094"/>
+  </testsuite>
+  <testsuite name="Verify submitted document update" file="submitted-documents/05-verify-update.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.084">
+    <testcase name="Status 200" status="pass" classname="submitted-documents/05-verify-update" time="0.042"/>
+    <testcase name="Date and delivered updated" status="pass" classname="submitted-documents/05-verify-update" time="0.042"/>
+  </testsuite>
+  <testsuite name="Delete submitted document" file="submitted-documents/06-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.091">
+    <testcase name="Status 204 No Content" status="pass" classname="submitted-documents/06-delete" time="0.091"/>
+  </testsuite>
+  <testsuite name="Verify submitted document deleted" file="submitted-documents/07-verify-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.085">
+    <testcase name="Status 404 after delete" status="pass" classname="submitted-documents/07-verify-delete" time="0.085"/>
+  </testsuite>
+  <testsuite name="List upcoming expirations" file="submitted-documents/08-upcoming-expirations.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.090">
+    <testcase name="Status 200" status="pass" classname="submitted-documents/08-upcoming-expirations" time="0.045"/>
+    <testcase name="Returns a list" status="pass" classname="submitted-documents/08-upcoming-expirations" time="0.045"/>
+  </testsuite>
+  <testsuite name="Reject an invalid expiration window" file="submitted-documents/09-upcoming-expirations-invalid-window.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.082">
+    <testcase name="Status 400" status="pass" classname="submitted-documents/09-upcoming-expirations-invalid-window" time="0.082"/>
+  </testsuite>
+  <testsuite name="Reject a create with an invalid date" file="submitted-documents/10-create-invalid-date.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.086">
+    <testcase name="Status 400" status="pass" classname="submitted-documents/10-create-invalid-date" time="0.086"/>
+  </testsuite>
+  <testsuite name="Reject a create for an unknown procedure" file="submitted-documents/11-create-unknown-procedure.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.086">
+    <testcase name="Status 404" status="pass" classname="submitted-documents/11-create-unknown-procedure" time="0.086"/>
+  </testsuite>
+  <testsuite name="Reject a create without procedureId" file="submitted-documents/12-create-missing-procedure.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.088">
+    <testcase name="Status 400" status="pass" classname="submitted-documents/12-create-missing-procedure" time="0.044"/>
+    <testcase name="Names the missing field" status="pass" classname="submitted-documents/12-create-missing-procedure" time="0.044"/>
+  </testsuite>
+  <testsuite name="Reject a create without typeId" file="submitted-documents/13-create-missing-type.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.085">
+    <testcase name="Status 400" status="pass" classname="submitted-documents/13-create-missing-type" time="0.043"/>
+    <testcase name="Names the missing field" status="pass" classname="submitted-documents/13-create-missing-type" time="0.043"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete the procedure" file="submitted-documents/14-teardown-procedure.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.090">
+    <testcase name="Procedure deleted" status="pass" classname="submitted-documents/14-teardown-procedure" time="0.090"/>
+  </testsuite>
+  <testsuite name="Setup - Create substitute person" file="substitutions/00a-create-substitute.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.165">
+    <testcase name="Status 201 Created" status="pass" classname="substitutions/00a-create-substitute" time="0.082"/>
+    <testcase name="Stores the substitute person id" status="pass" classname="substitutions/00a-create-substitute" time="0.082"/>
+  </testsuite>
+  <testsuite name="Setup - Create replaced person" file="substitutions/00b-create-replaced.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.090">
+    <testcase name="Status 201 Created" status="pass" classname="substitutions/00b-create-replaced" time="0.045"/>
+    <testcase name="Stores the replaced person id" status="pass" classname="substitutions/00b-create-replaced" time="0.045"/>
+  </testsuite>
+  <testsuite name="Create substitution" file="substitutions/01-create.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.096">
+    <testcase name="Status 201 Created" status="pass" classname="substitutions/01-create" time="0.048"/>
+    <testcase name="Returns idSubstitution" status="pass" classname="substitutions/01-create" time="0.048"/>
+  </testsuite>
+  <testsuite name="List substitutions" file="substitutions/02-list.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.089">
+    <testcase name="Status 200 OK" status="pass" classname="substitutions/02-list" time="0.045"/>
+    <testcase name="Returns an array" status="pass" classname="substitutions/02-list" time="0.045"/>
+  </testsuite>
+  <testsuite name="Get substitution by ID" file="substitutions/03-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.087">
+    <testcase name="Status 200 OK" status="pass" classname="substitutions/03-get-by-id" time="0.044"/>
+    <testcase name="Returns the created substitution" status="pass" classname="substitutions/03-get-by-id" time="0.044"/>
+  </testsuite>
+  <testsuite name="Update substitution" file="substitutions/04-update.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.090">
+    <testcase name="Status 200 or 204" status="pass" classname="substitutions/04-update" time="0.090"/>
+  </testsuite>
+  <testsuite name="Delete substitution" file="substitutions/05-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.089">
+    <testcase name="Status 204 No Content" status="pass" classname="substitutions/05-delete" time="0.089"/>
+  </testsuite>
+  <testsuite name="Verify substitution deleted" file="substitutions/06-verify-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.084">
+    <testcase name="Status 404 Not Found" status="pass" classname="substitutions/06-verify-delete" time="0.084"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete substitute person" file="substitutions/07-teardown-delete-substitute.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.092">
+    <testcase name="Status 204 No Content" status="pass" classname="substitutions/07-teardown-delete-substitute" time="0.092"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete replaced person" file="substitutions/08-teardown-delete-replaced.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.089">
+    <testcase name="Status 204 No Content" status="pass" classname="substitutions/08-teardown-delete-replaced" time="0.089"/>
+  </testsuite>
+  <testsuite name="Setup - Create deed for the testimony" file="testimonies/00-setup-deed.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.162">
+    <testcase name="Status 201 Created" status="pass" classname="testimonies/00-setup-deed" time="0.081"/>
+    <testcase name="Stores the deed id" status="pass" classname="testimonies/00-setup-deed" time="0.081"/>
+  </testsuite>
+  <testsuite name="Create testimony" file="testimonies/01-create.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.188">
+    <testcase name="Status 201" status="pass" classname="testimonies/01-create" time="0.094"/>
+    <testcase name="Returns idTestimony" status="pass" classname="testimonies/01-create" time="0.094"/>
+  </testsuite>
+  <testsuite name="List testimonies" file="testimonies/02-list.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.087">
+    <testcase name="Status 200" status="pass" classname="testimonies/02-list" time="0.044"/>
+    <testcase name="Created testimony listed" status="pass" classname="testimonies/02-list" time="0.044"/>
+  </testsuite>
+  <testsuite name="Get testimony by ID" file="testimonies/03-get-by-id.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.089">
+    <testcase name="Status 200" status="pass" classname="testimonies/03-get-by-id" time="0.030"/>
+    <testcase name="Returns id" status="pass" classname="testimonies/03-get-by-id" time="0.030"/>
+    <testcase name="Returns version" status="pass" classname="testimonies/03-get-by-id" time="0.030"/>
+  </testsuite>
+  <testsuite name="Update testimony" file="testimonies/04-update.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.092">
+    <testcase name="Status 200" status="pass" classname="testimonies/04-update" time="0.092"/>
+  </testsuite>
+  <testsuite name="Update testimony with an empty body answers 400" file="testimonies/04a-update-empty-body-rejected.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.085">
+    <testcase name="Status 400" status="pass" classname="testimonies/04a-update-empty-body-rejected" time="0.042"/>
+    <testcase name="Names every missing field" status="pass" classname="testimonies/04a-update-empty-body-rejected" time="0.042"/>
+  </testsuite>
+  <testsuite name="Update testimony with a stale version answers 409" file="testimonies/04b-update-stale-version-conflict.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.087">
+    <testcase name="Status 409" status="pass" classname="testimonies/04b-update-stale-version-conflict" time="0.043"/>
+    <testcase name="Standard ErrorResponse asks to reload" status="pass" classname="testimonies/04b-update-stale-version-conflict" time="0.043"/>
+  </testsuite>
+  <testsuite name="Update testimony without version answers 400" file="testimonies/04c-update-missing-version-rejected.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.087">
+    <testcase name="Status 400" status="pass" classname="testimonies/04c-update-missing-version-rejected" time="0.043"/>
+    <testcase name="Names version" status="pass" classname="testimonies/04c-update-missing-version-rejected" time="0.043"/>
+  </testsuite>
+  <testsuite name="Verify testimony update" file="testimonies/05-verify-update.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.088">
+    <testcase name="Status 200" status="pass" classname="testimonies/05-verify-update" time="0.044"/>
+    <testcase name="Notes updated" status="pass" classname="testimonies/05-verify-update" time="0.044"/>
+  </testsuite>
+  <testsuite name="Verify testimony action" file="testimonies/06-verify.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.093">
+    <testcase name="Status 200" status="pass" classname="testimonies/06-verify" time="0.047"/>
+    <testcase name="Body has idTestimony" status="pass" classname="testimonies/06-verify" time="0.047"/>
+  </testsuite>
+  <testsuite name="Enter the verified testimony for registration (records a movement)" file="testimonies/06a-enter-registration.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.094">
+    <testcase name="Status 201" status="pass" classname="testimonies/06a-enter-registration" time="0.047"/>
+    <testcase name="Saves the movement id" status="pass" classname="testimonies/06a-enter-registration" time="0.047"/>
+  </testsuite>
+  <testsuite name="Delete a testimony with movements is rejected (409)" file="testimonies/06b-delete-with-movement-rejected.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.086">
+    <testcase name="Status 409 Conflict" status="pass" classname="testimonies/06b-delete-with-movement-rejected" time="0.043"/>
+    <testcase name="Body names the movements" status="pass" classname="testimonies/06b-delete-with-movement-rejected" time="0.043"/>
+  </testsuite>
+  <testsuite name="Remove the movement (API-only correction) so the testimony can be deleted" file="testimonies/06c-delete-movement.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.089">
+    <testcase name="Status 204 No Content" status="pass" classname="testimonies/06c-delete-movement" time="0.089"/>
+  </testsuite>
+  <testsuite name="Delete testimony" file="testimonies/07-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.090">
+    <testcase name="Status 204 No Content" status="pass" classname="testimonies/07-delete" time="0.090"/>
+  </testsuite>
+  <testsuite name="Verify testimony deleted" file="testimonies/08-verify-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.083">
+    <testcase name="Status 404 after delete" status="pass" classname="testimonies/08-verify-delete" time="0.083"/>
+  </testsuite>
+  <testsuite name="Reject a create without deed" file="testimonies/09-create-missing-deed.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.086">
+    <testcase name="Status 400" status="pass" classname="testimonies/09-create-missing-deed" time="0.043"/>
+    <testcase name="Names the missing field" status="pass" classname="testimonies/09-create-missing-deed" time="0.043"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete the deed" file="testimonies/10-teardown-deed.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.091">
+    <testcase name="Status 204 No Content" status="pass" classname="testimonies/10-teardown-deed" time="0.091"/>
+  </testsuite>
+  <testsuite name="Setup - Create deed for the testimony" file="testimony-movements/00-setup-deed.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.165">
+    <testcase name="Status 201 Created" status="pass" classname="testimony-movements/00-setup-deed" time="0.082"/>
+    <testcase name="Stores the deed id" status="pass" classname="testimony-movements/00-setup-deed" time="0.082"/>
+  </testsuite>
+  <testsuite name="Setup - Create testimony" file="testimony-movements/00-create-testimony.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.164">
+    <testcase name="Status 201" status="pass" classname="testimony-movements/00-create-testimony" time="0.082"/>
+    <testcase name="Stores testimony id" status="pass" classname="testimony-movements/00-create-testimony" time="0.082"/>
+  </testsuite>
+  <testsuite name="Create testimony movement" file="testimony-movements/01-create.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.092">
+    <testcase name="Status 201" status="pass" classname="testimony-movements/01-create" time="0.046"/>
+    <testcase name="Returns idTestimonyMovement" status="pass" classname="testimony-movements/01-create" time="0.046"/>
+  </testsuite>
+  <testsuite name="List testimony movements" file="testimony-movements/02-list.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.088">
+    <testcase name="Status 200" status="pass" classname="testimony-movements/02-list" time="0.044"/>
+    <testcase name="Created movement listed" status="pass" classname="testimony-movements/02-list" time="0.044"/>
+  </testsuite>
+  <testsuite name="Get testimony movement by ID" file="testimony-movements/03-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.087">
+    <testcase name="Status 200" status="pass" classname="testimony-movements/03-get-by-id" time="0.043"/>
+    <testcase name="Returns id" status="pass" classname="testimony-movements/03-get-by-id" time="0.043"/>
+  </testsuite>
+  <testsuite name="Update testimony movement" file="testimony-movements/04-update.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.091">
+    <testcase name="Status 200" status="pass" classname="testimony-movements/04-update" time="0.091"/>
+  </testsuite>
+  <testsuite name="Update testimony movement with a stale version answers 409" file="testimony-movements/04b-update-stale-version-conflict.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.085">
+    <testcase name="Status 409" status="pass" classname="testimony-movements/04b-update-stale-version-conflict" time="0.043"/>
+    <testcase name="Standard ErrorResponse asks to reload" status="pass" classname="testimony-movements/04b-update-stale-version-conflict" time="0.043"/>
+  </testsuite>
+  <testsuite name="Verify testimony movement update" file="testimony-movements/05-verify-update.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.086">
+    <testcase name="Status 200" status="pass" classname="testimony-movements/05-verify-update" time="0.043"/>
+    <testcase name="Notes updated" status="pass" classname="testimony-movements/05-verify-update" time="0.043"/>
+  </testsuite>
+  <testsuite name="Delete testimony movement" file="testimony-movements/06-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.088">
+    <testcase name="Status 204 No Content" status="pass" classname="testimony-movements/06-delete" time="0.088"/>
+  </testsuite>
+  <testsuite name="Verify testimony movement deleted" file="testimony-movements/07-verify-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.085">
+    <testcase name="Status 404 after delete" status="pass" classname="testimony-movements/07-verify-delete" time="0.085"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete testimony" file="testimony-movements/08-teardown-testimony.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.090">
+    <testcase name="Status 200 or 204" status="pass" classname="testimony-movements/08-teardown-testimony" time="0.090"/>
+  </testsuite>
+  <testsuite name="Create with empty body is rejected" file="testimony-movements/09-create-empty-body.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.087">
+    <testcase name="Status 400 Bad Request" status="pass" classname="testimony-movements/09-create-empty-body" time="0.043"/>
+    <testcase name="Standard ErrorResponse with validation or constraint message" status="pass" classname="testimony-movements/09-create-empty-body" time="0.043"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete the deed" file="testimony-movements/09-teardown-deed.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.087">
+    <testcase name="Status 204 No Content" status="pass" classname="testimony-movements/09-teardown-deed" time="0.087"/>
+  </testsuite>
+  <testsuite name="Create user" file="users/01-create.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.402">
+    <testcase name="Status 201 Created" status="pass" classname="users/01-create" time="0.134"/>
+    <testcase name="Returns idUser" status="pass" classname="users/01-create" time="0.134"/>
+    <testcase name="Password is not stored in plain text" status="pass" classname="users/01-create" time="0.134"/>
+  </testsuite>
+  <testsuite name="Login as the created user" file="users/02-login.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.325">
+    <testcase name="Status 200" status="pass" classname="users/02-login" time="0.162"/>
+    <testcase name="Login is valid for correct credentials" status="pass" classname="users/02-login" time="0.162"/>
+  </testsuite>
+  <testsuite name="Login with wrong password" file="users/03-login-wrong-password.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.324">
+    <testcase name="Status 200 or 400" status="pass" classname="users/03-login-wrong-password" time="0.162"/>
+    <testcase name="valid is false for wrong credentials" status="pass" classname="users/03-login-wrong-password" time="0.162"/>
+  </testsuite>
+  <testsuite name="List users" file="users/04-list.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.087">
+    <testcase name="Status 200" status="pass" classname="users/04-list" time="0.044"/>
+    <testcase name="Created user is listed" status="pass" classname="users/04-list" time="0.044"/>
+  </testsuite>
+  <testsuite name="Get user by ID" file="users/05-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.085">
+    <testcase name="Status 200" status="pass" classname="users/05-get-by-id" time="0.043"/>
+    <testcase name="Returns the created user" status="pass" classname="users/05-get-by-id" time="0.043"/>
+  </testsuite>
+  <testsuite name="Get user by person" file="users/06-by-person.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.087">
+    <testcase name="Status 200" status="pass" classname="users/06-by-person" time="0.043"/>
+    <testcase name="Returns the user linked to the person" status="pass" classname="users/06-by-person" time="0.043"/>
+  </testsuite>
+  <testsuite name="Update user" file="users/07-update.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.089">
+    <testcase name="Status 200" status="pass" classname="users/07-update" time="0.089"/>
+  </testsuite>
+  <testsuite name="Delete user" file="users/08-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.087">
+    <testcase name="Status 204 No Content" status="pass" classname="users/08-delete" time="0.087"/>
+  </testsuite>
+  <testsuite name="Create user (case-insensitive login fixture)" file="users/09-create-case-test-user.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.399">
+    <testcase name="Status 201 Created" status="pass" classname="users/09-create-case-test-user" time="0.199"/>
+    <testcase name="Returns idUser" status="pass" classname="users/09-create-case-test-user" time="0.199"/>
+  </testsuite>
+  <testsuite name="Login with lowercase username (case-insensitive)" file="users/10-login-case-lowercase.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.403">
+    <testcase name="Status 200" status="pass" classname="users/10-login-case-lowercase" time="0.202"/>
+    <testcase name="Lowercase username logs in" status="pass" classname="users/10-login-case-lowercase" time="0.202"/>
+  </testsuite>
+  <testsuite name="Login with uppercase username (case-insensitive)" file="users/11-login-case-uppercase.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.410">
+    <testcase name="Status 200" status="pass" classname="users/11-login-case-uppercase" time="0.205"/>
+    <testcase name="Uppercase username logs in" status="pass" classname="users/11-login-case-uppercase" time="0.205"/>
+  </testsuite>
+  <testsuite name="Login with mixed-case username (case-insensitive)" file="users/12-login-case-mixed.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.330">
+    <testcase name="Status 200" status="pass" classname="users/12-login-case-mixed" time="0.165"/>
+    <testcase name="Mixed-case username logs in" status="pass" classname="users/12-login-case-mixed" time="0.165"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete case-insensitive login fixture" file="users/13-delete-case-test-user.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.091">
+    <testcase name="Status 204 No Content" status="pass" classname="users/13-delete-case-test-user" time="0.091"/>
+  </testsuite>
+  <testsuite name="Create user (JWT structure fixture)" file="users/14-create-jwt-test-user.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.400">
+    <testcase name="Status 201 Created" status="pass" classname="users/14-create-jwt-test-user" time="0.200"/>
+    <testcase name="Returns idUser" status="pass" classname="users/14-create-jwt-test-user" time="0.200"/>
+  </testsuite>
+  <testsuite name="Login returns a well-formed JWT" file="users/15-login-jwt-structure.yml" errors="0" failures="0" skipped="0" tests="4" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.329">
+    <testcase name="Status 200" status="pass" classname="users/15-login-jwt-structure" time="0.082"/>
+    <testcase name="Response contains a token" status="pass" classname="users/15-login-jwt-structure" time="0.082"/>
+    <testcase name="Token has header.payload.signature format" status="pass" classname="users/15-login-jwt-structure" time="0.082"/>
+    <testcase name="Token payload has sub matching the user and a future exp" status="pass" classname="users/15-login-jwt-structure" time="0.082"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete JWT structure fixture" file="users/16-delete-jwt-test-user.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.092">
+    <testcase name="Status 204 No Content" status="pass" classname="users/16-delete-jwt-test-user" time="0.092"/>
+  </testsuite>
+  <testsuite name="Create workflow definition" file="workflow-definitions/01-create.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.171">
+    <testcase name="Status 201 Created" status="pass" classname="workflow-definitions/01-create" time="0.086"/>
+    <testcase name="Returns id" status="pass" classname="workflow-definitions/01-create" time="0.086"/>
+  </testsuite>
+  <testsuite name="List workflow definitions" file="workflow-definitions/02-list.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.087">
+    <testcase name="Status 200" status="pass" classname="workflow-definitions/02-list" time="0.044"/>
+    <testcase name="Created definition is listed" status="pass" classname="workflow-definitions/02-list" time="0.044"/>
+  </testsuite>
+  <testsuite name="Get workflow definition by ID" file="workflow-definitions/03-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.087">
+    <testcase name="Status 200" status="pass" classname="workflow-definitions/03-get-by-id" time="0.044"/>
+    <testcase name="Returns requested id" status="pass" classname="workflow-definitions/03-get-by-id" time="0.044"/>
+  </testsuite>
+  <testsuite name="Update workflow definition" file="workflow-definitions/04-update.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.088">
+    <testcase name="Status 200" status="pass" classname="workflow-definitions/04-update" time="0.088"/>
+  </testsuite>
+  <testsuite name="Verify workflow definition update" file="workflow-definitions/05-verify-update.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.085">
+    <testcase name="Status 200" status="pass" classname="workflow-definitions/05-verify-update" time="0.042"/>
+    <testcase name="Name updated" status="pass" classname="workflow-definitions/05-verify-update" time="0.042"/>
+  </testsuite>
+  <testsuite name="Delete workflow definition" file="workflow-definitions/06-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.091">
+    <testcase name="Status 204 No Content" status="pass" classname="workflow-definitions/06-delete" time="0.091"/>
+  </testsuite>
+  <testsuite name="Verify workflow definition deleted" file="workflow-definitions/07-verify-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.085">
+    <testcase name="Status 404 after delete" status="pass" classname="workflow-definitions/07-verify-delete" time="0.085"/>
+  </testsuite>
+  <testsuite name="Create with empty body is rejected" file="workflow-definitions/08-create-empty-body.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.089">
+    <testcase name="Status 400 Bad Request" status="pass" classname="workflow-definitions/08-create-empty-body" time="0.044"/>
+    <testcase name="Standard ErrorResponse with validation or constraint message" status="pass" classname="workflow-definitions/08-create-empty-body" time="0.044"/>
+  </testsuite>
+  <testsuite name="Setup - Create workflow definition" file="workflow-nodes/00-create-definition.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.160">
+    <testcase name="Status 201" status="pass" classname="workflow-nodes/00-create-definition" time="0.080"/>
+    <testcase name="Stores wf_nodes_def_id" status="pass" classname="workflow-nodes/00-create-definition" time="0.080"/>
+  </testsuite>
+  <testsuite name="Create workflow node" file="workflow-nodes/01-create.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.098">
+    <testcase name="Status 201" status="pass" classname="workflow-nodes/01-create" time="0.049"/>
+    <testcase name="Returns id" status="pass" classname="workflow-nodes/01-create" time="0.049"/>
+  </testsuite>
+  <testsuite name="List nodes by workflow" file="workflow-nodes/02-list-by-workflow.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.086">
+    <testcase name="Status 200" status="pass" classname="workflow-nodes/02-list-by-workflow" time="0.043"/>
+    <testcase name="Created node listed" status="pass" classname="workflow-nodes/02-list-by-workflow" time="0.043"/>
+  </testsuite>
+  <testsuite name="Get workflow node by ID" file="workflow-nodes/03-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.085">
+    <testcase name="Status 200" status="pass" classname="workflow-nodes/03-get-by-id" time="0.042"/>
+    <testcase name="Returns requested id" status="pass" classname="workflow-nodes/03-get-by-id" time="0.042"/>
+  </testsuite>
+  <testsuite name="Update workflow node" file="workflow-nodes/04-update.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.091">
+    <testcase name="Status 200" status="pass" classname="workflow-nodes/04-update" time="0.091"/>
+  </testsuite>
+  <testsuite name="Verify workflow node update" file="workflow-nodes/05-verify-update.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.085">
+    <testcase name="Status 200" status="pass" classname="workflow-nodes/05-verify-update" time="0.042"/>
+    <testcase name="Type updated" status="pass" classname="workflow-nodes/05-verify-update" time="0.042"/>
+  </testsuite>
+  <testsuite name="Delete workflow node" file="workflow-nodes/06-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.092">
+    <testcase name="Status 204 No Content" status="pass" classname="workflow-nodes/06-delete" time="0.092"/>
+  </testsuite>
+  <testsuite name="Verify workflow node deleted" file="workflow-nodes/07-verify-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.084">
+    <testcase name="Status 404 after delete" status="pass" classname="workflow-nodes/07-verify-delete" time="0.084"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete workflow definition" file="workflow-nodes/08-teardown-definition.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.088">
+    <testcase name="Status 204 No Content" status="pass" classname="workflow-nodes/08-teardown-definition" time="0.088"/>
+  </testsuite>
+  <testsuite name="Create with empty body is rejected" file="workflow-nodes/09-create-empty-body.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.083">
+    <testcase name="Status 400 Bad Request" status="pass" classname="workflow-nodes/09-create-empty-body" time="0.041"/>
+    <testcase name="Standard ErrorResponse naming the problem" status="pass" classname="workflow-nodes/09-create-empty-body" time="0.041"/>
+  </testsuite>
+  <testsuite name="Update with nothing to change is rejected" file="workflow-nodes/10-update-empty-body.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.085">
+    <testcase name="Status 400 Bad Request" status="pass" classname="workflow-nodes/10-update-empty-body" time="0.042"/>
+    <testcase name="Standard ErrorResponse naming the problem" status="pass" classname="workflow-nodes/10-update-empty-body" time="0.042"/>
+  </testsuite>
+  <testsuite name="Setup - Create workflow definition" file="workflow-transitions/00-create-definition.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.161">
+    <testcase name="Status 201" status="pass" classname="workflow-transitions/00-create-definition" time="0.081"/>
+    <testcase name="Stores id" status="pass" classname="workflow-transitions/00-create-definition" time="0.081"/>
+  </testsuite>
+  <testsuite name="Setup - Create origin node" file="workflow-transitions/01-create-origin-node.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.086">
+    <testcase name="Status 201" status="pass" classname="workflow-transitions/01-create-origin-node" time="0.043"/>
+    <testcase name="Stores origin node id" status="pass" classname="workflow-transitions/01-create-origin-node" time="0.043"/>
+  </testsuite>
+  <testsuite name="Setup - Create destination node" file="workflow-transitions/02-create-dest-node.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.088">
+    <testcase name="Status 201" status="pass" classname="workflow-transitions/02-create-dest-node" time="0.044"/>
+    <testcase name="Stores dest node id" status="pass" classname="workflow-transitions/02-create-dest-node" time="0.044"/>
+  </testsuite>
+  <testsuite name="Create workflow transition" file="workflow-transitions/03-create.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.094">
+    <testcase name="Status 201" status="pass" classname="workflow-transitions/03-create" time="0.047"/>
+    <testcase name="Returns id" status="pass" classname="workflow-transitions/03-create" time="0.047"/>
+  </testsuite>
+  <testsuite name="List transitions by workflow" file="workflow-transitions/04-list-by-workflow.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.086">
+    <testcase name="Status 200" status="pass" classname="workflow-transitions/04-list-by-workflow" time="0.043"/>
+    <testcase name="Created transition listed" status="pass" classname="workflow-transitions/04-list-by-workflow" time="0.043"/>
+  </testsuite>
+  <testsuite name="Get workflow transition by ID" file="workflow-transitions/05-get-by-id.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.086">
+    <testcase name="Status 200" status="pass" classname="workflow-transitions/05-get-by-id" time="0.043"/>
+    <testcase name="Returns requested id" status="pass" classname="workflow-transitions/05-get-by-id" time="0.043"/>
+  </testsuite>
+  <testsuite name="Update workflow transition" file="workflow-transitions/06-update.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.106">
+    <testcase name="Status 200" status="pass" classname="workflow-transitions/06-update" time="0.106"/>
+  </testsuite>
+  <testsuite name="Verify workflow transition update" file="workflow-transitions/07-verify-update.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.085">
+    <testcase name="Status 200" status="pass" classname="workflow-transitions/07-verify-update" time="0.043"/>
+    <testcase name="Description updated" status="pass" classname="workflow-transitions/07-verify-update" time="0.043"/>
+  </testsuite>
+  <testsuite name="Delete workflow transition" file="workflow-transitions/08-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.088">
+    <testcase name="Status 204 No Content" status="pass" classname="workflow-transitions/08-delete" time="0.088"/>
+  </testsuite>
+  <testsuite name="Verify workflow transition deleted" file="workflow-transitions/09-verify-delete.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.083">
+    <testcase name="Status 404 after delete" status="pass" classname="workflow-transitions/09-verify-delete" time="0.083"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete destination node" file="workflow-transitions/10-teardown-dest-node.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.086">
+    <testcase name="Status 200 or 204" status="pass" classname="workflow-transitions/10-teardown-dest-node" time="0.086"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete origin node" file="workflow-transitions/11-teardown-origin-node.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.086">
+    <testcase name="Status 200 or 204" status="pass" classname="workflow-transitions/11-teardown-origin-node" time="0.086"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete workflow definition" file="workflow-transitions/12-teardown-definition.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.087">
+    <testcase name="Status 204 No Content" status="pass" classname="workflow-transitions/12-teardown-definition" time="0.087"/>
+  </testsuite>
+  <testsuite name="Create with empty body is rejected" file="workflow-transitions/13-create-empty-body.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.084">
+    <testcase name="Status 400 Bad Request" status="pass" classname="workflow-transitions/13-create-empty-body" time="0.042"/>
+    <testcase name="Standard ErrorResponse naming the problem" status="pass" classname="workflow-transitions/13-create-empty-body" time="0.042"/>
+  </testsuite>
+  <testsuite name="Setup - Create workflow definition" file="workflow-validation/00-create-definition.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.164">
+    <testcase name="Status 201" status="pass" classname="workflow-validation/00-create-definition" time="0.082"/>
+    <testcase name="Stores id" status="pass" classname="workflow-validation/00-create-definition" time="0.082"/>
+  </testsuite>
+  <testsuite name="Setup - Create initial node" file="workflow-validation/01-create-node.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.087">
+    <testcase name="Status 201" status="pass" classname="workflow-validation/01-create-node" time="0.044"/>
+    <testcase name="Stores node id" status="pass" classname="workflow-validation/01-create-node" time="0.044"/>
+  </testsuite>
+  <testsuite name="Validate workflow definition" file="workflow-validation/02-validate.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.090">
+    <testcase name="Status 200" status="pass" classname="workflow-validation/02-validate" time="0.030"/>
+    <testcase name="Body has valid boolean" status="pass" classname="workflow-validation/02-validate" time="0.030"/>
+    <testcase name="Body has errors array" status="pass" classname="workflow-validation/02-validate" time="0.030"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete node" file="workflow-validation/03-teardown-node.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.089">
+    <testcase name="Status 200 or 204" status="pass" classname="workflow-validation/03-teardown-node" time="0.089"/>
+  </testsuite>
+  <testsuite name="Teardown - Delete definition" file="workflow-validation/04-teardown-definition.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-06T13:41:58.982" hostname="cursor" time="0.088">
+    <testcase name="Status 204 No Content" status="pass" classname="workflow-validation/04-teardown-definition" time="0.088"/>
+  </testsuite>
+</testsuites>

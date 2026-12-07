@@ -1,0 +1,15 @@
+START 2026-12-06T13:45:28Z
+[global-teardown] Auth fixture removed
+[global-teardown] Complete
+  7 failed
+    [mobile] › tests/TS-0109-mobile-lists.spec.ts:59:9 › TS-0109 - list pages at 390px (#1356) › /dashboard/people: rows are cards with reachable actions and no horizontal overflow 
+    [mobile] › tests/TS-0109-mobile-lists.spec.ts:59:9 › TS-0109 - list pages at 390px (#1356) › /dashboard/managements: rows are cards with reachable actions and no horizontal overflow 
+    [mobile] › tests/TS-0109-mobile-lists.spec.ts:59:9 › TS-0109 - list pages at 390px (#1356) › /dashboard/budgets: rows are cards with reachable actions and no horizontal overflow 
+    [mobile] › tests/TS-0109-mobile-lists.spec.ts:59:9 › TS-0109 - list pages at 390px (#1356) › /dashboard/deeds: rows are cards with reachable actions and no horizontal overflow 
+    [mobile] › tests/TS-0109-mobile-lists.spec.ts:59:9 › TS-0109 - list pages at 390px (#1356) › /dashboard/payments: rows are cards with reachable actions and no horizontal overflow 
+    [mobile] › tests/TS-0109-mobile-lists.spec.ts:93:7 › TS-0109 - list pages at 390px (#1356) › desktop keeps the table 
+    [mobile] › tests/TS-0153-workflow-mobile.spec.ts:41:7 › TS-0153 - Workflow editor on a phone (#1580) › list view by default, no overflow, read-only graph 
+  3 skipped
+  763 passed (10.2m)
+EXIT:1
+END 2026-12-06T13:55:43Z
