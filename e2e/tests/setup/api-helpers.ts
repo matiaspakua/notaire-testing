@@ -245,6 +245,23 @@ export async function createPerson(
 }
 
 /**
+ * Creates rows until the list at `path` has more than one page of 20. A pagination test brings its own
+ * data: it neither skips on a fresh database nor passes only when other tests ran before it.
+ */
+export async function fillFirstPage(
+  page: Page,
+  path: string,
+  create: () => Promise<ApiResult<unknown>>,
+): Promise<void> {
+  const now = await apiGet<{ totalElements: number }>(page, `${path}?page=0&size=1`);
+  if (!now.ok) throw new Error(`${path}: ${now.error}`);
+  for (let total = now.data!.totalElements; total <= 20; total++) {
+    const made = await create();
+    if (!made.ok) throw new Error(`${path}: could not create a row: ${made.error}`);
+  }
+}
+
+/**
  * Budget helpers — BudgetController accepts the raw Budget entity.
  */
 export async function createBudget(

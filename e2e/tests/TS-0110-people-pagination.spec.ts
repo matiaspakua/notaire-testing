@@ -5,7 +5,7 @@
  */
 import { test, expect } from "@playwright/test";
 import { establishAdminBrowserSession } from "./setup/auth";
-import { apiGet } from "./setup/api-helpers";
+import { apiGet, createPerson, fillFirstPage } from "./setup/api-helpers";
 
 interface PeoplePage {
   content: { personId: number; identificationNumber?: string }[];
@@ -15,10 +15,10 @@ interface PeoplePage {
 test.describe("People list pagination (#1340)", () => {
   test("shows a page of 20, newest first, with the total and reaches the oldest person", async ({ page }) => {
     await establishAdminBrowserSession(page);
+    await fillFirstPage(page, "/people", () => createPerson(page));
     const newest = await apiGet<PeoplePage>(page, "/people?page=0&size=1&sort=idPerson,desc");
     const oldest = await apiGet<PeoplePage>(page, "/people?page=0&size=1&sort=idPerson,asc");
     expect(newest.ok && oldest.ok).toBe(true);
-    test.skip(newest.data!.totalElements <= 20, "needs more than one page of people");
 
     const requested: string[] = [];
     page.on("request", (r) => {

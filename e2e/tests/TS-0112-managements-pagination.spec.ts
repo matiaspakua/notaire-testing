@@ -5,7 +5,7 @@
  */
 import { test, expect } from "@playwright/test";
 import { establishAdminBrowserSession } from "./setup/auth";
-import { apiGet } from "./setup/api-helpers";
+import { apiGet, createManagementWithoutProcedure, fillFirstPage } from "./setup/api-helpers";
 
 interface Page_ {
   content: { idManagement: number }[];
@@ -13,12 +13,15 @@ interface Page_ {
 }
 
 test.describe("Managements list pagination (#1340)", () => {
+  // One after the other: the first may create managements while the second compares their total.
+  test.describe.configure({ mode: "default" });
+
   test("shows a page of 20, newest first, with the total and reaches the oldest management", async ({ page }) => {
     await establishAdminBrowserSession(page);
+    await fillFirstPage(page, "/managements", () => createManagementWithoutProcedure(page, 1));
     const newest = await apiGet<Page_>(page, "/managements?page=0&size=1&sort=idManagement,desc");
     const oldest = await apiGet<Page_>(page, "/managements?page=0&size=1&sort=idManagement,asc");
     expect(newest.ok && oldest.ok).toBe(true);
-    test.skip(newest.data!.totalElements <= 20, "needs more than one page of managements");
 
     const requested: string[] = [];
     page.on("request", (r) => {
