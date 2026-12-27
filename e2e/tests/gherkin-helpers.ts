@@ -57,8 +57,12 @@ export class GherkinSteps {
 
   // =================== WHEN steps ===================
 
+  /**
+   * An empty list offers its action twice, in the header and in the empty state, and both open the
+   * same dialog. The first is the header's: a test must not need another one to fill the list.
+   */
   async whenUserClicksButton(buttonName: string) {
-    await this.page.getByRole("button", { name: new RegExp(buttonName, "i") }).click();
+    await this.page.getByRole("button", { name: new RegExp(buttonName, "i") }).first().click();
   }
 
   async whenUserClicksLink(linkName: string) {
