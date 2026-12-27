@@ -43,5 +43,66 @@ class WorkflowsParse(unittest.TestCase):
         self.assertTrue(problems(broken)[0].startswith("not YAML"))
 
 
+def e2e_workflow() -> dict:
+    return yaml.safe_load((WORKFLOWS / "e2e.yml").read_text(encoding="utf-8"))
+
+
+class E2eRunsInBothOfficeZones(unittest.TestCase):
+    """Issue #2617: every Playwright shard runs in UTC and in Buenos Aires time."""
+
+    def setUp(self):
+        self.workflow = e2e_workflow()
+        self.job = self.workflow["jobs"]["e2e-tests"]
+
+    def test_e2e_tests_has_both_zones_and_three_shards(self):
+        matrix = self.job["strategy"]["matrix"]
+        self.assertEqual([1, 2, 3], matrix["shard"])
+        zones = matrix.get("timezone") or matrix.get("zone") or matrix.get("tz")
+        self.assertIsNotNone(zones, "e2e-tests matrix has no time zone")
+        text = " ".join(str(zone) for zone in zones)
+        self.assertIn("UTC", text)
+        self.assertIn("America/Argentina/Buenos_Aires", text)
+
+    def test_the_zone_reaches_backend_frontend_and_playwright(self):
+        blob = yaml.safe_dump(self.job)
+        self.assertIn("TZ", blob)
+        self.assertIn("E2E_TIMEZONE", blob)
+        self.assertRegex(blob, r"America/Argentina/Buenos_Aires|matrix\.(timezone|zone|tz)")
+
+    def test_artifact_names_differ_per_zone_and_shard(self):
+        names = []
+        for step in self.job["steps"]:
+            artifact = (step.get("with") or {}).get("name")
+            if artifact and "playwright" in str(artifact):
+                names.append(str(artifact))
+        self.assertTrue(names, "no Playwright artifact names")
+        for name in names:
+            self.assertRegex(
+                name,
+                r"matrix\.(timezone|zone|tz)",
+                f"artifact {name} does not carry the zone",
+            )
+            self.assertIn("matrix.shard", name)
+
+    def test_no_e2e_leg_may_fail_silently(self):
+        self.assertNotEqual(True, self.job.get("continue-on-error"))
+        for step in self.job["steps"]:
+            if step.get("name") == "Run Playwright E2E tests":
+                self.assertNotEqual(True, step.get("continue-on-error"))
+
+    def test_the_merge_job_still_needs_e2e_tests_to_succeed(self):
+        merge = self.workflow["jobs"]["e2e-merge-reports"]
+        needs = merge.get("needs")
+        if isinstance(needs, str):
+            needs = [needs]
+        self.assertIn("e2e-tests", needs)
+        suite = self.workflow["jobs"]["suite-playwright-e2e"]
+        self.assertEqual("Playwright E2E", suite.get("name"))
+        merge_needs = suite.get("needs")
+        if isinstance(merge_needs, str):
+            merge_needs = [merge_needs]
+        self.assertIn("e2e-merge-reports", merge_needs)
+
+
 if __name__ == "__main__":
     unittest.main()
