@@ -83,6 +83,17 @@ class E2eRunsInBothOfficeZones(unittest.TestCase):
                 f"artifact {name} does not carry the zone",
             )
             self.assertIn("matrix.shard", name)
+            resolved = name.replace(
+                "${{ matrix.timezone == 'America/Argentina/Buenos_Aires' && 'Buenos_Aires' || matrix.timezone }}",
+                "Buenos_Aires",
+            ).replace("${{ matrix.timezone }}", "America/Argentina/Buenos_Aires").replace(
+                "${{ matrix.shard }}", "1"
+            )
+            self.assertNotIn(
+                "/",
+                resolved,
+                f"artifact {name} resolves to {resolved}, and GitHub refuses a slash",
+            )
 
     def test_no_e2e_leg_may_fail_silently(self):
         self.assertNotEqual(True, self.job.get("continue-on-error"))
