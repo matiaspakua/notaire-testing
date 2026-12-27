@@ -69,6 +69,24 @@ class E2eRunsInBothOfficeZones(unittest.TestCase):
         self.assertIn("E2E_TIMEZONE", blob)
         self.assertRegex(blob, r"America/Argentina/Buenos_Aires|matrix\.(timezone|zone|tz)")
 
+    def test_blob_file_names_differ_per_zone_and_shard(self):
+        run = next(step for step in self.job["steps"] if step.get("name") == "Run Playwright E2E tests")
+        blob_name = str((run.get("env") or {}).get("PLAYWRIGHT_BLOB_OUTPUT_NAME") or "")
+        self.assertTrue(blob_name, "Playwright blob zip has no zone and shard file name")
+        self.assertRegex(blob_name, r"matrix\.(timezone|zone|tz)")
+        self.assertIn("matrix.shard", blob_name)
+        resolved_ba = blob_name.replace(
+            "${{ matrix.timezone == 'America/Argentina/Buenos_Aires' && 'Buenos_Aires' || matrix.timezone }}",
+            "Buenos_Aires",
+        ).replace("${{ matrix.shard }}", "1")
+        resolved_utc = blob_name.replace(
+            "${{ matrix.timezone == 'America/Argentina/Buenos_Aires' && 'Buenos_Aires' || matrix.timezone }}",
+            "UTC",
+        ).replace("${{ matrix.timezone }}", "UTC").replace("${{ matrix.shard }}", "1")
+        self.assertNotEqual(resolved_ba, resolved_utc)
+        self.assertNotIn("/", resolved_ba)
+        self.assertNotIn("/", resolved_utc)
+
     def test_artifact_names_differ_per_zone_and_shard(self):
         names = []
         for step in self.job["steps"]:

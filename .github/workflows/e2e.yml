@@ -531,6 +531,7 @@ jobs:
         env:
           CI: true
           E2E_CLEANUP: ${{ env.E2E_CLEANUP }}
+          PLAYWRIGHT_BLOB_OUTPUT_NAME: report-${{ matrix.timezone == 'America/Argentina/Buenos_Aires' && 'Buenos_Aires' || matrix.timezone }}-${{ matrix.shard }}.zip
 
       # ── Upload blob report for merge-reports (#1258) ──
       - name: Upload Playwright blob report
