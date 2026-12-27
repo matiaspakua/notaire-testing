@@ -537,7 +537,7 @@ jobs:
         uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: playwright-blob-shard-${{ matrix.timezone }}-${{ matrix.shard }}
+          name: playwright-blob-shard-${{ matrix.timezone == 'America/Argentina/Buenos_Aires' && 'Buenos_Aires' || matrix.timezone }}-${{ matrix.shard }}
           path: testing/e2e/blob-report/
           retention-days: 7
           if-no-files-found: ignore
@@ -547,7 +547,7 @@ jobs:
         uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: playwright-report-shard-${{ matrix.timezone }}-${{ matrix.shard }}
+          name: playwright-report-shard-${{ matrix.timezone == 'America/Argentina/Buenos_Aires' && 'Buenos_Aires' || matrix.timezone }}-${{ matrix.shard }}
           path: |
             testing/e2e/playwright-report/
             testing/e2e/test-results/
@@ -557,7 +557,7 @@ jobs:
         uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: playwright-traces-shard-${{ matrix.timezone }}-${{ matrix.shard }}
+          name: playwright-traces-shard-${{ matrix.timezone == 'America/Argentina/Buenos_Aires' && 'Buenos_Aires' || matrix.timezone }}-${{ matrix.shard }}
           path: testing/e2e/test-results/traces/
           retention-days: 7
 
