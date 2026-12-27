@@ -11,6 +11,7 @@ import { GherkinSteps } from "./gherkin-helpers";
 import { authenticateAsAdmin } from "./setup/auth";
 import { createPerson, createBudget, createPayment } from "./setup/api-helpers";
 import { listView } from "./setup/list-locators";
+import { officeToday } from "./setup/office-day";
 
 // ─────────────────────────────────────────────────────────────
 // Seed helper: creates a person + budget via API
@@ -83,7 +84,7 @@ test.describe("CU01 - Prepare a budget (golden path)", () => {
     }
 
     // AND: fills the date and the amount
-    const today = new Date().toISOString().split("T")[0];
+    const today = officeToday();
     await dialog.getByLabel(/fecha/i).fill(today);
     await dialog.getByTestId("input-amount").fill("80000");
 

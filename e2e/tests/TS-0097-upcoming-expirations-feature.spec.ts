@@ -8,6 +8,7 @@
 import { test, expect } from "@playwright/test";
 import { establishAdminBrowserSession } from "./setup/auth";
 import { apiPost, createDocumentType, createProcedureType, uniqueId } from "./setup/api-helpers";
+import { officeToday } from "./setup/office-day";
 
 test.describe("CU42 - Upcoming expirations", () => {
   test.beforeEach(async ({ page }) => {
@@ -30,7 +31,7 @@ test.describe("CU42 - Upcoming expirations", () => {
     const document = await apiPost<{ idSubmittedDocument: number }>(page, "/submitted-documents", {
       typeId: documentType.data!.idDocumentType,
       procedureId: procedure.data!.idProcedure,
-      date: new Date().toISOString().split("T")[0],
+      date: officeToday(),
       delivered: false,
       name,
     });

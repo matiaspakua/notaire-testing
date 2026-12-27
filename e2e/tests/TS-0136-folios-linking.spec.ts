@@ -7,6 +7,7 @@ import { type Page, test, expect } from '@playwright/test'
 import { authenticateAsAdmin } from './setup/auth'
 import { apiPost, createFolio, uniqueId } from './setup/api-helpers'
 import { chooseDeed, searchDeed } from './setup/deed-picker'
+import { officeToday } from "./setup/office-day";
 
 const STATUS_DEED_SIGNED = 'Firmada'
 
@@ -15,7 +16,7 @@ async function seedSignedDeed(page: Page): Promise<{ idDeed: number; number: num
   const id = uniqueId()
   const result = await apiPost<{ idDeed: number }>(page, '/deeds', {
     number: id,
-    dateDeedrecording: new Date().toISOString().split('T')[0],
+    dateDeedrecording: officeToday(),
     body: `Deed in status Firmada E2E ${id}`,
     status: STATUS_DEED_SIGNED,
     notes: 'Non-sequential numbering: isolated E2E data seed (CU86)',

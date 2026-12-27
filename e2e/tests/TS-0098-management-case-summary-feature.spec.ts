@@ -6,6 +6,7 @@
  */
 import { test, expect } from "@playwright/test";
 import { establishAdminBrowserSession } from "./setup/auth";
+import { officeToday } from "./setup/office-day";
 import {
   apiPost,
   createPerson,
@@ -23,7 +24,7 @@ test.describe("#774 - Case summary", () => {
     expect(notary.ok, notary.error ?? "createPerson failed").toBe(true);
     const management = await apiPost<{ idManagement: number }>(page, "/managements", {
       heading: `Management summary E2E ${uniqueId()}`,
-      dateStart: new Date().toISOString().split("T")[0],
+      dateStart: officeToday(),
       number: uniqueId() % 1_000_000,
       notaryPersonId: notary.data!.personId,
     });
@@ -33,7 +34,7 @@ test.describe("#774 - Case summary", () => {
     const deedNumber = uniqueId() % 1_000_000;
     const deed = await apiPost<{ idDeed: number }>(page, "/deeds", {
       number: deedNumber,
-      dateDeedrecording: new Date().toISOString().split("T")[0],
+      dateDeedrecording: officeToday(),
       body: `Deed summary E2E ${deedNumber}`,
       status: "Firmada",
     });

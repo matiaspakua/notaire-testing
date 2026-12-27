@@ -16,6 +16,7 @@ import {
   createSubstitution,
   uniqueId,
 } from "./setup/api-helpers";
+import { officeDayOffset } from "./setup/office-day";
 
 async function seedCase(page: Page, notaryLastName: string) {
   const notary = await createPerson(page, { lastName: notaryLastName });
@@ -85,13 +86,10 @@ test.describe("TS-0126 full management edit (#1360)", () => {
     const { management } = await seedCase(page, `EscC1360${uniqueId() % 100_000}`);
     const absent = await createPerson(page, { lastName: `Absent1360${uniqueId() % 100_000}` });
     const substitute = await createPerson(page, { lastName: `Substitute1360${uniqueId() % 100_000}` });
-    const today = new Date();
-    const tomorrow = new Date(today.getTime() + 24 * 60 * 60 * 1000);
     // Substitution coverage is checked against the management start date (today).
-    const yesterday = new Date(today.getTime() - 24 * 60 * 60 * 1000);
     const sub = await createSubstitution(page, substitute.data!.personId, absent.data!.personId, {
-      dateStart: yesterday.toISOString().split("T")[0],
-      dateEnd: tomorrow.toISOString().split("T")[0],
+      dateStart: officeDayOffset(-1),
+      dateEnd: officeDayOffset(1),
     });
     expect(sub.ok).toBe(true);
 

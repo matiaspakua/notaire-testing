@@ -50,6 +50,7 @@ import {
 } from "./setup/api-helpers";
 import { rowWithCell } from "./setup/rows";
 import { assertPdfDownload } from "./setup/pdf-helpers";
+import { officeToday } from "./setup/office-day";
 
 test.describe("Reports — navigation discovery (#1058)", () => {
   let steps: GherkinSteps;
@@ -262,7 +263,7 @@ test.describe("CU42 - Report upcoming expirations", () => {
       const seeded = await apiPost<{ idSubmittedDocument: number }>(page, "/submitted-documents", {
         typeId: documentType.data!.idDocumentType,
         procedureId: procedure.data!.idProcedure,
-        date: new Date().toISOString().split("T")[0],
+        date: officeToday(),
         delivered: false,
         name,
       });

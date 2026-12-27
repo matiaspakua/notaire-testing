@@ -7,6 +7,7 @@
 import { test, expect } from "@playwright/test";
 import { establishAdminBrowserSession } from "./setup/auth";
 import { createPerson } from "./setup/api-helpers";
+import { officeToday } from "./setup/office-day";
 
 test.describe("Person picker (#1340)", () => {
   test("the budget form finds a new person by name, by keyboard, and saves it", async ({ page }) => {
@@ -38,7 +39,7 @@ test.describe("Person picker (#1340)", () => {
     await expect(picker).toHaveAttribute("aria-expanded", "false");
     await expect(dialog).toBeVisible();
 
-    await dialog.locator('input[type="date"]').fill(new Date().toISOString().split("T")[0]);
+    await dialog.locator('input[type="date"]').fill(officeToday());
     await dialog.getByTestId("input-amount").fill("1000");
     const post = page.waitForRequest((r) => /\/api\/v1\/budgets$/.test(r.url()) && r.method() === "POST");
     await dialog.getByTestId("btn-save-budget").click();

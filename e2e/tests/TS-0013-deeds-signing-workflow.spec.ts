@@ -12,6 +12,7 @@ import { GherkinSteps } from './gherkin-helpers'
 import { authenticateAsAdmin } from './setup/auth'
 import { createFolio, createPerson, uniqueId } from './setup/api-helpers'
 import { apiPost } from './setup/api-helpers'
+import { officeToday } from "./setup/office-day";
 
 // ──────────────────────────────────────────────
 // Seed helpers
@@ -35,7 +36,7 @@ async function seedDeedWithFolio(page: Page, idFolio: number): Promise<{ idDeed:
   const id = uniqueId()
   const result = await apiPost<{ idDeed: number }>(page, '/deeds', {
     number: id,
-    dateDeedrecording: new Date().toISOString().split('T')[0],
+    dateDeedrecording: officeToday(),
     body: `Deed for signing E2E ${id}`,
     status: 'Sin Firmar',
     idFolio,
@@ -55,7 +56,7 @@ async function seedDeedWithoutFolio(page: Page): Promise<{ idDeed: number; numbe
   const id = uniqueId()
   const result = await apiPost<{ idDeed: number }>(page, '/deeds', {
     number: id,
-    dateDeedrecording: new Date().toISOString().split('T')[0],
+    dateDeedrecording: officeToday(),
     body: `Deed without folio E2E ${id}`,
     status: 'Sin Firmar',
   })
@@ -112,7 +113,7 @@ test.describe('CU05 - Prepare a deed', () => {
     await expect(dialog).toBeVisible()
 
     await dialog.getByLabel(/número/i).fill(numberDeed)
-    await dialog.getByLabel(/fecha/i).fill(new Date().toISOString().split('T')[0])
+    await dialog.getByLabel(/fecha/i).fill(officeToday())
 
     // Select folio using the folio picker
     const folioPicker = dialog.getByTestId('select-folio-deed')
@@ -253,7 +254,7 @@ test.describe('CU63 - Search deeds', () => {
     const number = `${id}`
     const result = await apiPost<{ idDeed: number }>(page, '/deeds', {
       number: id,
-      dateDeedrecording: new Date().toISOString().split('T')[0],
+      dateDeedrecording: officeToday(),
       body: `Deed search E2E ${id}`,
       status: 'Sin Firmar',
     })

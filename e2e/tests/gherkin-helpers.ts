@@ -7,6 +7,7 @@
 
 import { type Page, type Locator, expect } from "@playwright/test";
 import { authenticateAsAdmin } from "./setup/auth";
+import { officeToday } from "./setup/office-day";
 
 /**
  * Gherkin step definitions and helpers
@@ -327,17 +328,17 @@ export const TestData = {
   budget: {
     procedureType: "Deed",
     notes: "Test budget",
-    date: new Date().toISOString().split("T")[0],
+    date: officeToday(),
     propertyAmount: 1000,
   },
   management: {
     number: "TEST-001",
     heading: "Test management",
-    startDate: new Date().toISOString().split("T")[0],
+    startDate: officeToday(),
   },
   deed: {
     number: "DEED-001",
-    date: new Date().toISOString().split("T")[0],
+    date: officeToday(),
     body: "Test deed body",
     status: "Firmada",
   },
@@ -348,7 +349,7 @@ export const TestData = {
     status: "Habilitado",
   },
   substitution: {
-    startDate: new Date().toISOString().split("T")[0],
+    startDate: officeToday(),
     reason: "Test substitution",
   },
   payment: {
@@ -357,7 +358,7 @@ export const TestData = {
     notes: "E2E test payment",
   },
   testimony: {
-    date: new Date().toISOString().split("T")[0],
+    date: officeToday(),
     status: "Pendiente",
   },
   submittedDocument: {

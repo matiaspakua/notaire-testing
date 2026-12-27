@@ -2,7 +2,7 @@
  * Playwright E2E — calendar dates show the stored day in any browser zone (#1339).
  * RNF-08, RF-16/RF-17: a payment stored on 2026-08-07 shows 7/8/2026 whether
  * the browser runs in Buenos Aires, Madrid or UTC. The backend serializes
- * date-only fields as midnight in its own JVM zone (e.g. 2026-08-06T22:00Z).
+ * date-only fields as yyyy-MM-dd (#2617).
  */
 import { test, expect, type Page } from "@playwright/test";
 import { establishAdminBrowserSession } from "./setup/auth";
