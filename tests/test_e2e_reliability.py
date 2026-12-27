@@ -6,12 +6,29 @@ false-green skips and sleep/retry budgets fail CI.
 
 Plain stdlib unittest. Run with: python3 testing/tests/test_e2e_reliability.py
 """
+import os
 import re
 import unittest
 from pathlib import Path
 
 E2E_ROOT = Path(__file__).resolve().parents[1] / "e2e"
 TESTS_DIR = E2E_ROOT / "tests"
+TESTING_ROOT = Path(__file__).resolve().parents[1]
+
+
+def adopter_app_root():
+    """The Notaire checkout this suite is proving, when it is on disk."""
+    candidates = []
+    env = os.environ.get("NOTAIRE_APP_ROOT")
+    if env:
+        candidates.append(Path(env))
+    candidates.append(TESTING_ROOT.parent / "notaire")
+    candidates.append(TESTING_ROOT.parent)
+    marker = Path("backend-api") / "src" / "main" / "java" / "com" / "licensis" / "notaire"
+    for root in candidates:
+        if (root / marker).is_dir():
+            return root
+    return None
 
 HOTSPOT_SPECS = (
     "TS-0040-l10n-language-switching-qa.spec.ts",
@@ -128,6 +145,77 @@ class InventorySanityTest(unittest.TestCase):
     def test_hotspot_files_exist(self):
         missing = [name for name in HOTSPOT_SPECS if not (TESTS_DIR / name).is_file()]
         self.assertEqual([], missing)
+
+
+class PaidNeverAboveAgreedTotalTest(unittest.TestCase):
+    """Issue #2616. verify.sh does not run Playwright, so Red is visible here.
+
+    TS-0162 and TS-0163 are the browser proofs. These checks fail today because
+    a payment edit ignores the balance, the 409 is empty, and an agreed budget
+    still has no lock on the page. They pass once Green writes those rules.
+    """
+
+    def test_the_two_browser_specs_exist_and_do_not_skip(self):
+        for name in (
+            "TS-0162-payment-edit-above-balance.spec.ts",
+            "TS-0163-agreed-budget-reopen.spec.ts",
+        ):
+            with self.subTest(spec=name):
+                source = read_spec(name)
+                self.assertNotRegex(source, BARE_SKIP)
+                self.assertNotRegex(source, SKIP_BLOCK)
+
+    def test_editing_a_payment_checks_the_budget_balance(self):
+        app = adopter_app_root()
+        if app is None:
+            self.skipTest("Notaire checkout is not beside this suite")
+        edit = (
+            app
+            / "backend-api/src/main/java/com/licensis/notaire/application/usecase/payment/EditPaymentService.java"
+        ).read_text(encoding="utf-8")
+        self.assertRegex(
+            edit,
+            r"(?i)budget|balance|lock",
+            "editing a payment does not check the budget balance (#2616)",
+        )
+
+    def test_a_payment_above_the_balance_answers_a_body_with_the_rule(self):
+        app = adopter_app_root()
+        if app is None:
+            self.skipTest("Notaire checkout is not beside this suite")
+        controller = (
+            app
+            / "backend-api/src/main/java/com/licensis/notaire/adapter/in/web/payment/PaymentController.java"
+        ).read_text(encoding="utf-8")
+        self.assertNotIn(
+            "ResponseEntity.status(HttpStatus.CONFLICT).build()",
+            controller,
+            "a payment above the balance still answers an empty 409 (#2616)",
+        )
+        rules = app / "backend-api/src/main/java/com/licensis/notaire/domain/payment/BudgetMoneyRules.java"
+        self.assertTrue(rules.is_file(), "BudgetMoneyRules is missing (#2616)")
+
+    def test_an_agreed_budget_is_named_and_locked_on_the_page(self):
+        app = adopter_app_root()
+        if app is None:
+            self.skipTest("Notaire checkout is not beside this suite")
+        status = (app / "frontend/src/lib/budget-status.ts").read_text(encoding="utf-8")
+        self.assertRegex(
+            status,
+            r"export (function|const) isAgreedBudgetStatus",
+            "isAgreedBudgetStatus is not exported (#2616)",
+        )
+        page = (app / "frontend/src/app/dashboard/budgets/page.tsx").read_text(encoding="utf-8")
+        self.assertIn(
+            "agreed-budget-locked",
+            page,
+            "an agreed budget still offers item changes and shows no reason (#2616)",
+        )
+        for locale in ("es", "en"):
+            messages = (app / f"frontend/messages/{locale}.json").read_text(encoding="utf-8")
+            with self.subTest(locale=locale):
+                self.assertIn("paymentAboveBalance", messages)
+                self.assertIn("agreedLocked", messages)
 
 
 if __name__ == "__main__":
