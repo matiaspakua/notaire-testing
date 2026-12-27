@@ -1,7 +1,7 @@
 # Traceability matrix
 
-Generated 2026-12-06 by `tools/generate_traceability.py`.
-Product checkout: `/home/ubuntu/notaire`.
+Generated 2026-12-27 by `tools/generate_traceability.py`.
+Product checkout: `/Users/matiasmiguez/.factory/worktrees/NOTA-7/notaire`.
 A Playwright cell lists a spec only when that file names the use case.
 Bruno folders and database checks are suite-level evidence; they are not
 assigned to a use case unless a spec names it.
@@ -12,7 +12,7 @@ assigned to a use case unless a spec names it.
 | CU02 | `TS-0003-dashboard-navigation.spec.ts`<br>`TS-0011-managements-crud-workflow.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts`<br>`TS-0071-first-case-tutorial-onboarding.spec.ts`<br>`TS-0111-person-picker.spec.ts`<br>`TS-0112-managements-pagination.spec.ts`<br>`TS-0114-budget-picker.spec.ts`<br>`TS-0141-required-docs-on-confirm.spec.ts` | — |
 | CU03 | `TS-0012-documentation-testimony-workflow.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts`<br>`TS-0141-required-docs-on-confirm.spec.ts`<br>`TS-0142-procedure-required-documents.spec.ts` | — |
 | CU04 | `TS-0050-cu-health-matrix-smoke.spec.ts`<br>`TS-0090-demo-two-full-cases.spec.ts`<br>`TS-0097-upcoming-expirations-feature.spec.ts` | — |
-| CU05 | `TS-0013-deeds-signing-workflow.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts` | — |
+| CU05 | `TS-0013-deeds-signing-workflow.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts`<br>`TS-0161-deed-date-calendar-day.spec.ts` | — |
 | CU06 | `TS-0013-deeds-signing-workflow.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts`<br>`TS-0113-budgets-deeds-pagination.spec.ts` | — |
 | CU07 | `TS-0012-documentation-testimony-workflow.spec.ts`<br>`TS-0031-testimony-generation-verification-feature.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts`<br>`TS-0113-budgets-deeds-pagination.spec.ts`<br>`TS-0123-deed-picker.spec.ts`<br>`TS-0143-testimony-edit-delete-movements.spec.ts`<br>`TS-0146-register-testimony-manually.spec.ts` | — |
 | CU08 | `TS-0012-documentation-testimony-workflow.spec.ts`<br>`TS-0031-testimony-generation-verification-feature.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts`<br>`TS-0123-deed-picker.spec.ts` | — |

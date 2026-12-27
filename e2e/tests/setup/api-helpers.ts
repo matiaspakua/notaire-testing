@@ -13,6 +13,7 @@
  */
 
 import type { Page, APIResponse } from "@playwright/test";
+import { officeToday } from "./office-day";
 
 // ──────────────────────────────────────────────
 // Generic API helpers
@@ -272,7 +273,7 @@ export async function createBudget(
 ): Promise<ApiResult<{ idBudget: number }>> {
   return apiPost(page, "/budgets", {
     person: { personId: personId },
-    date: new Date().toISOString().split("T")[0],
+    date: officeToday(),
     heading: `Budget E2E ${uniqueId()}`,
     status: "PENDIENTE",
     notes: `Budget E2E ${uniqueId()}`,
@@ -328,7 +329,7 @@ export async function createManagementWithoutProcedure(
 ): Promise<ApiResult<{ idManagement: number; number: number }>> {
   return apiPost(page, "/managements", {
     heading: `Management E2E ${uniqueId()}`,
-    dateStart: new Date().toISOString().split("T")[0],
+    dateStart: officeToday(),
     number: uniqueId() % 1_000_000,
     notaryPersonId: notaryId,
     ...overrides,
@@ -347,7 +348,7 @@ export async function createDeed(
   const id = uniqueId();
   return apiPost(page, "/deeds", {
     number: id % 1_000_000,
-    dateDeedrecording: new Date().toISOString().split("T")[0],
+    dateDeedrecording: officeToday(),
     body: `E2E deed body ${id}`,
     status: "Pendiente",
     ...overrides,
@@ -383,7 +384,7 @@ export async function createPayment(
   return apiPost(page, "/payments", {
     idBudget: budgetId,
     amount: 5000,
-    date: new Date().toISOString().split("T")[0],
+    date: officeToday(),
     paymentMethod: "Efectivo",
     ...overrides,
   });
@@ -703,7 +704,7 @@ export async function createSubstitution(
   return apiPost(page, "/substitutions", {
     fkIdSubstitute: { personId: idSubstitute },
     fkIdSubstituted: { personId: idSubstituted },
-    dateStart: new Date().toISOString().split("T")[0],
+    dateStart: officeToday(),
     notes: "E2E test substitution",
     ...overrides,
   });
@@ -733,7 +734,7 @@ export async function createHistoryEntry(
 ): Promise<ApiResult<any>> {
   return apiPost(page, "/history", {
     fkIdManagement: { idManagement: idManagement },
-    date: new Date().toISOString().split("T")[0],
+    date: officeToday(),
     notes: `History E2E ${uniqueId()}`,
   });
 }
@@ -801,7 +802,7 @@ export async function brunoActivateManagement(
 ): Promise<ApiResult> {
   return apiPut(page, `/managements/${managementId}`, {
     detalle: "Activated from Playwright",
-    dateStart: new Date().toISOString().split("T")[0],
+    dateStart: officeToday(),
   });
 }
 

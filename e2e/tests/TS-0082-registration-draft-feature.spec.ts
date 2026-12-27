@@ -11,6 +11,7 @@ import { GherkinSteps } from "./gherkin-helpers";
 import { apiPost, uniqueId } from "./setup/api-helpers";
 import { chooseDeed } from "./setup/deed-picker";
 import { assertPdfDownload } from "./setup/pdf-helpers";
+import { officeToday } from "./setup/office-day";
 
 interface DeedApiResult {
   idDeed: number;
@@ -24,7 +25,7 @@ async function seedSignedDeed(page: import("@playwright/test").Page): Promise<{ 
   const number = uniqueId() % 1_000_000;
   const seeded = await apiPost<DeedApiResult>(page, "/deeds", {
     number: number,
-    dateDeedrecording: new Date().toISOString().split("T")[0],
+    dateDeedrecording: officeToday(),
     body: `E2E content ${number}`,
     status: "Firmada",
   });
@@ -85,7 +86,7 @@ test.describe("CU82 - Generate and track the registration draft", () => {
 
     await page.getByTestId("btn-submit-registration-draft").click();
     await steps.thenModalIsVisible();
-    await page.getByTestId("input-submission-date").fill(new Date().toISOString().split("T")[0]);
+    await page.getByTestId("input-submission-date").fill(officeToday());
     await page.getByTestId("input-registry-entry-number").fill(`ENT-${uniqueId()}`);
     await page.getByTestId("btn-confirm-submit").click();
     await steps.thenShowsSuccessMessage("Presentación");
@@ -95,7 +96,7 @@ test.describe("CU82 - Generate and track the registration draft", () => {
 
     await page.getByTestId("btn-register-registration-draft").click();
     await steps.thenModalIsVisible();
-    await page.getByTestId("input-receipt-date").fill(new Date().toISOString().split("T")[0]);
+    await page.getByTestId("input-receipt-date").fill(officeToday());
     await page.getByTestId("input-final-registration-number").fill(`INS-${uniqueId()}`);
     await page.getByTestId("btn-confirm-register").click();
     await steps.thenShowsSuccessMessage("definitiva");
@@ -116,7 +117,7 @@ test.describe("CU82 - Generate and track the registration draft", () => {
 
     await page.getByTestId("btn-submit-registration-draft").click();
     await steps.thenModalIsVisible();
-    await page.getByTestId("input-submission-date").fill(new Date().toISOString().split("T")[0]);
+    await page.getByTestId("input-submission-date").fill(officeToday());
     await page.getByTestId("input-registry-entry-number").fill(`ENT-${uniqueId()}`);
     await page.getByTestId("btn-confirm-submit").click();
     await steps.thenShowsSuccessMessage("Presentación");
@@ -124,7 +125,7 @@ test.describe("CU82 - Generate and track the registration draft", () => {
     await page.getByTestId("btn-observe-registration-draft").click();
     await steps.thenModalIsVisible();
     await page.getByTestId("input-notes-registry").fill("Missing cadastral certificate");
-    await page.getByTestId("input-correction-date").fill(new Date().toISOString().split("T")[0]);
+    await page.getByTestId("input-correction-date").fill(officeToday());
     await page.getByTestId("btn-confirm-observe").click();
     await steps.thenShowsSuccessMessage("Observación");
 

@@ -7,6 +7,7 @@
 import { test, expect } from "@playwright/test";
 import { establishAdminBrowserSession } from "./setup/auth";
 import {
+import { officeToday } from "./setup/office-day";
   apiPost,
   createPerson,
   createDocumentType,
@@ -26,7 +27,7 @@ test.describe("#773 - Document linked to a procedure", () => {
     const numberManagement = uniqueId() % 1_000_000;
     const management = await apiPost<{ idManagement: number }>(page, "/managements", {
       heading: `Management documents E2E ${numberManagement}`,
-      dateStart: new Date().toISOString().split("T")[0],
+      dateStart: officeToday(),
       number: numberManagement,
       notaryPersonId: notary.data!.personId,
     });

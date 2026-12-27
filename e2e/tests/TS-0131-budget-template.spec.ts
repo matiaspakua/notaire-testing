@@ -6,6 +6,7 @@ import { test, expect } from "@playwright/test";
 import { GherkinSteps } from "./gherkin-helpers";
 import { authenticateAsAdmin } from "./setup/auth";
 import {
+import { officeToday } from "./setup/office-day";
   createPerson,
   createBudget,
   createProcedureType,
@@ -89,7 +90,7 @@ test.describe("CU39 - Load items from the template (golden path)", () => {
     await page.getByTestId("btn-new-budget").click();
     await page.getByTestId("select-person").fill(lastName);
     await page.getByRole("option", { name: new RegExp(lastName) }).click();
-    await page.locator('input[type="date"]').fill(new Date().toISOString().split("T")[0]);
+    await page.locator('input[type="date"]').fill(officeToday());
     await page.getByTestId("input-amount").fill("100000");
     await page.getByTestId("select-procedure-type-new").click();
     await page.getByRole("option", { name: procedureTypeName }).click();

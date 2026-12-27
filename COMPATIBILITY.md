@@ -9,6 +9,7 @@ Map of Playwright / database suite tags to Notaire product releases.
 | `testing-v1.0.2` | Notaire v0.12.0 | The reusable `e2e.yml` and `database-vv.yml` load again (#4); the auth cookie host comes from `BASE_URL` (#2) |
 | `testing-v1.1.0` | Notaire `main` `74aff6cb64b4` and the CU86 create-path fix (#2545) | Traceability, suite runners (`smoke`, `regression`, `api`, `db`, `perf-smoke`), `TS-0160`. Database V&V 44/44 on that main. |
 | `main` (rolling) | Notaire `main` | Development only — callers must still pin a SHA |
+| this change (#2617) | Notaire with calendar-day API (`yyyy-MM-dd`) | Suite runs in UTC and America/Argentina/Buenos_Aires; `TS-0161` needs the server that stores the typed day |
 
 Pin Notaire callers to a **commit SHA** of this repository (the peeled SHA of the
 release tag), not a floating branch tip, except during active paired development.

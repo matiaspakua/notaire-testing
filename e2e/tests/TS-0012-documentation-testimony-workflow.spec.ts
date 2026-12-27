@@ -14,6 +14,7 @@ import { authenticateAsAdmin } from './setup/auth'
 import { apiPost, apiGet, uniqueId } from './setup/api-helpers'
 import { chooseDeed } from './setup/deed-picker'
 import { rowWithCell } from './setup/rows'
+import { officeToday } from "./setup/office-day";
 
 // ──────────────────────────────────────────────
 // Seed helpers
@@ -36,7 +37,7 @@ async function seedSignedDeed(
   const number = uniqueId() % 1_000_000
   const result = await apiPost<{ idDeed: number }>(page, '/deeds', {
     number: number,
-    dateDeedrecording: new Date().toISOString().split('T')[0],
+    dateDeedrecording: officeToday(),
     body: `E2E content TS-0012 ${number}`,
     status: 'Firmada',
   })

@@ -28,7 +28,7 @@ async function createDeedOnPage(page: Page, number: string): Promise<void> {
   const folioOption = page.getByRole("listbox").getByRole("option").first();
   await folioOption.waitFor({ state: "attached", timeout: 5000 });
   await folioOption.evaluate((el: HTMLElement) => el.click());
-  await dialog.getByLabel(/observaciones/i).fill("Non-sequential numbering: isolated E2E data seed (CU86)");
+  await dialog.getByLabel(/observaciones/i).fill("Non-sequential numbering: isolated E2E data seed");
   await dialog.getByRole("button", { name: /confirmar|guardar|crear/i }).click();
   await expect(dialog).not.toBeVisible({ timeout: 8000 });
 }

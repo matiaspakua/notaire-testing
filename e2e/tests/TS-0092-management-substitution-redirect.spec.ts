@@ -9,6 +9,7 @@
 import { type Page, test, expect } from "@playwright/test";
 import { authenticateAsAdmin } from "./setup/auth";
 import { createPerson, createBudget, createSubstitution, uniqueId } from "./setup/api-helpers";
+import { officeDayOffset, officeToday } from "./setup/office-day";
 
 async function choose(page: Page, triggerTestId: string, option: RegExp): Promise<void> {
   const trigger = page.getByTestId(triggerTestId);
@@ -101,11 +102,9 @@ test.describe("CU22/CU59 - Management redirect when a substitution is active", (
     });
     const budget = await createBudget(page, client.data!.personId);
 
-    const today = new Date();
-    const tomorrow = new Date(today.getTime() + 24 * 60 * 60 * 1000);
     const substitution = await createSubstitution(page, substitute.data!.personId, notary.data!.personId, {
-      dateStart: today.toISOString().split("T")[0],
-      dateEnd: tomorrow.toISOString().split("T")[0],
+      dateStart: officeToday(),
+      dateEnd: officeDayOffset(1),
     });
     expect(substitution.ok).toBe(true);
 

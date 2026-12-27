@@ -2,6 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 const isHeaded = !process.env.CI && process.env.HEADED === "1";
 const slowMo = isHeaded ? Number(process.env.SLOW_MO ?? 600) : 0;
+const timezoneId = process.env.E2E_TIMEZONE || "UTC";
 
 export default defineConfig({
   testDir: "./tests",
@@ -38,6 +39,7 @@ export default defineConfig({
     actionTimeout: 15000,
     navigationTimeout: 30000,
     launchOptions: { slowMo },
+    timezoneId,
   },
   projects: [
     {

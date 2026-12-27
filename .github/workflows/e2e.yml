@@ -387,7 +387,11 @@ jobs:
       fail-fast: false
       matrix:
         shard: [1, 2, 3]
+        timezone: [UTC, America/Argentina/Buenos_Aires]
     timeout-minutes: 30
+    env:
+      TZ: ${{ matrix.timezone }}
+      E2E_TIMEZONE: ${{ matrix.timezone }}
     services:
       postgres:
         # Docker Hub library image via Google's public pull-through cache: anonymous
@@ -533,7 +537,7 @@ jobs:
         uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: playwright-blob-shard-${{ matrix.shard }}
+          name: playwright-blob-shard-${{ matrix.timezone }}-${{ matrix.shard }}
           path: testing/e2e/blob-report/
           retention-days: 7
           if-no-files-found: ignore
@@ -543,7 +547,7 @@ jobs:
         uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: playwright-report-shard-${{ matrix.shard }}
+          name: playwright-report-shard-${{ matrix.timezone }}-${{ matrix.shard }}
           path: |
             testing/e2e/playwright-report/
             testing/e2e/test-results/
@@ -553,7 +557,7 @@ jobs:
         uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: playwright-traces-shard-${{ matrix.shard }}
+          name: playwright-traces-shard-${{ matrix.timezone }}-${{ matrix.shard }}
           path: testing/e2e/test-results/traces/
           retention-days: 7
 
@@ -562,7 +566,7 @@ jobs:
         if: always()
         continue-on-error: true
         with:
-          name: UI E2E Test Results (${{ matrix.shard }}/3)
+          name: UI E2E Test Results (${{ matrix.timezone }} ${{ matrix.shard }}/3)
           path: testing/e2e/test-results/results.xml
           reporter: java-junit
           fail-on-error: false

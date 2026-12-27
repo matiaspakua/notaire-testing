@@ -8,12 +8,13 @@ import { test, expect, type Page } from "@playwright/test";
 import { establishAdminBrowserSession } from "./setup/auth";
 import { apiPost, createFolio, uniqueId } from "./setup/api-helpers";
 import { chooseDeed, searchDeed } from "./setup/deed-picker";
+import { officeToday } from "./setup/office-day";
 
 async function seedDeed(page: Page, status: string): Promise<{ id: number; number: number }> {
   const number = uniqueId();
   const seeded = await apiPost<{ idDeed: number }>(page, "/deeds", {
     number,
-    dateDeedrecording: new Date().toISOString().split("T")[0],
+    dateDeedrecording: officeToday(),
     body: `TS-0123 deed picker seed ${number}`,
     status,
     // Non-sequential numbers need this justification (CU86).

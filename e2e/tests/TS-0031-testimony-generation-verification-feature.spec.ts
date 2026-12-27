@@ -11,6 +11,7 @@ import { GherkinSteps } from "./gherkin-helpers";
 import { apiGet, apiPost, uniqueId } from "./setup/api-helpers";
 import { chooseDeed } from "./setup/deed-picker";
 import { assertPdfDownload } from "./setup/pdf-helpers";
+import { officeToday } from "./setup/office-day";
 
 interface TestimonyApiResult {
   idTestimony: number;
@@ -21,7 +22,7 @@ async function seedSignedDeed(page: import("@playwright/test").Page): Promise<{ 
   const number = uniqueId() % 1_000_000;
   const seeded = await apiPost<{ idDeed: number }>(page, "/deeds", {
     number: number,
-    dateDeedrecording: new Date().toISOString().split("T")[0],
+    dateDeedrecording: officeToday(),
     body: `E2E content ${number}`,
     status: "Firmada",
   });

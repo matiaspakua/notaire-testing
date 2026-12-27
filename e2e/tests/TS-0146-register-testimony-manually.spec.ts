@@ -13,12 +13,13 @@ import { test, expect, type Page } from "@playwright/test";
 import { GherkinSteps } from "./gherkin-helpers";
 import { apiDelete, apiGet, apiPost, uniqueId } from "./setup/api-helpers";
 import { chooseDeed } from "./setup/deed-picker";
+import { officeToday } from "./setup/office-day";
 
 async function seedSignedDeed(page: Page): Promise<{ idDeed: number; number: number }> {
   const number = uniqueId() % 1_000_000;
   const deed = await apiPost<{ idDeed: number }>(page, "/deeds", {
     number,
-    dateDeedrecording: new Date().toISOString().split("T")[0],
+    dateDeedrecording: officeToday(),
     body: `E2E manual testimony ${number}`,
     status: "Firmada",
   });

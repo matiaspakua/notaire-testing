@@ -11,12 +11,13 @@
 import { test, expect } from "@playwright/test";
 import { GherkinSteps } from "./gherkin-helpers";
 import { apiPost, uniqueId } from "./setup/api-helpers";
+import { officeToday } from "./setup/office-day";
 
 async function seedVerifiedTestimony(page: import("@playwright/test").Page): Promise<{ idTestimony: number; number: number }> {
   const deedNumber = uniqueId() % 1_000_000;
   const deed = await apiPost<{ idDeed: number }>(page, "/deeds", {
     number: deedNumber,
-    dateDeedrecording: new Date().toISOString().split("T")[0],
+    dateDeedrecording: officeToday(),
     body: `E2E content ${deedNumber}`,
     status: "Firmada",
   });
