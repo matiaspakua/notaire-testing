@@ -5,7 +5,7 @@
  */
 import { test, expect, type Page } from "@playwright/test";
 import { establishAdminBrowserSession } from "./setup/auth";
-import { apiGet } from "./setup/api-helpers";
+import { apiGet, createBudget, createDeed, createPerson, fillFirstPage } from "./setup/api-helpers";
 
 interface Paged<T> {
   content: T[];
@@ -37,9 +37,11 @@ async function expectPagedList(page: Page, route: string, newestId: number, olde
 test.describe("Budgets and deeds list pagination (#1340)", () => {
   test("budgets: a page of 20, newest first, the total, the oldest budget and the real dashboard count", async ({ page }) => {
     await establishAdminBrowserSession(page);
+    const person = await createPerson(page);
+    expect(person.ok, person.error).toBe(true);
+    await fillFirstPage(page, "/budgets", () => createBudget(page, person.data!.personId));
     const newest = await apiGet<Paged<{ idBudget: number }>>(page, "/budgets?page=0&size=1&sort=idBudget,desc");
     const oldest = await apiGet<Paged<{ idBudget: number }>>(page, "/budgets?page=0&size=1&sort=idBudget,asc");
-    test.skip(newest.data!.totalElements <= 20, "needs more than one page of budgets");
     const seen = track(page, /\/api\/v1\/budgets(\?|$)/);
 
     await expectPagedList(page, "/dashboard/budgets", newest.data!.content[0].idBudget, oldest.data!.content[0].idBudget, newest.data!.totalElements);
@@ -67,9 +69,10 @@ test.describe("Budgets and deeds list pagination (#1340)", () => {
 
   test("deeds: a page of 20, newest first, the total, the oldest deed and the number search", async ({ page }) => {
     await establishAdminBrowserSession(page);
+    // createDeed does not send the management and the person it is given.
+    await fillFirstPage(page, "/deeds", () => createDeed(page, 0, 0));
     const newest = await apiGet<Paged<{ idDeed: number; number: number }>>(page, "/deeds?page=0&size=1&sort=idDeed,desc");
     const oldest = await apiGet<Paged<{ idDeed: number }>>(page, "/deeds?page=0&size=1&sort=idDeed,asc");
-    test.skip(newest.data!.totalElements <= 20, "needs more than one page of deeds");
     const seen = track(page, /\/api\/v1\/deeds(\?|\/search)/);
 
     await expectPagedList(page, "/dashboard/deeds", newest.data!.content[0].idDeed, oldest.data!.content[0].idDeed, newest.data!.totalElements);
