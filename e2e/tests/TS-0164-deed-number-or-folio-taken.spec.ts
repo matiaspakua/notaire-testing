@@ -148,7 +148,7 @@ test.describe("TS-0164 deed number or folio taken", () => {
       const raced = await Promise.all(
         raceFolios.map((idFolio) =>
           apiPost(page, "/deeds", {
-            number: 7,
+            number: 1,
             dateDeedrecording: "2026-06-01",
             body: `${marker} race`,
             status: "Sin Firmar",
@@ -164,7 +164,7 @@ test.describe("TS-0164 deed number or folio taken", () => {
 
       const search = await apiGet<Array<{ body?: string; number?: number }>>(
         page,
-        "/deeds/search?number=7",
+        "/deeds/search?number=1",
       );
       expect(search.status).toBe(200);
       const ours = (search.data ?? []).filter((deed) => (deed.body ?? "").includes(marker));
@@ -186,14 +186,14 @@ test.describe("TS-0164 deed number or folio taken", () => {
       });
       expect(firstFolio.ok && secondFolio.ok).toBeTruthy();
       const firstDeed = await apiPost<{ idDeed: number }>(page, "/deeds", {
-        number: 1,
+        number: 2,
         dateDeedrecording: "2026-06-01",
         body: `${marker} first`,
         status: "Sin Firmar",
         idFolio: firstFolio.data!.idFolio,
       });
       const secondDeed = await apiPost<{ idDeed: number }>(page, "/deeds", {
-        number: 2,
+        number: 3,
         dateDeedrecording: "2026-06-01",
         body: `${marker} second`,
         status: "Sin Firmar",
@@ -203,17 +203,17 @@ test.describe("TS-0164 deed number or folio taken", () => {
       expect(secondDeed.status).toBe(201);
 
       const takenEdit = await apiPut(page, `/deeds/${secondDeed.data!.idDeed}`, {
-        number: 1,
+        number: 2,
         dateDeedrecording: "2026-06-01",
         body: `${marker} second`,
         status: "Sin Firmar",
         idFolio: secondFolio.data!.idFolio,
       });
       expect(takenEdit.status).toBe(409);
-      expect(JSON.stringify(takenEdit.data ?? takenEdit.error)).toMatch(/1/);
+      expect(JSON.stringify(takenEdit.data ?? takenEdit.error)).toMatch(/2/);
 
       const missingDate = await apiPut(page, `/deeds/${secondDeed.data!.idDeed}`, {
-        number: 2,
+        number: 3,
         body: `${marker} second`,
         status: "Sin Firmar",
         idFolio: secondFolio.data!.idFolio,
@@ -221,7 +221,7 @@ test.describe("TS-0164 deed number or folio taken", () => {
       expect(missingDate.status).toBe(400);
 
       const unchanged = await apiPut(page, `/deeds/${secondDeed.data!.idDeed}`, {
-        number: 2,
+        number: 3,
         dateDeedrecording: "2026-06-01",
         body: `${marker} second`,
         status: "Sin Firmar",
@@ -233,7 +233,7 @@ test.describe("TS-0164 deed number or folio taken", () => {
         page,
         `/deeds/${secondDeed.data!.idDeed}`,
       );
-      expect(stored.data?.number).toBe(2);
+      expect(stored.data?.number).toBe(3);
       expect(stored.data?.body).toBe(`${marker} second`);
 
       const auxType = await createFolioType(page, {
@@ -275,14 +275,14 @@ test.describe("TS-0164 deed number or folio taken", () => {
       expect(shared.ok).toBeTruthy();
       const twoDeeds = await Promise.all([
         apiPost(page, "/deeds", {
-          number: 3,
+          number: 4,
           dateDeedrecording: "2026-06-01",
           body: `${marker} share-a`,
           status: "Sin Firmar",
           idFolio: shared.data!.idFolio,
         }),
         apiPost(page, "/deeds", {
-          number: 4,
+          number: 5,
           dateDeedrecording: "2026-06-01",
           body: `${marker} share-b`,
           status: "Sin Firmar",

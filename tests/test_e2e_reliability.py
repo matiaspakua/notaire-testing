@@ -347,6 +347,27 @@ class DeedAndFolioNumbersStayUniqueTest(unittest.TestCase):
             "TS-0164 does not refuse a deed whose folio does not exist (#2614)",
         )
 
+    def test_ts_0164_races_the_next_deed_number_on_an_empty_notary(self):
+        source = read_spec("TS-0164-deed-number-or-folio-taken.spec.ts")
+        second = source[source.index("the deed save paths refuse a taken number or folio"):]
+        race = second[second.index("Promise.all"): second.index("/deeds/search")]
+        self.assertIn(
+            "number: 1,",
+            race,
+            "the full-system race asks for a skipped number, so the gap rule answers 400 (#2614)",
+        )
+        self.assertNotIn(
+            "number: 7,",
+            race,
+            "the full-system race still asks for deed 7 on an empty notary (#2614)",
+        )
+        self.assertIn("/deeds/search?number=1", second)
+        after_race = second[second.index("/deeds/search?number=1"):]
+        self.assertIn("number: 2,", after_race)
+        self.assertIn("number: 3,", after_race)
+        self.assertIn("number: 4,", after_race)
+        self.assertIn("number: 5,", after_race)
+
     def test_a_refusal_never_names_number_zero(self):
         app = adopter_app_root()
         if app is None:
