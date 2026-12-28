@@ -15,6 +15,8 @@ numbers at random for one notary and year, which the new rule would refuse now a
 
 - `TS-0164` (CU86, CU87): on the deeds page, a taken number and then a taken folio are refused with the reason. The typed
   text stays, and the corrected deed is saved.
+- `TS-0164`, second test, through the API and **the only part still to build**: the paths of `DeedService.save` on the full
+  system. That method changed after the last PostgreSQL run of `notaire`, and this suite is what runs on PostgreSQL there.
 - `TS-0165` (CU28, CU81): on the folios page, a repeated folio number is refused and corrected. On the auxiliary protocol
   page, a folio taken meanwhile is refused; the text stays and the deed starts on another folio. A linked folio offers no
   delete.
@@ -39,9 +41,14 @@ one notary and year.
 4. WHEN duplicates are written directly in a migrated database THEN it refuses them AND accepts the same number for another notary, year or protocol.
 5. WHEN the database suite lists the SQL files that Flyway ignores THEN `R56__protocol_number_rules.sql` is among the known ones.
 6. WHEN the helpers create many folios for one notary and year THEN no number repeats.
+7. WHEN 20 requests create the same deed number at once on 20 free folios THEN one answers 201 AND 19 answer 409 AND the number is stored once.
+8. WHEN a deed is edited to a taken number THEN it answers 409 with that number AND WHEN it is edited without a date THEN it answers 400 AND the deed stays as it was AND the same deed saved unchanged is accepted.
+9. WHEN a folio type is moved to the other protocol where its folio number is taken THEN it answers 409 AND the type stays as it was.
+10. WHEN two deeds with different numbers ask for one free folio at once THEN one answers 201 AND the other 409 AND WHEN a deed names a folio that does not exist THEN it is refused with a 4xx AND no refused deed is stored.
 
 Scenarios 1 to 3 cover criterion 19 of the intent, with 2, 4, 8, 10 and 18 seen from the page. Scenario 4 covers
-criteria 3 and 5. The other criteria are proved in `notaire`.
+criteria 3 and 5. Scenarios 7 to 10 repeat criteria 1, 2, 5, 7, 9 and 18 on the full system. The other criteria are proved in
+`notaire`.
 
 ## Test plan
 
@@ -53,13 +60,21 @@ criteria 3 and 5. The other criteria are proved in `notaire`.
 | Scenario 4 | `database/checks/90_protocol_numbers.sql`, run by `database/run.sh` | The database accepts the duplicates |
 | Scenario 5 | The ignored-files check of `database/run.sh` | It reports `R56` as unknown |
 | Scenario 6 | `TS-0165`: 50 helper calls for one notary and year all answer 201 | Random numbers collide only sometimes, so this one guards; the build shows the cause by reading the helper |
+| Scenario 7 | `TS-0164`, second test: `Promise.all` over 20 `apiPost`, then a search by number that keeps only the deeds of this test, by their text | It may pass at once: it guards the changed `DeedService.save` |
+| Scenario 8 | Same test: `apiPut` on `/deeds/{id}`, read back after each step | As above |
+| Scenario 9 | Same test: `apiPut` on `/folio-types/{id}`, read back | As above: no test did this over HTTP |
+| Scenario 10 | Same test: `Promise.all` over two `apiPost` for one folio, then one with an unknown folio | As above |
+
+The counts of 201 and 409 do not depend on which request comes first. The test checks the status of each answer and tries
+nothing twice. The two deeds of scenario 10 use the next number and the one after it, the second with a justification, so
+the gap rule refuses neither.
 
 Each spec makes its own notary, folio types and folios, so runs in parallel do not meet. The factory's e2e check runs
 the specs on the full system; the build does not run the whole suite.
 
 ## Traceability
 
-- Issue #2614 → CU28, CU81, CU86, CU87 → scenarios 1 to 6 → the tests above → commit and pull request made by the factory
+- Issue #2614 → CU28, CU81, CU86, CU87 → scenarios 1 to 10 → the tests above → commit and pull request made by the factory
   → e2e report.
 - Order: this repository merges first, then the pin in `notaire` moves to the new commit. Until `notaire` has V56, the
   new check and specs fail against it, which `COMPATIBILITY.md` says.
@@ -67,10 +82,12 @@ the specs on the full system; the build does not run the whole suite.
 
 ## Decision
 
-**Chosen:** two new specs, one SQL check and numbers from the existing `uniqueId()`. Races between requests are not
-tested here: a browser cannot release 20 requests together reliably, and the integration tests in `notaire` do it on
-PostgreSQL. Not chosen: adding the cases to `TS-0160`, which tests the API and not the page; and retrying a refused
-number in the helper, which would hide the refusal that this change is about.
+**Chosen:** two new specs, one SQL check and numbers from the existing `uniqueId()`. Two races run here too, through the
+API: the stages of `notaire` have no Docker, so this suite is the PostgreSQL proof of the final commit. The API client can
+send 20 requests together, which a page cannot. The other races stay in the integration tests of `notaire`, and there is
+one new test, not one per path, because few tests belong at this level. Not chosen: adding the page cases to `TS-0160`,
+which tests the API and not the page; and retrying a refused number in the helper, which would hide the refusal that this
+change is about.
 
 ## Threats
 
@@ -86,6 +103,7 @@ number in the helper, which would hide the refusal that this change is about.
 - `database/run.sh`
 - `database/checks/90_protocol_numbers.sql`
 - `docs/test-specs/**`
+- `tests/test_e2e_reliability.py`
 - `COMPATIBILITY.md`
 
 ## Open questions
