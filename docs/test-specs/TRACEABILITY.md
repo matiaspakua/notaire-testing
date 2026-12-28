@@ -1,7 +1,7 @@
 # Traceability matrix
 
 Generated 2026-12-28 by `tools/generate_traceability.py`.
-Product checkout: `/Users/matiasmiguez/.factory/worktrees/NOTA-6/notaire`.
+Product checkout: `/Users/matiasmiguez/.factory/worktrees/NOTA-4/notaire`.
 A Playwright cell lists a spec only when that file names the use case.
 Bruno folders and database checks are suite-level evidence; they are not
 assigned to a use case unless a spec names it.
@@ -35,7 +35,7 @@ assigned to a use case unless a spec names it.
 | CU25 | `TS-0020-reports-admin-workflow.spec.ts` | — |
 | CU26 | `TS-0020-reports-admin-workflow.spec.ts`<br>`TS-0024-admin-module-smoke.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts` | — |
 | CU27 | `TS-0020-reports-admin-workflow.spec.ts`<br>`TS-0024-admin-module-smoke.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts`<br>`TS-0133-document-cost-template.spec.ts`<br>`TS-0134-document-type-expiration-config.spec.ts` | — |
-| CU28 | `TS-0020-reports-admin-workflow.spec.ts`<br>`TS-0024-admin-module-smoke.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts`<br>`TS-0136-folios-linking.spec.ts` | — |
+| CU28 | `TS-0020-reports-admin-workflow.spec.ts`<br>`TS-0024-admin-module-smoke.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts`<br>`TS-0136-folios-linking.spec.ts`<br>`TS-0165-folio-and-auxiliary-refusals.spec.ts` | — |
 | CU29 | `TS-0020-reports-admin-workflow.spec.ts`<br>`TS-0024-admin-module-smoke.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts` | — |
 | CU30 | `TS-0020-reports-admin-workflow.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts` | — |
 | CU31 | `TS-0020-reports-admin-workflow.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts` | — |
@@ -82,19 +82,19 @@ assigned to a use case unless a spec names it.
 | CU72 | `TS-0141-required-docs-on-confirm.spec.ts` | — |
 | CU73 | `TS-0022-workflow-assignment-admin.spec.ts` | — |
 | CU74 | — | `scripts/perf-smoke.sh` (smoke ceiling, not k6) |
-| CU75 | — | database V&V `10_history.sql`, `20_config.sql`, `30_roles.sql`, `40_seed.sql`, `50_schema.sql`, `60_audit_append_only.sql`, `70_login_attempts.sql`, `71_api_rate_windows.sql`, `80_roles.sql` |
+| CU75 | — | database V&V `10_history.sql`, `20_config.sql`, `30_roles.sql`, `40_seed.sql`, `50_schema.sql`, `60_audit_append_only.sql`, `70_login_attempts.sql`, `71_api_rate_windows.sql`, `80_roles.sql`, `90_protocol_numbers.sql` |
 | CU76 | `TS-0096-icon-button-accessible-names.spec.ts`<br>`TS-0105-delete-in-use-reason.spec.ts`<br>`TS-0106-dialog-accessible-names.spec.ts`<br>`TS-0107-text-contrast.spec.ts`<br>`TS-0108-keyboard-navigation.spec.ts`<br>`TS-0109-mobile-lists.spec.ts`<br>`TS-0121-grouped-sidebar.spec.ts`<br>`TS-0122-touch-targets.spec.ts`<br>`TS-0140-row-action-icons.spec.ts`<br>`TS-0155-axe-wcag-aa.spec.ts` | — |
 | CU77 | — | `integration/e2e-login-and-stack.sh` health probe |
 | CU78 | `TS-0044-security-csrf-cors-qa.spec.ts`<br>`TS-0046-mfa-totp-enrol-login.spec.ts`<br>`TS-0094-admin-route-guard.spec.ts`<br>`TS-0100-login-account-lockout.spec.ts`<br>`TS-0154-notary-is-not-admin.spec.ts` | `integration/e2e-login-and-stack.sh` |
 | CU79 | `TS-0145-all-procedure-templates.spec.ts` | — |
 | CU80 | `TS-0072-protocol-notebooks-workflow.spec.ts` | — |
-| CU81 | `TS-0024-admin-module-smoke.spec.ts`<br>`TS-0081-auxiliary-protocol-workflow.spec.ts` | — |
+| CU81 | `TS-0024-admin-module-smoke.spec.ts`<br>`TS-0081-auxiliary-protocol-workflow.spec.ts`<br>`TS-0165-folio-and-auxiliary-refusals.spec.ts` | — |
 | CU82 | `TS-0082-registration-draft-feature.spec.ts` | — |
 | CU83 | `TS-0011-managements-crud-workflow.spec.ts`<br>`TS-0029-management-status-transition-feature.spec.ts`<br>`TS-0126-management-full-edit.spec.ts`<br>`TS-0138-workflow-tracker.spec.ts`<br>`TS-0144-management-current-status.spec.ts` | — |
 | CU84 | `TS-0093-session-expiry.spec.ts` | `integration/e2e-login-and-stack.sh` |
 | CU85 | `TS-0137-procedure-folders.spec.ts` | — |
-| CU86 | `TS-0013-deeds-signing-workflow.spec.ts`<br>`TS-0090-demo-two-full-cases.spec.ts`<br>`TS-0123-deed-picker.spec.ts`<br>`TS-0136-folios-linking.spec.ts`<br>`TS-0160-deed-numbering-correlative.spec.ts` | — |
-| CU87 | `TS-0123-deed-picker.spec.ts`<br>`TS-0136-folios-linking.spec.ts` | — |
+| CU86 | `TS-0013-deeds-signing-workflow.spec.ts`<br>`TS-0090-demo-two-full-cases.spec.ts`<br>`TS-0123-deed-picker.spec.ts`<br>`TS-0136-folios-linking.spec.ts`<br>`TS-0160-deed-numbering-correlative.spec.ts`<br>`TS-0164-deed-number-or-folio-taken.spec.ts` | — |
+| CU87 | `TS-0123-deed-picker.spec.ts`<br>`TS-0136-folios-linking.spec.ts`<br>`TS-0164-deed-number-or-folio-taken.spec.ts` | — |
 | CU88 | — | — |
 
 ## Specs that name no use case

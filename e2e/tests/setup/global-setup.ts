@@ -227,7 +227,7 @@ async function seedCatalogData(page: Page): Promise<void> {
     page,
     "/folios",
     {
-      number: Math.floor(10000 + Math.random() * 90000),
+      number: 10000 + (Date.now() % 80000),
       year: 2026,
       status: "Nuevo",
       typeFolioId: 1,

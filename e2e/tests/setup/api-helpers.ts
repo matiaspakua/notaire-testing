@@ -407,7 +407,7 @@ export async function createFolio(
   } = {},
 ): Promise<ApiResult<{ idFolio: number }>> {
   return apiPost(page, "/folios", {
-    number: Math.floor(10000 + Math.random() * 90000),
+    number: uniqueId(),
     year: 2026,
     status: "Nuevo",
     typeFolioId: 1,
