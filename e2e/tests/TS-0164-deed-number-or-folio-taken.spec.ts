@@ -67,11 +67,11 @@ test.describe("TS-0164 deed number or folio taken", () => {
       await dialog.locator('input[type="date"]').fill("2026-06-02");
       await dialog.getByTestId("input-notes-deed").fill(`typed ${suffix}`);
       await dialog.getByTestId("select-folio-deed").click();
-      await page.getByRole("option", { name: new RegExp(String(secondFolio.data!.idFolio)) }).click();
+      await page.getByRole("option", { name: new RegExp(`Folio #${secondFolio.data!.idFolio} —`) }).click();
       await dialog.getByRole("button", { name: /crear|create/i }).click();
 
-      await expect(page.locator("[data-sonner-toast]")).toBeVisible({ timeout: 10000 });
-      await expect(page.locator("[data-sonner-toast]")).toContainText(/número|number|folio/i);
+      const refusal = page.locator("[data-sonner-toast]").filter({ hasText: /número|number|folio/i });
+      await expect(refusal).toBeVisible({ timeout: 10000 });
       await expect(dialog.getByTestId("input-notes-deed")).toHaveValue(`typed ${suffix}`);
       await expect(dialog.locator('input[type="number"]')).toHaveValue("1");
 
@@ -86,11 +86,13 @@ test.describe("TS-0164 deed number or folio taken", () => {
       await again.locator('input[type="number"]').fill("3");
       await again.locator('input[type="date"]').fill("2026-06-03");
       await again.getByTestId("select-folio-deed").click();
-      const takenOption = page.getByRole("option", { name: new RegExp(String(firstFolio.data!.idFolio)) });
+      const takenOption = page.getByRole("option", { name: new RegExp(`Folio #${firstFolio.data!.idFolio} —`) });
       if (await takenOption.count()) {
         await takenOption.click();
         await again.getByRole("button", { name: /crear|create/i }).click();
-        await expect(page.locator("[data-sonner-toast]")).toBeVisible({ timeout: 10000 });
+        await expect(page.locator("[data-sonner-toast]").filter({ hasText: /número|number|folio/i })).toBeVisible({
+          timeout: 10000,
+        });
         await expect(again.locator('input[type="number"]')).toHaveValue("3");
       } else {
         const refused = await apiPost(page, "/deeds", {

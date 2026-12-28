@@ -98,7 +98,10 @@ test.describe("TS-0165 folio and auxiliary refusals", () => {
       expect(taken.ok && free.ok).toBeTruthy();
 
       await page.goto("/dashboard/protocol/auxiliary");
-      const row = page.getByRole("row").filter({ hasText: String(taken.data!.idFolio) });
+      const takenId = String(taken.data!.idFolio);
+      const row = page.getByRole("row").filter({
+        has: page.getByRole("cell", { name: takenId, exact: true }),
+      });
       await expect(row).toBeVisible({ timeout: 10000 });
       await row.getByRole("button").click();
       const dialog = page.getByRole("dialog");
@@ -115,7 +118,7 @@ test.describe("TS-0165 folio and auxiliary refusals", () => {
       await expect(dialog.getByTestId("textarea-deed-body-auxiliary")).toHaveValue(`acta ${suffix}`);
       await expect(dialog.getByTestId("select-folio-auxiliary")).toBeVisible();
       await dialog.getByTestId("select-folio-auxiliary").click();
-      await page.getByRole("option", { name: new RegExp(String(free.data!.idFolio)) }).click();
+      await page.getByRole("option", { name: new RegExp(`^${(suffix % 10_000) + 1} —`) }).click();
       await dialog.getByRole("button", { name: /crear|create/i }).click();
       await expect(dialog).toBeHidden({ timeout: 10000 });
     },
