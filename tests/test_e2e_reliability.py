@@ -222,10 +222,9 @@ class DeedAndFolioNumbersStayUniqueTest(unittest.TestCase):
     """Issue #2614. verify.sh does not run Playwright or database/run.sh, so Red is visible here.
 
     TS-0164, TS-0165 and 90_protocol_numbers.sql are the browser and database proofs.
-    These checks fail today because a linked folio is free unless its status is
-    Utilizado, a taken folio is overwritten, the pages toast the English server
-    text, the auxiliary dialog cannot choose another folio, helpers pick random
-    numbers, and V56 and R56 do not exist. They pass once Green writes those rules.
+    Steps 1 to 13 already hold. Step 14 still fails here: a refusal can name 0,
+    translate still looks a folio up by id, and TS-0164 has no API test of the
+    deed save paths. They pass once Green writes those corrections.
     """
 
     def test_the_browser_specs_and_the_sql_check_exist_and_do_not_skip(self):
@@ -336,6 +335,59 @@ class DeedAndFolioNumbersStayUniqueTest(unittest.TestCase):
         sql = migration.read_text(encoding="utf-8")
         self.assertIn("uq_folios_protocol_number", sql)
         self.assertIn("ex_folios_protocol_deed_number", sql)
+
+    def test_ts_0164_covers_the_deed_save_paths_on_the_full_system(self):
+        source = read_spec("TS-0164-deed-number-or-folio-taken.spec.ts")
+        self.assertIn("Promise.all", source, "TS-0164 has no concurrent deed saves (#2614)")
+        self.assertIn("/folio-types/", source, "TS-0164 does not change a folio type over HTTP (#2614)")
+        self.assertIn("dateDeedrecording", source)
+        self.assertRegex(
+            source,
+            r"missing-folio|does not exist|1_999_999_999",
+            "TS-0164 does not refuse a deed whose folio does not exist (#2614)",
+        )
+
+    def test_a_refusal_never_names_number_zero(self):
+        app = adopter_app_root()
+        if app is None:
+            self.skipTest("Notaire checkout is not beside this suite")
+        handler = (
+            app / "backend-api/src/main/java/com/licensis/notaire/config/GlobalExceptionHandler.java"
+        ).read_text(encoding="utf-8")
+        self.assertNotRegex(
+            handler,
+            r"getNumber\(\) == null \? 0",
+            "a refusal still writes 0 for an unknown number (#2614)",
+        )
+        self.assertNotRegex(
+            handler,
+            r"getNotaryId\(\) == null \? 0",
+            "a refusal still writes 0 for an unknown notary (#2614)",
+        )
+        self.assertNotRegex(
+            handler,
+            r"getYear\(\) == null \? 0",
+            "a refusal still writes 0 for an unknown year (#2614)",
+        )
+
+    def test_translate_uses_the_folio_being_written(self):
+        app = adopter_app_root()
+        if app is None:
+            self.skipTest("Notaire checkout is not beside this suite")
+        adapter = (
+            app
+            / "backend-api/src/main/java/com/licensis/notaire/adapter/out/persistence/folio/FolioCatalogPersistenceAdapter.java"
+        ).read_text(encoding="utf-8")
+        self.assertNotIn(
+            "translate(DataIntegrityViolationException ex, Integer folioId)",
+            adapter,
+            "translate still looks a folio up by id, so a new folio is named 0 (#2614)",
+        )
+        translation = (
+            app
+            / "backend-api/src/test/java/com/licensis/notaire/unit/folio/ProtocolNumberTranslationTest.java"
+        )
+        self.assertTrue(translation.is_file(), "ProtocolNumberTranslationTest is missing (#2614)")
 
 
 if __name__ == "__main__":
