@@ -11,6 +11,7 @@ Map of Playwright / database suite tags to Notaire product releases.
 | `main` (rolling) | Notaire `main` | Development only — callers must still pin a SHA |
 | this change (#2617) | Notaire with calendar-day API (`yyyy-MM-dd`) | Suite runs in UTC and America/Argentina/Buenos_Aires; `TS-0161` needs the server that stores the typed day |
 | this change (#2616) | Notaire with budget money rules | `TS-0162` edits a payment above the balance; `TS-0163` agrees, reopens and agrees a budget again |
+| this change (#2614) | Notaire with protocol number rules (V56) | `TS-0164` and `TS-0165` show a taken deed or folio number; `90_protocol_numbers.sql` asks the database to refuse a duplicate |
 
 Pin Notaire callers to a **commit SHA** of this repository (the peeled SHA of the
 release tag), not a floating branch tip, except during active paired development.
