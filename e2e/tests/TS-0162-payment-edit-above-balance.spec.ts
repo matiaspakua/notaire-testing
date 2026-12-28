@@ -22,7 +22,10 @@ test.describe("TS-0162 refused payment edit (#2616, CU15)", () => {
     expect(payment.ok, payment.error).toBe(true);
 
     await steps.givenUserIsOnPage("/dashboard/payments");
-    const row = page.getByRole("row").filter({ hasText: String(payment.data!.idPayment) });
+    const paymentId = String(payment.data!.idPayment);
+    const row = page.getByRole("row").filter({
+      has: page.getByRole("cell", { name: paymentId, exact: true }),
+    });
     await expect(row).toBeVisible({ timeout: 10000 });
     await row.getByRole("button", { name: /editar|edit/i }).click();
     const dialog = page.getByRole("dialog");
