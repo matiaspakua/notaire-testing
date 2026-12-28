@@ -1,7 +1,7 @@
 # Traceability matrix
 
-Generated 2026-12-27 by `tools/generate_traceability.py`.
-Product checkout: `/Users/matiasmiguez/.factory/worktrees/NOTA-7/notaire`.
+Generated 2026-12-28 by `tools/generate_traceability.py`.
+Product checkout: `/Users/matiasmiguez/.factory/worktrees/NOTA-6/notaire`.
 A Playwright cell lists a spec only when that file names the use case.
 Bruno folders and database checks are suite-level evidence; they are not
 assigned to a use case unless a spec names it.
@@ -22,7 +22,7 @@ assigned to a use case unless a spec names it.
 | CU12 | `TS-0012-documentation-testimony-workflow.spec.ts`<br>`TS-0032-testimony-registration-feature.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts` | — |
 | CU13 | `TS-0003-dashboard-navigation.spec.ts`<br>`TS-0011-managements-crud-workflow.spec.ts`<br>`TS-0028-management-history-feature.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts` | — |
 | CU14 | `TS-0050-cu-health-matrix-smoke.spec.ts`<br>`TS-0144-management-current-status.spec.ts` | — |
-| CU15 | `TS-0010-budget-workflow.spec.ts`<br>`TS-0014-payments-workflow.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts`<br>`TS-0095-api-error-toasts.spec.ts`<br>`TS-0114-budget-picker.spec.ts` | — |
+| CU15 | `TS-0010-budget-workflow.spec.ts`<br>`TS-0014-payments-workflow.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts`<br>`TS-0095-api-error-toasts.spec.ts`<br>`TS-0114-budget-picker.spec.ts`<br>`TS-0162-payment-edit-above-balance.spec.ts` | — |
 | CU16 | `TS-0003-dashboard-navigation.spec.ts`<br>`TS-0011-managements-crud-workflow.spec.ts`<br>`TS-0028-management-history-feature.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts` | — |
 | CU17 | `TS-0003-dashboard-navigation.spec.ts`<br>`TS-0015-people-clients-workflow.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts`<br>`TS-0139-identification-type-catalog.spec.ts` | — |
 | CU18 | `TS-0003-dashboard-navigation.spec.ts`<br>`TS-0015-people-clients-workflow.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts`<br>`TS-0110-people-pagination.spec.ts` | — |
@@ -52,7 +52,7 @@ assigned to a use case unless a spec names it.
 | CU42 | `TS-0020-reports-admin-workflow.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts`<br>`TS-0097-upcoming-expirations-feature.spec.ts`<br>`TS-0134-document-type-expiration-config.spec.ts` | — |
 | CU43 | `TS-0018-document-reentry-workflow.spec.ts`<br>`TS-0020-reports-admin-workflow.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts` | — |
 | CU44 | `TS-0020-reports-admin-workflow.spec.ts`<br>`TS-0032-testimony-registration-feature.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts`<br>`TS-0138-workflow-tracker.spec.ts`<br>`TS-0143-testimony-edit-delete-movements.spec.ts` | — |
-| CU45 | `TS-0010-budget-workflow.spec.ts`<br>`TS-0020-reports-admin-workflow.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts`<br>`TS-0091-items-discounts-surcharges.spec.ts` | — |
+| CU45 | `TS-0010-budget-workflow.spec.ts`<br>`TS-0020-reports-admin-workflow.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts`<br>`TS-0091-items-discounts-surcharges.spec.ts`<br>`TS-0163-agreed-budget-reopen.spec.ts` | — |
 | CU46 | `TS-0050-cu-health-matrix-smoke.spec.ts` | — |
 | CU47 | `TS-0010-budget-workflow.spec.ts`<br>`TS-0014-payments-workflow.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts` | — |
 | CU48 | `TS-0016-users-notaries-workflow.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts`<br>`TS-0092-management-substitution-redirect.spec.ts` | — |
@@ -78,7 +78,7 @@ assigned to a use case unless a spec names it.
 | CU68 | `TS-0020-reports-admin-workflow.spec.ts`<br>`TS-0024-admin-module-smoke.spec.ts`<br>`TS-0050-cu-health-matrix-smoke.spec.ts` | — |
 | CU69 | `TS-0019-properties-valuation-workflow.spec.ts` | — |
 | CU70 | `TS-0021-workflow-editor-admin.spec.ts`<br>`TS-0035-workflow-tracker-visualization-feature.spec.ts`<br>`TS-0147-workflow-editor-layout.spec.ts`<br>`TS-0148-workflow-boxes-arrows.spec.ts`<br>`TS-0149-workflow-visual-editing.spec.ts`<br>`TS-0150-workflow-zoom-fit.spec.ts`<br>`TS-0151-workflow-canvas-validation.spec.ts`<br>`TS-0152-workflow-list-view.spec.ts`<br>`TS-0153-workflow-mobile.spec.ts`<br>`TS-0153-workflow-node-drag.spec.ts` | — |
-| CU71 | `TS-0021-workflow-editor-admin.spec.ts`<br>`TS-0035-workflow-tracker-visualization-feature.spec.ts`<br>`TS-0091-items-discounts-surcharges.spec.ts`<br>`TS-0130-budget-catalog-items.spec.ts`<br>`TS-0147-workflow-editor-layout.spec.ts`<br>`TS-0148-workflow-boxes-arrows.spec.ts`<br>`TS-0150-workflow-zoom-fit.spec.ts` | — |
+| CU71 | `TS-0021-workflow-editor-admin.spec.ts`<br>`TS-0035-workflow-tracker-visualization-feature.spec.ts`<br>`TS-0091-items-discounts-surcharges.spec.ts`<br>`TS-0130-budget-catalog-items.spec.ts`<br>`TS-0147-workflow-editor-layout.spec.ts`<br>`TS-0148-workflow-boxes-arrows.spec.ts`<br>`TS-0150-workflow-zoom-fit.spec.ts`<br>`TS-0163-agreed-budget-reopen.spec.ts` | — |
 | CU72 | `TS-0141-required-docs-on-confirm.spec.ts` | — |
 | CU73 | `TS-0022-workflow-assignment-admin.spec.ts` | — |
 | CU74 | — | `scripts/perf-smoke.sh` (smoke ceiling, not k6) |

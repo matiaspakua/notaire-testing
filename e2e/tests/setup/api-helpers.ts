@@ -629,7 +629,7 @@ export async function createBudgetTemplate(
  */
 export async function createItem(
   page: Page,
-  overrides: { name?: string; value?: number } = {},
+  overrides: { name?: string; value?: number; budgetId?: number; percentage?: number; type?: string } = {},
 ): Promise<ApiResult<{ idItem: number }>> {
   const id = uniqueId();
   return apiPost(page, "/items", {
@@ -637,6 +637,32 @@ export async function createItem(
     value: 500,
     percentage: 0,
     ...overrides,
+  });
+}
+
+/** Links an item to a budget. Existing catalog helpers stay unlinked. */
+export async function createBudgetItem(
+  page: Page,
+  budgetId: number,
+  overrides: { name?: string; value?: number; percentage?: number; type?: string } = {},
+): Promise<ApiResult<{ idItem: number }>> {
+  return createItem(page, { budgetId, ...overrides });
+}
+
+export async function updateBudgetStatus(
+  page: Page,
+  budgetId: number,
+  personId: number,
+  status: string,
+  propertyAmount: number,
+): Promise<ApiResult<{ idBudget: number; status: string }>> {
+  return apiPut(page, `/budgets/${budgetId}`, {
+    number: budgetId,
+    date: officeToday(),
+    heading: `Budget E2E ${budgetId}`,
+    status,
+    propertyAmount,
+    person: { personId },
   });
 }
 
