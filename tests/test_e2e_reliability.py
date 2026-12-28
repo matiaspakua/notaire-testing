@@ -218,5 +218,125 @@ class PaidNeverAboveAgreedTotalTest(unittest.TestCase):
                 self.assertIn("agreedLocked", messages)
 
 
+class DeedAndFolioNumbersStayUniqueTest(unittest.TestCase):
+    """Issue #2614. verify.sh does not run Playwright or database/run.sh, so Red is visible here.
+
+    TS-0164, TS-0165 and 90_protocol_numbers.sql are the browser and database proofs.
+    These checks fail today because a linked folio is free unless its status is
+    Utilizado, a taken folio is overwritten, the pages toast the English server
+    text, the auxiliary dialog cannot choose another folio, helpers pick random
+    numbers, and V56 and R56 do not exist. They pass once Green writes those rules.
+    """
+
+    def test_the_browser_specs_and_the_sql_check_exist_and_do_not_skip(self):
+        for name in (
+            "TS-0164-deed-number-or-folio-taken.spec.ts",
+            "TS-0165-folio-and-auxiliary-refusals.spec.ts",
+        ):
+            with self.subTest(spec=name):
+                source = read_spec(name)
+                self.assertNotRegex(source, BARE_SKIP)
+                self.assertNotRegex(source, SKIP_BLOCK)
+        check = TESTING_ROOT / "database" / "checks" / "90_protocol_numbers.sql"
+        self.assertTrue(check.is_file(), "90_protocol_numbers.sql is missing (#2614)")
+
+    def test_folio_helpers_do_not_pick_a_random_number(self):
+        helpers = (TESTS_DIR / "setup" / "api-helpers.ts").read_text(encoding="utf-8")
+        create = helpers[helpers.index("export async function createFolio"):]
+        self.assertNotIn(
+            "Math.random()",
+            create[: create.index("\n}\n")],
+            "createFolio still picks a random folio number (#2614)",
+        )
+        seed = (TESTS_DIR / "setup" / "global-setup.ts").read_text(encoding="utf-8")
+        self.assertNotIn(
+            "Math.random()",
+            seed,
+            "the seed still picks a random folio number (#2614)",
+        )
+
+    def test_the_rollback_script_r56_is_a_known_ignored_file(self):
+        run_sh = (TESTING_ROOT / "database" / "run.sh").read_text(encoding="utf-8")
+        self.assertIn(
+            "R56__protocol_number_rules.sql",
+            run_sh,
+            "run.sh does not list R56 among the known rollback scripts (#2614)",
+        )
+
+    def test_a_linked_folio_is_in_use_whatever_its_status(self):
+        app = adopter_app_root()
+        if app is None:
+            self.skipTest("Notaire checkout is not beside this suite")
+        folio = (
+            app / "backend-api/src/main/java/com/licensis/notaire/domain/folio/Folio.java"
+        ).read_text(encoding="utf-8")
+        method = folio[folio.index("public boolean isInUse()"):]
+        self.assertRegex(
+            method[: method.index("\n    }")],
+            r"deedId",
+            "a linked folio is free unless its status is Utilizado (#2614)",
+        )
+
+    def test_linking_a_folio_goes_through_the_protocol_number_guard(self):
+        app = adopter_app_root()
+        if app is None:
+            self.skipTest("Notaire checkout is not beside this suite")
+        adapter = (
+            app
+            / "backend-api/src/main/java/com/licensis/notaire/adapter/out/persistence/deed/DeedOpsAdapter.java"
+        ).read_text(encoding="utf-8")
+        self.assertIn(
+            "ProtocolNumberGuard",
+            adapter,
+            "creating a deed still overwrites a taken folio and ignores a missing one (#2614)",
+        )
+
+    def test_the_pages_name_the_taken_number_or_folio(self):
+        app = adopter_app_root()
+        if app is None:
+            self.skipTest("Notaire checkout is not beside this suite")
+        mutation = (app / "frontend/src/lib/mutation-error.ts").read_text(encoding="utf-8")
+        deeds = (app / "frontend/src/app/dashboard/deeds/page.tsx").read_text(encoding="utf-8")
+        folios = (
+            app / "frontend/src/app/dashboard/administration/folios/page.tsx"
+        ).read_text(encoding="utf-8")
+        named = mutation + deeds + folios
+        self.assertRegex(
+            named,
+            r"DEED_NUMBER_TAKEN|FOLIO_NUMBER_TAKEN|deedNumberTaken|folioNumberTaken",
+            "the pages still have no rule for a taken deed or folio number (#2614)",
+        )
+        for locale in ("es", "en"):
+            messages = (app / f"frontend/messages/{locale}.json").read_text(encoding="utf-8")
+            with self.subTest(locale=locale):
+                self.assertIn("deedNumberTaken", messages)
+                self.assertIn("folioNumberTaken", messages)
+
+    def test_the_auxiliary_dialog_lets_another_folio_be_chosen(self):
+        app = adopter_app_root()
+        if app is None:
+            self.skipTest("Notaire checkout is not beside this suite")
+        page = (
+            app / "frontend/src/app/dashboard/protocol/auxiliary/page.tsx"
+        ).read_text(encoding="utf-8")
+        self.assertIn(
+            "select-folio-auxiliary",
+            page,
+            "the auxiliary dialog cannot choose another folio after a refusal (#2614)",
+        )
+
+    def test_the_database_migration_refuses_duplicate_protocol_numbers(self):
+        app = adopter_app_root()
+        if app is None:
+            self.skipTest("Notaire checkout is not beside this suite")
+        migration = (
+            app / "backend-api/src/main/resources/db/migration/V56__protocol_number_rules.sql"
+        )
+        self.assertTrue(migration.is_file(), "V56 protocol number rules are missing (#2614)")
+        sql = migration.read_text(encoding="utf-8")
+        self.assertIn("uq_folios_protocol_number", sql)
+        self.assertIn("ex_folios_protocol_deed_number", sql)
+
+
 if __name__ == "__main__":
     unittest.main()
