@@ -5,6 +5,30 @@
  */
 import { test, expect, type Page } from "@playwright/test";
 import { establishAdminBrowserSession } from "./setup/auth";
+import { apiPost, uniqueId } from "./setup/api-helpers";
+import { officeToday } from "./setup/office-day";
+
+/**
+ * A testimony of its own: other files create and delete theirs, so the list can be empty when this test reads it.
+ * A test that skips itself then counts as one active test fewer than main.
+ */
+async function seedTestimony(page: Page) {
+  const number = uniqueId() % 1_000_000;
+  const deed = await apiPost<{ idDeed: number }>(page, "/deeds", {
+    number,
+    dateDeedrecording: officeToday(),
+    body: `E2E status badge ${number}`,
+    status: "Firmada",
+  });
+  expect(deed.ok, "deed created").toBe(true);
+  const testimony = await apiPost<{ idTestimony: number }>(page, "/testimonies", {
+    deed: { idDeed: deed.data!.idDeed, number },
+    number,
+    flagged: false,
+    verified: true,
+  });
+  expect(testimony.ok, "testimony created").toBe(true);
+}
 
 async function expectBadgeOnEveryRow(page: Page, route: string) {
   await page.goto(route);
@@ -37,6 +61,7 @@ test.describe("Shared status badge (#1366)", () => {
     "/dashboard/administration/folios",
   ]) {
     test(`${route}: every row's status is a badge with tone, icon and text`, async ({ page }) => {
+      if (route === "/dashboard/testimonies") await seedTestimony(page);
       await expectBadgeOnEveryRow(page, route);
     });
   }
