@@ -34,10 +34,12 @@ test.describe("TS-0165 folio and auxiliary refusals", () => {
       const personId = notary.data!.personId;
       const typeId = folioType.data!.idFolioType;
       const number = suffix % 10_000;
+      // The form starts on the browser's current year, and a number repeats only within one year.
+      const year = await page.evaluate(() => new Date().getFullYear());
 
       const first = await createFolio(page, personId, {
         number,
-        year: 2026,
+        year,
         status: "Nuevo",
         typeFolioId: typeId,
         notaryId: personId,
@@ -157,7 +159,7 @@ test.describe("TS-0165 folio and auxiliary refusals", () => {
       expect(deed.status).toBe(201);
 
       await page.goto("/dashboard/administration/folios");
-      const row = page.getByRole("row").filter({ hasText: String(suffix % 10_000) });
+      const row = page.getByRole("row").filter({ hasText: `Linked ${suffix}` });
       await expect(row).toBeVisible({ timeout: 10000 });
       await expect(row.getByTestId("btn-delete-folio")).toBeDisabled();
 
